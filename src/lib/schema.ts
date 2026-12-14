@@ -46,7 +46,7 @@ export function businessSchema(site: Site) {
     },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Commercial refrigeration repair',
+      name: 'Commercial kitchen equipment and refrigeration repair',
       itemListElement: services.map((s) => ({
         '@type': 'Offer',
         itemOffered: {
@@ -69,7 +69,6 @@ export function serviceSchema(site: Site, s: (typeof services)[number]) {
     url: absolute(`/services/${s.slug}/`, site),
     provider: { '@id': businessId(site) },
     areaServed: areaServed(),
-    brand: s.brands.map((b) => ({ '@type': 'Brand', name: b })),
   };
 }
 
@@ -93,5 +92,19 @@ export function faqSchema(faqs: { q: string; a: string }[]) {
       name: f.q,
       acceptedAnswer: { '@type': 'Answer', text: f.a },
     })),
+  };
+}
+
+export function articleSchema(site: Site, a: { path: string; headline: string; description: string }) {
+  return {
+    '@type': 'Article',
+    '@id': absolute(`${a.path}#article`, site),
+    headline: a.headline,
+    description: a.description,
+    url: absolute(a.path, site),
+    inLanguage: 'en-US',
+    author: { '@id': businessId(site) },
+    publisher: { '@id': businessId(site) },
+    mainEntityOfPage: absolute(a.path, site),
   };
 }

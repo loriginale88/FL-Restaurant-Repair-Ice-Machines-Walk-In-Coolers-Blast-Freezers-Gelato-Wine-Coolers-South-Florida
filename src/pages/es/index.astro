@@ -1,0 +1,96 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { business, telHref, mailHref } from '../../data/business';
+import { esHome as h, esServices } from '../../data/es';
+import { counties, citiesInCounty } from '../../data/cities';
+import { href } from '../../lib/url';
+import { faqSchema } from '../../lib/schema';
+
+const iconFor: Record<string, 'clock' | 'fridge' | 'ice' | 'oven' | 'pizza' | 'fryer'> = {
+  '24-7-emergency-repair': 'clock',
+  'commercial-refrigeration-repair': 'fridge',
+  'ice-machine-repair': 'ice',
+  'commercial-oven-repair': 'oven',
+  'pizza-oven-repair': 'pizza',
+  'commercial-fryer-repair': 'fryer',
+};
+---
+<Base title={h.title} description={h.description} schema={[faqSchema(h.faqs)]} lang="es" alternates={{ en: '/', es: '/es/' }}>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Miami-Dade · Broward · Palm Beach</p>
+      <h1>{h.h1}</h1>
+      <p class="lede">{h.lede}</p>
+      <div class="hero-actions">
+        <a class="btn btn--signal btn--lg" href={telHref}><Icon name="phone" size={20} /> Llame al {business.phoneDisplay}</a>
+        <a class="btn btn--ghost btn--lg" href={mailHref}><Icon name="mail" size={20} /> Escríbanos</a>
+      </div>
+      <ul class="hero-points">
+        <li><Icon name="check" size={18} /> Servicio de emergencia 24/7</li>
+        <li><Icon name="check" size={18} /> Con licencia y seguro</li>
+        <li><Icon name="check" size={18} /> Servicio el mismo día en la mayoría de las emergencias</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="servicios" aria-labelledby="servicios-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Servicios</p>
+        <h2 id="servicios-title">Lo que reparamos</h2>
+      </div>
+      <div class="grid grid--3">
+        {esServices.map((s) => (
+          <a class="card" href={href(`/es/servicios/${s.slug}/`)}>
+            <span class="card-icon"><Icon name={iconFor[s.en] ?? 'check'} size={28} /></span>
+            <h3 class="card-title">{s.name}</h3>
+            <p>{s.description}</p>
+            <span class="card-link">Más información <Icon name="arrow" size={18} /></span>
+          </a>
+        ))}
+      </div>
+      <p class="note">También reparamos lavavajillas, máquinas de espresso, vaporeras, batidoras, rebanadoras, cámaras frigoríficas y más. Vea <a href={href('/services/')} hreflang="en" lang="en">todos los servicios (en inglés)</a>.</p>
+    </div>
+  </section>
+
+  {h.sections.map((sec, i) => (
+    <section class:list={['section', 'section--tight', i % 2 === 0 && 'section--mist']}>
+      <div class="wrap article">
+        <h2>{sec.heading}</h2>
+        {sec.paragraphs?.map((p) => <p>{p}</p>)}
+        {sec.bullets && (
+          <ul class="checklist">
+            {sec.bullets.map((b) => <li><Icon name="check" size={18} /> <span>{b}</span></li>)}
+          </ul>
+        )}
+      </div>
+    </section>
+  ))}
+
+  <section class="section" id="zonas" aria-labelledby="zonas-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Zonas de servicio</p>
+        <h2 id="zonas-title">Tres condados del sur de la Florida</h2>
+      </div>
+      <div class="areas">
+        {counties.map((county) => (
+          <div class="area-col">
+            <h3><Icon name="pin" size={20} /> Condado de {county}</h3>
+            <ul>
+              {citiesInCounty(county).map((c) => (
+                <li><a href={href(`/service-areas/${c.slug}/`)} hreflang="en">{c.name} <Icon name="arrow" size={18} /></a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Faq faqs={h.faqs} heading="Preguntas frecuentes" id="preguntas" eyebrow="Preguntas" />
+  <CtaBand lang="es" />
+</Base>

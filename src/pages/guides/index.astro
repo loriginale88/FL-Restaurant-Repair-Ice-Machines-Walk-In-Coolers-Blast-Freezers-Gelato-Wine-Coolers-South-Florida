@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { guides } from '../../data/guides';
+import { breadcrumbSchema } from '../../lib/schema';
+import { href, absolute } from '../../lib/url';
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Guides', path: '/guides/' },
+];
+const itemList = {
+  '@type': 'ItemList',
+  itemListElement: guides.map((g, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: g.h1,
+    url: absolute(`/guides/${g.slug}/`, Astro.site),
+  })),
+};
+---
+<Base
+  title="Restaurant Equipment Troubleshooting Guides"
+  description="Safe checks for walk-ins running warm, slow ice machines, cold fryers, deck oven problems, dish machines that won’t sanitize and espresso pressure loss."
+  schema={[breadcrumbSchema(Astro.site, crumbs), itemList]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <p class="eyebrow">Troubleshooting guides</p>
+      <h1>Check these before you call</h1>
+      <p class="lede">Safe checks a manager or closing crew can do in a few minutes, and the signs that mean it’s time for a technician. Gas, refrigerant and electrical work always is.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="grid grid--3">
+        {guides.map((g) => (
+          <a class="card" href={href(`/guides/${g.slug}/`)}>
+            <span class="card-icon"><Icon name={g.icon} size={28} /></span>
+            <h2 class="card-title">{g.h1}</h2>
+            <p>{g.card}</p>
+            <span class="card-link">Read the guide <Icon name="arrow" size={18} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section section--mist section--tight">
+    <div class="wrap">
+      <a class="card guide-teaser" href={href('/maintenance-checklist/')}>
+        <span class="card-icon"><Icon name="clipboard" size={26} /></span>
+        <span>
+          <span class="eyebrow">Prevent it instead</span>
+          <span class="card-title">The commercial kitchen maintenance checklist</span>
+          <span class="guide-teaser-text">Weekly, monthly and quarterly tasks for every station, printable and free.</span>
+        </span>
+        <span class="card-link">Open the checklist <Icon name="arrow" size={18} /></span>
+      </a>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

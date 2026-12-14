@@ -2,54 +2,95 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { business, telHref } from '../data/business';
-import { services } from '../data/services';
+import { services, categories, servicesIn } from '../data/services';
+import { esServices } from '../data/es';
 import { href } from '../lib/url';
 
+interface Props { lang?: 'en' | 'es'; alternates?: { en?: string; es?: string } }
+const { lang = 'en', alternates } = Astro.props;
+const es = lang === 'es';
+
 const path = Astro.url.pathname;
-const nav = [
-  { label: 'Services', path: '/services/' },
-  { label: 'Service areas', path: '/service-areas/' },
-  { label: 'Contact', path: '/contact/' },
-];
-const isCurrent = (p: string) => path.startsWith(href(p));
+const nav = es
+  ? [
+      { label: 'Servicios', path: '/es/#servicios' },
+      { label: 'Zonas de servicio', path: '/es/#zonas' },
+      { label: 'Preguntas', path: '/es/#preguntas' },
+    ]
+  : [
+      { label: 'Services', path: '/services/' },
+      { label: 'Service areas', path: '/service-areas/' },
+      { label: 'Guides', path: '/guides/' },
+      { label: 'About', path: '/about/' },
+      { label: 'Contact', path: '/contact/' },
+    ];
+const isCurrent = (p: string) => !p.includes('#') && path.startsWith(href(p));
+const switchTo = es ? (alternates?.en ?? '/') : (alternates?.es ?? '/es/');
 ---
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href={href('/')}>
+    <a class="brand" href={href(es ? '/es/' : '/')}>
       <Logo />
       <span class="brand-text">
         <span class="brand-name">{business.name}</span>
-        <span class="brand-sub">South Florida</span>
+        <span class="brand-sub">{es ? 'Sur de la Florida' : 'South Florida'}</span>
       </span>
     </a>
 
-    <nav class="nav" aria-label="Main">
+    <nav class="nav" aria-label={es ? 'Principal' : 'Main'}>
       {nav.map((item) => (
         <a href={href(item.path)} aria-current={isCurrent(item.path) ? 'page' : undefined}>{item.label}</a>
       ))}
+      <a class="nav-lang" href={href(switchTo)} hreflang={es ? 'en' : 'es'} lang={es ? 'en' : 'es'}>
+        <Icon name="globe" size={16} /> {es ? 'English' : 'Español'}
+      </a>
     </nav>
 
     <a class="btn btn--signal header-call" href={telHref}>
       <Icon name="phone" size={18} />
       <span class="header-call-text">{business.phoneDisplay}</span>
-      <span class="sr-only">Call {business.name}</span>
+      <span class="sr-only">{es ? `Llamar a ${business.name}` : `Call ${business.name}`}</span>
     </a>
 
     <details class="mnav">
-      <summary aria-label="Open menu">
+      <summary aria-label={es ? 'Abrir menú' : 'Open menu'}>
         <Icon name="menu" class="mnav-open" />
         <Icon name="close" class="mnav-close" />
       </summary>
       <div class="mnav-panel">
-        <p class="mnav-label">Services</p>
-        <ul>
-          {services.map((s) => <li><a href={href(`/services/${s.slug}/`)}>{s.short}</a></li>)}
-        </ul>
-        <p class="mnav-label">More</p>
-        <ul>
-          <li><a href={href('/service-areas/')}>Service areas</a></li>
-          <li><a href={href('/contact/')}>Contact</a></li>
-        </ul>
+        {es ? (
+          <>
+            <p class="mnav-label">Servicios</p>
+            <ul>
+              {esServices.map((s) => <li><a href={href(`/es/servicios/${s.slug}/`)}>{s.name}</a></li>)}
+            </ul>
+            <p class="mnav-label">Más</p>
+            <ul>
+              <li><a href={href('/es/#zonas')}>Zonas de servicio</a></li>
+              <li><a href={href(switchTo)} hreflang="en" lang="en">English</a></li>
+            </ul>
+          </>
+        ) : (
+          <>
+            {categories.map((c) => (
+              <>
+                <p class="mnav-label">{c.label}</p>
+                <ul>
+                  {servicesIn(c.id).map((s) => <li><a href={href(`/services/${s.slug}/`)}>{s.short}</a></li>)}
+                </ul>
+              </>
+            ))}
+            <p class="mnav-label">More</p>
+            <ul>
+              <li><a href={href('/service-areas/')}>Service areas</a></li>
+              <li><a href={href('/guides/')}>Troubleshooting guides</a></li>
+              <li><a href={href('/maintenance-checklist/')}>Maintenance checklist</a></li>
+              <li><a href={href('/about/')}>About</a></li>
+              <li><a href={href('/contact/')}>Contact</a></li>
+              <li><a href={href(switchTo)} hreflang="es" lang="es">Español</a></li>
+            </ul>
+          </>
+        )}
       </div>
     </details>
   </div>

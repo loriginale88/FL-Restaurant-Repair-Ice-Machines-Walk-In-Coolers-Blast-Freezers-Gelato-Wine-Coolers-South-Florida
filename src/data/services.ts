@@ -1,34 +1,21 @@
-export type IconName = 'ice' | 'walkin' | 'blast' | 'gelato' | 'wine';
+import type { Service, ServiceCategory } from './types';
+import { servicesExtra1 } from './services-extra-1';
+import { servicesExtra2 } from './services-extra-2';
 
-export interface Service {
-  slug: string;
-  name: string;
-  /** Short name for nav, cards and breadcrumbs. */
-  short: string;
-  icon: IconName;
-  serviceType: string;
-  title: string;
-  description: string;
-  h1: string;
-  card: string;
-  intro: string[];
-  problems: { title: string; body: string }[];
-  checks: string[];
-  care: string[];
-  brands: string[];
-  faqs: { q: string; a: string }[];
-}
+export type { Service, ServiceCategory, IconName } from './types';
 
-export const services: Service[] = [
+/** The original five refrigeration services. */
+const core: Service[] = [
   {
     slug: 'ice-machine-repair',
     name: 'Commercial Ice Machine Repair',
     short: 'Ice machines',
     icon: 'ice',
+    category: 'refrigeration',
     serviceType: 'Commercial ice machine repair',
     title: 'Ice Machine Repair South Florida | Restaurant Repair USA',
     description:
-      'Commercial ice machine repair for restaurants, bars and hotels in Miami-Dade, Broward and Palm Beach. Low production, cloudy ice, harvest problems and leaks. Call (866) 627-7889.',
+      'Ice machine repair for restaurants, bars and hotels in Miami-Dade, Broward and Palm Beach: low output, cloudy ice, harvest faults, leaks. Call (866) 627-7889.',
     h1: 'Commercial ice machine repair for South Florida restaurants',
     card: 'Low production, cloudy or soft cubes, harvest failures, leaks and slime. Modular, undercounter, nugget and flake units.',
     intro: [
@@ -76,7 +63,6 @@ export const services: Service[] = [
       'Keep air-cooled condenser coils clean, especially near fryers and grills.',
       'Use a dedicated ice scoop and store it outside the bin.',
     ],
-    brands: ['Hoshizaki', 'Manitowoc', 'Scotsman', 'Ice-O-Matic', 'Follett', 'Kold-Draft', 'Cornelius'],
     faqs: [
       {
         q: 'How often should a commercial ice machine be cleaned?',
@@ -97,10 +83,11 @@ export const services: Service[] = [
     name: 'Walk-In Cooler & Freezer Repair',
     short: 'Walk-in coolers & freezers',
     icon: 'walkin',
+    category: 'refrigeration',
     serviceType: 'Walk-in cooler and freezer repair',
-    title: 'Walk-In Cooler & Freezer Repair South Florida | Restaurant Repair USA',
+    title: 'Walk-In Cooler & Freezer Repair | Restaurant Repair USA',
     description:
-      'Walk-in cooler and walk-in freezer repair in Miami-Dade, Broward and Palm Beach. Not holding temperature, iced coils, door and drain problems. Call (866) 627-7889.',
+      'Walk-in cooler and freezer repair in Miami-Dade, Broward and Palm Beach: not holding temperature, iced coils, door and drain problems. Call (866) 627-7889.',
     h1: 'Walk-in cooler and freezer repair across South Florida',
     card: 'Not holding temperature, iced evaporator coils, short-cycling, door seals, drain lines and condensing units.',
     intro: [
@@ -148,7 +135,6 @@ export const services: Service[] = [
       'Keep doors closed and replace torn strip curtains.',
       'Keep a temperature log. A slow upward drift is the earliest warning.',
     ],
-    brands: ['Kolpak', 'Norlake', 'Polar King', 'American Panel', 'Heatcraft', 'Bohn', 'Copeland'],
     faqs: [
       {
         q: 'What temperature should a walk-in cooler be?',
@@ -169,10 +155,11 @@ export const services: Service[] = [
     name: 'Blast Freezer & Blast Chiller Repair',
     short: 'Blast freezers & chillers',
     icon: 'blast',
+    category: 'refrigeration',
     serviceType: 'Blast freezer and blast chiller repair',
     title: 'Blast Freezer & Blast Chiller Repair | Restaurant Repair USA',
     description:
-      'Blast chiller and blast freezer repair in South Florida. Long cycle times, probe errors, iced cabinets, fan and controller faults. Miami-Dade, Broward and Palm Beach. Call (866) 627-7889.',
+      'Blast chiller and freezer repair in Miami-Dade, Broward and Palm Beach: long cycles, probe errors, iced cabinets, fan or controller faults. Call (866) 627-7889.',
     h1: 'Blast freezer and blast chiller repair in South Florida',
     card: 'Cycles running long, core probe errors, iced cabinets, fan failures and controller faults on reach-in and roll-in units.',
     intro: [
@@ -220,7 +207,6 @@ export const services: Service[] = [
       'Keep the condenser clean and the area around the unit ventilated.',
       'Let defrost cycles run as scheduled.',
     ],
-    brands: ['Irinox', 'Traulsen', 'Foster', 'Williams', 'American Panel', 'Electrolux Professional'],
     faqs: [
       {
         q: 'What’s the difference between a blast chiller and a blast freezer?',
@@ -241,10 +227,11 @@ export const services: Service[] = [
     name: 'Gelato Machine & Display Case Repair',
     short: 'Gelato machines',
     icon: 'gelato',
+    category: 'refrigeration',
     serviceType: 'Gelato batch freezer and gelato display case repair',
     title: 'Gelato Machine Repair South Florida | Restaurant Repair USA',
     description:
-      'Gelato batch freezer and gelato display case repair in Miami-Dade, Broward and Palm Beach. Soft or icy batches, long batch times, seals, water-cooled condensers. Call (866) 627-7889.',
+      'Gelato batch freezer and display case repair in Miami-Dade, Broward and Palm Beach: soft or icy batches, slow batches, seals, condensers. Call (866) 627-7889.',
     h1: 'Gelato machine and display case repair in South Florida',
     card: 'Batch freezers that run long or turn out soft, icy product, plus gelato display cases that drift or fog up.',
     intro: [
@@ -292,7 +279,6 @@ export const services: Service[] = [
       'Keep the display case’s condenser clean and use night covers.',
       'Keep cases out of direct sun and away from air-conditioning drafts.',
     ],
-    brands: ['Carpigiani', 'Bravo', 'Cattabriga', 'Technogel', 'ISA', 'IFI', 'Orion'],
     faqs: [
       {
         q: 'What temperature should a gelato display case be?',
@@ -313,10 +299,11 @@ export const services: Service[] = [
     name: 'Commercial Wine Cooler Repair',
     short: 'Wine coolers',
     icon: 'wine',
+    category: 'refrigeration',
     serviceType: 'Commercial wine cooler and wine cellar cooling repair',
-    title: 'Commercial Wine Cooler Repair South Florida | Restaurant Repair USA',
+    title: 'Commercial Wine Cooler Repair | Restaurant Repair USA',
     description:
-      'Wine cooler, wine wall and wine room cooling repair for restaurants, hotels and clubs in Miami-Dade, Broward and Palm Beach. Temperature swings, dual-zone faults, condensation. Call (866) 627-7889.',
+      'Wine cooler, wine wall and wine room cooling repair in Miami-Dade, Broward and Palm Beach: temperature swings, zone faults, condensation. Call (866) 627-7889.',
     h1: 'Commercial wine cooler and wine room cooling repair',
     card: 'Temperature swings, dual-zone failures, condensation and humidity problems in wine coolers, wine walls and wine rooms.',
     intro: [
@@ -364,7 +351,6 @@ export const services: Service[] = [
       'Check door gaskets for gaps and replace them when they flatten.',
       'Verify the display reading with a separate thermometer now and then.',
     ],
-    brands: ['Perlick', 'True', 'EuroCave', 'Liebherr', 'Marvel', 'U-Line', 'WhisperKOOL', 'CellarPro'],
     faqs: [
       {
         q: 'What temperature should a restaurant wine cooler be?',
@@ -382,4 +368,55 @@ export const services: Service[] = [
   },
 ];
 
+
+/** Display order: refrigeration, then the cooking line, then programs. */
+const ORDER = [
+  'ice-machine-repair',
+  'walk-in-cooler-repair',
+  'commercial-refrigeration-repair',
+  'blast-freezer-repair',
+  'gelato-machine-repair',
+  'wine-cooler-repair',
+  'commercial-oven-repair',
+  'pizza-oven-repair',
+  'commercial-fryer-repair',
+  'commercial-dishwasher-repair',
+  'espresso-machine-repair',
+  'steamer-pasta-cooker-repair',
+  'mixer-slicer-repair',
+  '24-7-emergency-repair',
+  'preventive-maintenance',
+  'equipment-installation',
+];
+const rank = (slug: string) => {
+  const i = ORDER.indexOf(slug);
+  return i === -1 ? ORDER.length : i;
+};
+
+export const services: Service[] = [...core, ...servicesExtra1, ...servicesExtra2].sort(
+  (a, b) => rank(a.slug) - rank(b.slug),
+);
+
+export const categories: { id: ServiceCategory; label: string; heading: string; blurb: string }[] = [
+  {
+    id: 'refrigeration',
+    label: 'Refrigeration & ice',
+    heading: 'Refrigeration and ice',
+    blurb: 'The equipment that keeps food safe and the bar stocked: ice machines, walk-ins, reach-ins, blast chillers, gelato and wine.',
+  },
+  {
+    id: 'kitchen',
+    label: 'Cooking & kitchen equipment',
+    heading: 'The cooking line and the rest of the kitchen',
+    blurb: 'Ovens, pizza ovens, fryers, dish machines, espresso machines, steamers, mixers and slicers.',
+  },
+  {
+    id: 'programs',
+    label: 'Emergency, maintenance & installation',
+    heading: 'Emergency service, maintenance and installation',
+    blurb: 'Around-the-clock emergency repair, preventive maintenance plans and new equipment installed right.',
+  },
+];
+
+export const servicesIn = (category: ServiceCategory) => services.filter((s) => s.category === category);
 export const serviceBySlug = (slug: string) => services.find((s) => s.slug === slug);

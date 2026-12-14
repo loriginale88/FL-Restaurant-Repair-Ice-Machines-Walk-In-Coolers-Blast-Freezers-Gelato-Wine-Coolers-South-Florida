@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import ServiceCard from '../components/ServiceCard.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { business, telHref, mailHref } from '../data/business';
-import { services } from '../data/services';
+import { categories, servicesIn } from '../data/services';
+import { guides } from '../data/guides';
 import { cities, counties, citiesInCounty } from '../data/cities';
 import { href } from '../lib/url';
 import { faqSchema } from '../lib/schema';
@@ -19,22 +19,34 @@ const ranges = [
 ] as const;
 
 const symptoms = [
-  { text: 'Ice machine making less ice', sub: 'Scale, dirty condenser, water filter', slug: 'ice-machine-repair' },
-  { text: 'Cloudy, soft or small ice cubes', sub: 'Water pressure, inlet valve, scale', slug: 'ice-machine-repair' },
-  { text: 'Walk-in won’t hold temperature', sub: 'Condenser, gaskets, defrost, refrigerant', slug: 'walk-in-cooler-repair' },
-  { text: 'Ice on the evaporator coil', sub: 'Defrost heater, timer, door seals', slug: 'walk-in-cooler-repair' },
-  { text: 'Blast chiller cycles running long', sub: 'Fans, probe, condenser, load', slug: 'blast-freezer-repair' },
-  { text: 'Gelato coming out soft or icy', sub: 'Blades, condenser, refrigerant', slug: 'gelato-machine-repair' },
-  { text: 'Fogged gelato or bakery case glass', sub: 'Glass heaters, seals, humidity', slug: 'gelato-machine-repair' },
-  { text: 'Wine cooler temperature swings', sub: 'Sensor, fans, ventilation', slug: 'wine-cooler-repair' },
+  { text: 'Ice machine making less ice', sub: 'Scale, dirty condenser, water filter', to: '/guides/ice-machine-low-production/' },
+  { text: 'Walk-in won’t hold temperature', sub: 'Condenser, gaskets, defrost, refrigerant', to: '/guides/walk-in-cooler-not-holding-temp/' },
+  { text: 'Reach-in or prep table running warm', sub: 'Coils, fans, gaskets, controls', to: '/services/commercial-refrigeration-repair/#problems' },
+  { text: 'Fryer not heating or slow to recover', sub: 'Pilot, thermostat, high limit, gas valve', to: '/guides/commercial-fryer-not-heating/' },
+  { text: 'Deck oven cold spots or pilot out', sub: 'Burners, thermocouple, stones, airflow', to: '/guides/deck-oven-cold-spots-pilot-problems/' },
+  { text: 'Dish machine not sanitizing', sub: 'Booster heater, rinse temp, chemical feed', to: '/guides/dishwasher-not-sanitizing/' },
+  { text: 'Espresso machine losing pressure or steam', sub: 'Pump, boiler, gaskets, scale', to: '/guides/espresso-machine-pressure-steam-loss/' },
+  { text: 'Ice on the evaporator coil', sub: 'Defrost heater, timer, door seals', to: '/services/walk-in-cooler-repair/#problems' },
 ];
 
 const countyList = counties.join(', ').replace(/, ([^,]*)$/, ' and $1');
 
 const faqs = [
   {
-    q: 'What refrigeration equipment do you repair?',
-    a: `Commercial ice machines, walk-in coolers and freezers, blast chillers and blast freezers, gelato batch freezers and display cases, and commercial wine coolers and wine room cooling units.`,
+    q: 'What equipment do you repair?',
+    a: 'Commercial refrigeration and ice machines, walk-in coolers and freezers, reach-ins and prep tables, blast chillers, gelato machines and wine coolers, plus the cooking line: ovens, pizza ovens, fryers, steamers and pasta cookers, dish machines, espresso machines, mixers and slicers. We also install new equipment and run preventive maintenance plans.',
+  },
+  {
+    q: 'Are you really available 24/7?',
+    a: `Yes. We answer 24 hours a day, 365 days a year, and a technician picks up the phone rather than an answering service. Call ${business.phoneDisplay}.`,
+  },
+  {
+    q: 'How quickly can a technician get to us?',
+    a: 'Most emergency calls see a technician the same day, usually within hours. A walk-in full of product or a dead line in the middle of service gets priority over a slow reach-in, so tell us what’s at stake when you call.',
+  },
+  {
+    q: 'Are you licensed and insured?',
+    a: 'Yes. Restaurant Repair USA is licensed and insured.',
   },
   {
     q: 'Which areas do you serve?',
@@ -51,27 +63,28 @@ const faqs = [
 ];
 ---
 <Base
-  title="Restaurant Refrigeration Repair in South Florida | Restaurant Repair USA"
-  description="Commercial refrigeration repair for South Florida restaurants: ice machines, walk-in coolers and freezers, blast chillers, gelato machines and wine coolers. Miami-Dade, Broward and Palm Beach. Call (866) 627-7889."
+  title="Restaurant Equipment Repair in South Florida | 24/7 Service"
+  description="Ice machine, walk-in, refrigeration, oven, fryer and dish machine repair for Miami-Dade, Broward and Palm Beach restaurants, 24/7. Call (866) 627-7889."
+  alternates={{ en: '/', es: '/es/' }}
   schema={[faqSchema(faqs)]}
 >
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow">Miami-Dade · Broward · Palm Beach</p>
-        <h1>Restaurant refrigeration repair in <em>South&nbsp;Florida</em></h1>
+        <h1>Restaurant equipment repair in <em>South&nbsp;Florida</em></h1>
         <p class="lede">
-          Ice machines, walk-in coolers and freezers, blast chillers, gelato machines and wine coolers.
-          One call for the equipment that keeps your food safe and your bar running.
+          Ice machines, walk-ins and reach-ins, ovens, fryers, dish machines, espresso machines and more.
+          One call, 24 hours a day, 365 days a year.
         </p>
         <div class="hero-actions">
           <a class="btn btn--signal btn--lg" href={telHref}><Icon name="phone" size={20} /> Call {business.phoneDisplay}</a>
           <a class="btn btn--ghost btn--lg" href={mailHref}><Icon name="mail" size={20} /> Email us</a>
         </div>
         <ul class="hero-points">
-          <li><Icon name="check" size={18} /> Restaurants, bars, hotels and clubs</li>
-          <li><Icon name="check" size={18} /> All major commercial brands</li>
-          <li><Icon name="check" size={18} /> {cities.length} cities across 3 counties</li>
+          <li><Icon name="check" size={18} /> 24/7 emergency service</li>
+          <li><Icon name="check" size={18} /> Licensed and insured</li>
+          <li><Icon name="check" size={18} /> Same-day service for most emergencies</li>
         </ul>
       </div>
 
@@ -99,12 +112,21 @@ const faqs = [
       <div class="section-head section-head--split">
         <div>
           <p class="eyebrow">What we repair</p>
-          <h2 id="services-title">Commercial refrigeration, from the ice bin to the wine wall</h2>
+          <h2 id="services-title">The whole kitchen, from the ice bin to the dish pit</h2>
         </div>
         <a class="btn btn--outline" href={href('/services/')}>All services <Icon name="arrow" size={18} /></a>
       </div>
-      <div class="grid services-grid">
-        {services.map((s) => <ServiceCard service={s} />)}
+      <div class="areas">
+        {categories.map((c) => (
+          <div class="area-col">
+            <h3>{c.label}</h3>
+            <ul>
+              {servicesIn(c.id).map((s) => (
+                <li><a href={href(`/services/${s.slug}/`)}><span class="svc-link"><Icon name={s.icon} size={20} /> {s.short}</span> <Icon name="arrow" size={18} /></a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -114,12 +136,12 @@ const faqs = [
       <div class="section-head">
         <p class="eyebrow">Troubleshooting</p>
         <h2 id="symptoms-title">What’s your equipment doing?</h2>
-        <p class="lede">Pick the symptom closest to yours to see the usual causes and what a repair involves.</p>
+        <p class="lede">Pick the symptom closest to yours for the usual causes, the checks you can safely do yourself, and when to call.</p>
       </div>
       <ul class="symptoms">
         {symptoms.map((s) => (
           <li>
-            <a href={href(`/services/${s.slug}/#problems`)}>
+            <a href={href(s.to)}>
               <span>{s.text}<small>{s.sub}</small></span>
               <Icon name="arrow" size={20} />
             </a>
@@ -156,7 +178,35 @@ const faqs = [
     </div>
   </section>
 
-  <section class="section section--mist" aria-labelledby="areas-title">
+  <section class="section section--mist" aria-labelledby="guides-title">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">Guides and checklist</p>
+          <h2 id="guides-title">Catch problems before they shut you down</h2>
+        </div>
+        <a class="btn btn--outline" href={href('/guides/')}>All guides <Icon name="arrow" size={18} /></a>
+      </div>
+      <div class="grid grid--4">
+        <a class="card" href={href('/maintenance-checklist/')}>
+          <span class="card-icon"><Icon name="clipboard" size={28} /></span>
+          <h3 class="card-title">Kitchen maintenance checklist</h3>
+          <p>Weekly, monthly and quarterly tasks for every station. Free and printable.</p>
+          <span class="card-link">Open the checklist <Icon name="arrow" size={18} /></span>
+        </a>
+        {guides.slice(0, 3).map((g) => (
+          <a class="card" href={href(`/guides/${g.slug}/`)}>
+            <span class="card-icon"><Icon name={g.icon} size={28} /></span>
+            <h3 class="card-title">{g.h1}</h3>
+            <p>{g.card}</p>
+            <span class="card-link">Read the guide <Icon name="arrow" size={18} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="areas-title">
     <div class="wrap">
       <div class="section-head section-head--split">
         <div>

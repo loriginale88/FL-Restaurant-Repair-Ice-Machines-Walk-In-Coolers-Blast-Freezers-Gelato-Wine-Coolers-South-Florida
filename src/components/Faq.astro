@@ -1,11 +1,11 @@
 ---
-interface Props { faqs: { q: string; a: string }[]; heading?: string; id?: string }
-const { faqs, heading = 'Frequently asked questions', id = 'faq' } = Astro.props;
+interface Props { faqs: { q: string; a: string }[]; heading?: string; id?: string; eyebrow?: string }
+const { faqs, heading = 'Frequently asked questions', id = 'faq', eyebrow = 'FAQ' } = Astro.props;
 ---
 <section class="section" id={id} aria-labelledby={`${id}-title`}>
   <div class="wrap faq-grid">
     <div>
-      <p class="eyebrow">FAQ</p>
+      <p class="eyebrow">{eyebrow}</p>
       <h2 id={`${id}-title`}>{heading}</h2>
     </div>
     <div class="faq-list">

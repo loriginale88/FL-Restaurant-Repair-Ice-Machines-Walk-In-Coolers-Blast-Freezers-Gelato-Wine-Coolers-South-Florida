@@ -1,14 +1,9 @@
-export interface City {
-  slug: string;
-  name: string;
-  county: 'Miami-Dade' | 'Broward' | 'Palm Beach';
-  neighborhoods: string[];
-  intro: string;
-  note: { title: string; body: string };
-  nearby: string[];
-}
+import type { City, County } from './types';
+import { palmBeachCities, cityDetails } from './cities-palm-beach';
 
-export const cities: City[] = [
+export type { City, County, CityDetail } from './types';
+
+const baseCities: City[] = [
   {
     slug: 'miami',
     name: 'Miami',
@@ -167,7 +162,20 @@ export const cities: City[] = [
   },
 ];
 
-export const counties = ['Miami-Dade', 'Broward', 'Palm Beach'] as const;
+/** Palm Beach County cities, south to north. */
+const PALM_BEACH_ORDER = [
+  'boca-raton', 'delray-beach', 'boynton-beach', 'lake-worth-beach',
+  'wellington', 'west-palm-beach', 'palm-beach-gardens', 'jupiter',
+];
+
+export const cities: City[] = [
+  ...baseCities.filter((c) => c.county !== 'Palm Beach'),
+  ...[...baseCities.filter((c) => c.county === 'Palm Beach'), ...palmBeachCities].sort(
+    (a, b) => PALM_BEACH_ORDER.indexOf(a.slug) - PALM_BEACH_ORDER.indexOf(b.slug),
+  ),
+].map((c) => ({ ...c, details: c.details ?? cityDetails[c.slug] }));
+
+export const counties: readonly County[] = ['Miami-Dade', 'Broward', 'Palm Beach'] as const;
 
 export const cityBySlug = (slug: string) => cities.find((c) => c.slug === slug);
 export const citiesInCounty = (county: string) => cities.filter((c) => c.county === county);

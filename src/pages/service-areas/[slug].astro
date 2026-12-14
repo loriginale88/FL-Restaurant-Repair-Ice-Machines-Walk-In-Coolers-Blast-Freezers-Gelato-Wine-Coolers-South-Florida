@@ -2,10 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import ServiceCard from '../../components/ServiceCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { business, telHref, mailHref } from '../../data/business';
-import { services } from '../../data/services';
+import { categories, servicesIn } from '../../data/services';
 import { cities, cityBySlug, type City } from '../../data/cities';
 import { href, absolute } from '../../lib/url';
 import { breadcrumbSchema, businessId } from '../../lib/schema';
@@ -25,8 +24,8 @@ const nearby = c.nearby.map(cityBySlug).filter((x): x is City => Boolean(x));
 const localService = {
   '@type': 'Service',
   '@id': absolute(`/service-areas/${c.slug}/#service`, Astro.site),
-  name: `Commercial refrigeration repair in ${c.name}, FL`,
-  serviceType: 'Commercial refrigeration repair',
+  name: `Restaurant equipment and refrigeration repair in ${c.name}, FL`,
+  serviceType: 'Commercial kitchen equipment and refrigeration repair',
   provider: { '@id': businessId(Astro.site) },
   areaServed: {
     '@type': 'City',
@@ -35,17 +34,20 @@ const localService = {
   },
   url: absolute(`/service-areas/${c.slug}/`, Astro.site),
 };
+const baseTitle = `Restaurant Equipment Repair in ${c.name}, FL`;
+const title = `${baseTitle} | ${business.name}`.length <= 60 ? `${baseTitle} | ${business.name}` : baseTitle;
+const description = `Ice machine, walk-in, refrigeration, oven, fryer and dish machine repair for ${c.name} restaurants, with 24/7 emergency service. Call ${business.phoneDisplay}.`;
 ---
 <Base
-  title={`Restaurant Refrigeration Repair in ${c.name}, FL | ${business.name}`}
-  description={`Ice machine, walk-in cooler, blast freezer, gelato machine and wine cooler repair for restaurants in ${c.name}, ${c.county} County. Call ${business.phoneDisplay}.`}
+  title={title}
+  description={description}
   schema={[localService, breadcrumbSchema(Astro.site, crumbs)]}
 >
   <section class="page-hero">
     <div class="wrap">
       <Breadcrumbs items={crumbs} />
       <p class="eyebrow">{c.county} County</p>
-      <h1>Restaurant refrigeration repair in {c.name}, FL</h1>
+      <h1>Restaurant equipment repair in {c.name}, FL</h1>
       <p class="lede">{c.intro}</p>
       <div class="hero-actions">
         <a class="btn btn--signal btn--lg" href={telHref}><Icon name="phone" size={20} /> Call {business.phoneDisplay}</a>
@@ -72,15 +74,41 @@ const localService = {
     </div>
   </section>
 
+  {c.details && c.details.length > 0 && (
+    <section class="section section--tight" aria-labelledby="local-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Working in {c.name}</p>
+          <h2 id="local-title">What we see in {c.name} kitchens</h2>
+        </div>
+        <div class="problems">
+          {c.details.map((d) => (
+            <div class="problem">
+              <h3>{d.title}</h3>
+              <p>{d.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
   <section class="section section--mist" aria-labelledby="services-title">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Services in {c.name}</p>
-        <h2 id="services-title">Refrigeration repair for {c.name} restaurants</h2>
-        <p class="lede">From the bar’s ice machine to the walk-in out back, these are the units we repair for {c.name} kitchens.</p>
+        <h2 id="services-title">Equipment we repair for {c.name} restaurants</h2>
+        <p class="lede">From the bar’s ice machine to the walk-in out back and the cooking line in between, with 24/7 emergency service.</p>
       </div>
-      <div class="grid services-grid">
-        {services.map((s) => <ServiceCard service={s} />)}
+      <div class="service-groups">
+        {categories.map((cat) => (
+          <div class="service-group">
+            <h3>{cat.label}</h3>
+            <ul class="chips">
+              {servicesIn(cat.id).map((s) => <li><a href={href(`/services/${s.slug}/`)}>{s.short}</a></li>)}
+            </ul>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -95,5 +123,5 @@ const localService = {
     </div>
   </section>
 
-  <CtaBand heading={`Refrigeration down in ${c.name}? Call now.`} />
+  <CtaBand heading={`Equipment down in ${c.name}? Call now.`} text="24 hours a day, 365 days a year. Tell us the equipment, the brand and what it’s doing; most emergency calls see a technician the same day." />
 </Base>

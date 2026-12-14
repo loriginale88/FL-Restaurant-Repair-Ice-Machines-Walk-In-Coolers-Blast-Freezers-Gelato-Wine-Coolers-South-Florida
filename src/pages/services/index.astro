@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { services } from '../../data/services';
+import { services, categories, servicesIn } from '../../data/services';
 import { breadcrumbSchema } from '../../lib/schema';
 import { absolute } from '../../lib/url';
 
@@ -22,24 +22,31 @@ const itemList = {
 };
 ---
 <Base
-  title="Commercial Refrigeration Repair Services | Restaurant Repair USA"
-  description="Ice machine, walk-in cooler and freezer, blast chiller, gelato machine and wine cooler repair for restaurants in Miami-Dade, Broward and Palm Beach counties."
+  title="Restaurant Equipment Repair Services | Restaurant Repair USA"
+  description="Refrigeration, ice machine, oven, fryer, dish machine and espresso repair, 24/7 emergency service and maintenance plans in Miami-Dade, Broward and Palm Beach."
   schema={[breadcrumbSchema(Astro.site, crumbs), itemList]}
 >
   <section class="page-hero">
     <div class="wrap">
       <Breadcrumbs items={crumbs} />
       <p class="eyebrow">Services</p>
-      <h1>Commercial refrigeration repair services</h1>
-      <p class="lede">Five kinds of equipment that keep a restaurant running, and the ones that hurt most when they stop. Choose yours to see common problems, what a technician checks and how to keep it running.</p>
+      <h1>Restaurant equipment repair services</h1>
+      <p class="lede">From the ice bin to the dish pit: the equipment that keeps a restaurant running, plus 24/7 emergency service and maintenance plans. Choose yours to see common problems, what a technician checks and how to keep it running.</p>
     </div>
   </section>
-  <section class="section">
-    <div class="wrap">
-      <div class="grid services-grid">
-        {services.map((s) => <ServiceCard service={s} headingLevel="h2" />)}
+  {categories.map((c, i) => (
+    <section class:list={['section', i % 2 === 1 && 'section--mist']} aria-labelledby={`cat-${c.id}`}>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">{c.label}</p>
+          <h2 id={`cat-${c.id}`}>{c.heading}</h2>
+          <p class="lede">{c.blurb}</p>
+        </div>
+        <div class="grid grid--3">
+          {servicesIn(c.id).map((s) => <ServiceCard service={s} />)}
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  ))}
   <CtaBand />
 </Base>

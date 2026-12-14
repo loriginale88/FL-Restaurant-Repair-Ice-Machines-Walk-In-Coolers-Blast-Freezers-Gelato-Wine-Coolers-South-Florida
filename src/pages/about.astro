@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { business, telHref, mailHref } from '../data/business';
+import { about as a } from '../data/about';
+import { breadcrumbSchema, businessId } from '../lib/schema';
+import { absolute, href } from '../lib/url';
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'About', path: '/about/' },
+];
+const aboutPage = {
+  '@type': 'AboutPage',
+  url: absolute('/about/', Astro.site),
+  name: a.h1,
+  about: { '@id': businessId(Astro.site) },
+};
+---
+<Base title={a.title} description={a.description} schema={[aboutPage, breadcrumbSchema(Astro.site, crumbs)]}>
+  <section class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <p class="eyebrow">About {business.name}</p>
+      <h1>{a.h1}</h1>
+      <p class="lede">{a.lede}</p>
+      <div class="hero-actions">
+        <a class="btn btn--signal btn--lg" href={telHref}><Icon name="phone" size={20} /> Call {business.phoneDisplay}</a>
+        <a class="btn btn--ghost btn--lg" href={mailHref}><Icon name="mail" size={20} /> Email us</a>
+      </div>
+    </div>
+  </section>
+  {a.sections.map((sec, i) => (
+    <section class:list={['section', 'section--tight', i % 2 === 1 && 'section--mist']}>
+      <div class="wrap article">
+        <h2>{sec.heading}</h2>
+        {sec.paragraphs?.map((p) => <p>{p}</p>)}
+        {sec.bullets && (
+          <ul class="checklist">
+            {sec.bullets.map((b) => <li><Icon name="check" size={18} /> <span>{b}</span></li>)}
+          </ul>
+        )}
+      </div>
+    </section>
+  ))}
+  <section class="section section--tight">
+    <div class="wrap">
+      <ul class="chips">
+        <li><a href={href('/services/')}>Services</a></li>
+        <li><a href={href('/service-areas/')}>Service areas</a></li>
+        <li><a href={href('/guides/')}>Troubleshooting guides</a></li>
+        <li><a href={href('/maintenance-checklist/')}>Maintenance checklist</a></li>
+      </ul>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

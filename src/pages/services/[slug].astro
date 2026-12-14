@@ -7,6 +7,8 @@ import Faq from '../../components/Faq.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { business, telHref, mailHref } from '../../data/business';
 import { services, type Service } from '../../data/services';
+import { guides } from '../../data/guides';
+import { esServices } from '../../data/es';
 import { cities, counties } from '../../data/cities';
 import { href } from '../../lib/url';
 import { serviceSchema, breadcrumbSchema, faqSchema } from '../../lib/schema';
@@ -22,13 +24,20 @@ const crumbs = [
   { name: 'Services', path: '/services/' },
   { name: s.name, path: `/services/${s.slug}/` },
 ];
-const related = services.filter((o) => o.slug !== s.slug);
+const related = [
+  ...services.filter((o) => o.slug !== s.slug && o.category === s.category),
+  ...services.filter((o) => o.slug !== s.slug && o.category !== s.category),
+].slice(0, 4);
 const equipment = s.short.toLowerCase();
+const guide = s.guide ? guides.find((g) => g.slug === s.guide) : undefined;
+const esPage = esServices.find((e) => e.en === s.slug);
+const alternates = esPage ? { en: `/services/${s.slug}/`, es: `/es/servicios/${esPage.slug}/` } : undefined;
 ---
 <Base
   title={s.title}
   description={s.description}
   schema={[serviceSchema(Astro.site, s), breadcrumbSchema(Astro.site, crumbs), faqSchema(s.faqs)]}
+  alternates={alternates}
 >
   <section class="page-hero">
     <div class="wrap">
@@ -54,7 +63,7 @@ const equipment = s.short.toLowerCase();
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Common problems</p>
-        <h2 id="problems-title">Problems we fix on {equipment}</h2>
+        <h2 id="problems-title">{s.problemsTitle ?? `Problems we fix on ${equipment}`}</h2>
       </div>
       <div class="problems">
         {s.problems.map((p) => (
@@ -81,14 +90,29 @@ const equipment = s.short.toLowerCase();
         <ul class="checklist">
           {s.care.map((c) => <li><Icon name="check" size={18} /> <span>{c}</span></li>)}
         </ul>
-        <h3 style="margin-top:28px">Brands we work on</h3>
-        <ul class="brands">
-          {s.brands.map((b) => <li>{b}</li>)}
-        </ul>
-        <p class="note">Don’t see your brand? Call anyway. Brand names belong to their owners.</p>
+        <p class="note">We work on all major commercial makes and models. Have the model and serial number from the data plate ready when you call.</p>
+        {s.slug !== 'preventive-maintenance' && (
+          <p class="note"><a href={href('/maintenance-checklist/')}>Get the free kitchen maintenance checklist</a></p>
+        )}
       </div>
     </div>
   </section>
+
+  {guide && (
+    <section class="section section--tight" aria-labelledby="guide-title">
+      <div class="wrap">
+        <a class="card guide-teaser" href={href(`/guides/${guide.slug}/`)}>
+          <span class="card-icon"><Icon name="book" size={26} /></span>
+          <span>
+            <span class="eyebrow">Troubleshoot it first</span>
+            <span class="card-title" id="guide-title">{guide.h1}</span>
+            <span class="guide-teaser-text">{guide.card}</span>
+          </span>
+          <span class="card-link">Read the guide <Icon name="arrow" size={18} /></span>
+        </a>
+      </div>
+    </section>
+  )}
 
   <Faq faqs={s.faqs} heading={`${s.short} questions`} />
 
@@ -109,11 +133,12 @@ const equipment = s.short.toLowerCase();
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Other services</p>
-        <h2 id="related-title">More equipment we repair</h2>
+        <h2 id="related-title">Related services</h2>
       </div>
       <div class="grid grid--4">
         {related.map((r) => <ServiceCard service={r} />)}
       </div>
+      <p style="margin-top:24px"><a class="btn btn--outline" href={href('/services/')}>All services <Icon name="arrow" size={18} /></a></p>
     </div>
   </section>
 

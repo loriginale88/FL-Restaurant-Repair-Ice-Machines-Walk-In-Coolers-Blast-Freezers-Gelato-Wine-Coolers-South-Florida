@@ -3,36 +3,62 @@ import Logo from './Logo.astro';
 import { business, telHref, mailHref } from '../data/business';
 import { services } from '../data/services';
 import { cities } from '../data/cities';
+import { esServices } from '../data/es';
 import { href } from '../lib/url';
+
+interface Props { lang?: 'en' | 'es' }
+const { lang = 'en' } = Astro.props;
+const es = lang === 'es';
 const year = new Date().getFullYear();
+const countyList = business.counties.join(', ').replace(/, ([^,]*)$/, es ? ' y $1' : ' and $1');
 ---
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      <a class="brand brand--light" href={href('/')}>
+      <a class="brand brand--light" href={href(es ? '/es/' : '/')}>
         <Logo />
         <span class="brand-text">
           <span class="brand-name">{business.name}</span>
-          <span class="brand-sub">South Florida</span>
+          <span class="brand-sub">{es ? 'Sur de la Florida' : 'South Florida'}</span>
         </span>
       </a>
-      <p>{business.tagline}. Serving {business.counties.join(', ').replace(/, ([^,]*)$/, ' and $1')} counties.</p>
+      <p>
+        {es
+          ? `Reparación de equipos de cocina comercial y refrigeración, con servicio de emergencia 24/7. Condados de ${countyList}.`
+          : `${business.tagline}, with 24/7 emergency service. Serving ${countyList} counties.`}
+      </p>
       <p class="footer-contact">
         <a href={telHref}>{business.phoneDisplay}</a><br />
         <a href={mailHref}>{business.email}</a>
       </p>
     </div>
-    <nav aria-label="Services">
-      <p class="footer-head">Services</p>
-      <ul>{services.map((s) => <li><a href={href(`/services/${s.slug}/`)}>{s.name}</a></li>)}</ul>
+    <nav aria-label={es ? 'Servicios' : 'Services'}>
+      <p class="footer-head">{es ? 'Servicios' : 'Services'}</p>
+      <ul>
+        {es
+          ? esServices.map((s) => <li><a href={href(`/es/servicios/${s.slug}/`)}>{s.name}</a></li>)
+          : services.map((s) => <li><a href={href(`/services/${s.slug}/`)}>{s.name}</a></li>)}
+      </ul>
     </nav>
-    <nav aria-label="Service areas" class="footer-areas">
-      <p class="footer-head">Service areas</p>
-      <ul>{cities.map((c) => <li><a href={href(`/service-areas/${c.slug}/`)}>{c.name}</a></li>)}</ul>
+    <nav aria-label={es ? 'Zonas de servicio' : 'Service areas'} class="footer-areas">
+      <p class="footer-head">{es ? 'Zonas de servicio' : 'Service areas'}</p>
+      <ul>{cities.map((c) => <li><a href={href(`/service-areas/${c.slug}/`)} hreflang={es ? 'en' : undefined}>{c.name}</a></li>)}</ul>
     </nav>
   </div>
   <div class="wrap footer-base">
     <p>© {year} {business.name}</p>
-    <p><a href={href('/contact/')}>Contact</a> · <a href={href('/sitemap-index.xml')}>Sitemap</a></p>
+    <p class="footer-links">
+      {es ? (
+        <>
+          <a href={href('/')} hreflang="en" lang="en">English</a> · <a href={href('/sitemap-index.xml')}>Sitemap</a>
+        </>
+      ) : (
+        <>
+          <a href={href('/about/')}>About</a> · <a href={href('/guides/')}>Guides</a> ·
+          <a href={href('/maintenance-checklist/')}>Maintenance checklist</a> · <a href={href('/contact/')}>Contact</a> ·
+          <a href={href('/es/')} hreflang="es" lang="es">Español</a> · <a href={href('/sitemap-index.xml')}>Sitemap</a>
+        </>
+      )}
+    </p>
   </div>
 </footer>

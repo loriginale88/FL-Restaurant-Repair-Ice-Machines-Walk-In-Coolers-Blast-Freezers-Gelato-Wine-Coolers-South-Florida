@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { business, telHref, mailHref } from '../data/business';
+import { checklist as c } from '../data/checklist';
+import { href } from '../lib/url';
+import { breadcrumbSchema, articleSchema } from '../lib/schema';
+
+const path = '/maintenance-checklist/';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Maintenance checklist', path },
+];
+---
+<Base
+  title={c.title}
+  description={c.description}
+  schema={[articleSchema(Astro.site, { path, headline: c.h1, description: c.description }), breadcrumbSchema(Astro.site, crumbs)]}
+>
+  <section class="page-hero no-print">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <span class="page-hero-icon"><Icon name="clipboard" size={30} /></span>
+      <p class="eyebrow">Free checklist</p>
+      <h1>{c.h1}</h1>
+      <p class="lede">{c.intro[0]}</p>
+      <div class="hero-actions">
+        <button class="btn btn--signal btn--lg" type="button" onclick="window.print()"><Icon name="printer" size={20} /> Print the checklist</button>
+        <a class="btn btn--ghost btn--lg" href={href('/services/preventive-maintenance/')}>Maintenance plans</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section checklist-page">
+    <div class="wrap">
+      <div class="print-only print-head">
+        <strong>{business.name}</strong> · {c.h1} · {business.phoneDisplay} · {business.email}
+      </div>
+      {c.intro.slice(1).map((p) => <p class="lede prose no-print">{p}</p>)}
+      <div class="callout">
+        <Icon name="shield" size={24} />
+        <div>
+          <h2 class="card-title">What “PRO” means</h2>
+          <p>{c.proNote}</p>
+        </div>
+      </div>
+      {c.sections.map((sec) => (
+        <section class="cl-section">
+          <h2>{sec.heading}</h2>
+          <p class="cl-owner">{sec.owner}</p>
+          <div class="cl-groups">
+            {sec.groups.map((grp) => (
+              <div class="cl-group">
+                <h3>{grp.equipment}</h3>
+                <ul class="cl-items">
+                  {grp.items.map((it) => (
+                    <li>
+                      <span class="cl-box" aria-hidden="true"></span>
+                      <span>{it.text}{it.pro && <span class="cl-pro" title="Licensed technician">PRO</span>}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+      <p class="print-only">Questions or anything marked PRO: call {business.phoneDisplay}, 24 hours a day.</p>
+    </div>
+  </section>
+  <div class="no-print"><CtaBand heading="Rather hand it to a technician?" text="Our preventive maintenance plans cover the PRO items on a schedule, and we answer 24/7 if something goes down in between." /></div>
+</Base>

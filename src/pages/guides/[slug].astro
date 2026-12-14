@@ -1,0 +1,109 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import { business, telHref } from '../../data/business';
+import { guides } from '../../data/guides';
+import { serviceBySlug } from '../../data/services';
+import type { Guide } from '../../data/types';
+import { href } from '../../lib/url';
+import { articleSchema, breadcrumbSchema, faqSchema } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return guides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+
+interface Props { guide: Guide }
+const { guide: g } = Astro.props;
+const path = `/guides/${g.slug}/`;
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Guides', path: '/guides/' },
+  { name: g.h1, path },
+];
+const service = serviceBySlug(g.service);
+const others = guides.filter((o) => o.slug !== g.slug).slice(0, 3);
+---
+<Base
+  title={g.title}
+  description={g.description}
+  schema={[articleSchema(Astro.site, { path, headline: g.h1, description: g.description }), breadcrumbSchema(Astro.site, crumbs), faqSchema(g.faqs)]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <span class="page-hero-icon"><Icon name={g.icon} size={30} /></span>
+      <p class="eyebrow">Troubleshooting guide</p>
+      <h1>{g.h1}</h1>
+      <p class="lede">{g.intro[0]}</p>
+      <div class="hero-actions">
+        <a class="btn btn--signal btn--lg" href={telHref}><Icon name="phone" size={20} /> Call {business.phoneDisplay}</a>
+        {service && <a class="btn btn--ghost btn--lg" href={href(`/services/${service.slug}/`)}>{service.name}</a>}
+      </div>
+    </div>
+  </section>
+
+  <article class="section">
+    <div class="wrap article">
+      {g.intro.slice(1).map((p) => <p class="lede">{p}</p>)}
+      <div class="callout callout--alert">
+        <Icon name="alert" size={24} />
+        <div>
+          <h2 class="card-title">Safety first</h2>
+          <p>{g.safety}</p>
+        </div>
+      </div>
+      {g.sections.map((sec) => (
+        <section class="article-section">
+          <h2>{sec.heading}</h2>
+          {sec.paragraphs?.map((p) => <p>{p}</p>)}
+          {sec.steps && <ol class="steps">{sec.steps.map((st) => <li>{st}</li>)}</ol>}
+          {sec.bullets && <ul>{sec.bullets.map((b) => <li>{b}</li>)}</ul>}
+        </section>
+      ))}
+    </div>
+  </article>
+
+  <section class="section section--mist" aria-labelledby="call-title">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">When to stop</p>
+        <h2 id="call-title">Stop and call a technician when</h2>
+        <p class="lede">We answer 24 hours a day, 365 days a year, and most emergency calls see a technician the same day.</p>
+        <div class="hero-actions">
+          <a class="btn btn--signal btn--lg" href={telHref}><Icon name="phone" size={20} /> Call {business.phoneDisplay}</a>
+        </div>
+      </div>
+      <ul class="checklist panel-light">
+        {g.callWhen.map((c) => <li><Icon name="alert" size={18} /> <span>{c}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <Faq faqs={g.faqs} heading="Questions about this problem" />
+
+  <section class="section section--mist" aria-labelledby="more-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Keep reading</p>
+        <h2 id="more-title">More troubleshooting guides</h2>
+      </div>
+      <div class="grid grid--4">
+        {service && <ServiceCard service={service} />}
+        {others.map((o) => (
+          <a class="card" href={href(`/guides/${o.slug}/`)}>
+            <span class="card-icon"><Icon name={o.icon} size={28} /></span>
+            <h3 class="card-title">{o.h1}</h3>
+            <p>{o.card}</p>
+            <span class="card-link">Read the guide <Icon name="arrow" size={18} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

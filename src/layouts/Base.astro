@@ -14,8 +14,12 @@ interface Props {
   description: string;
   schema?: object[];
   noindex?: boolean;
+  /** Page language. Spanish pages pass 'es'. */
+  lang?: 'en' | 'es';
+  /** Paths of this page in each language, for hreflang links and the language switch. */
+  alternates?: { en?: string; es?: string };
 }
-const { title, description, schema = [], noindex = false } = Astro.props;
+const { title, description, schema = [], noindex = false, lang = 'en', alternates } = Astro.props;
 const site = Astro.site;
 const canonical = new URL(Astro.url.pathname, site).href;
 const ogImage = absolute('/og.png', site);
@@ -26,7 +30,7 @@ const graph = {
 const jsonLd = JSON.stringify(graph).replace(/</g, '\\u003c');
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -41,7 +45,7 @@ const jsonLd = JSON.stringify(graph).replace(/</g, '\\u003c');
     <meta name="format-detection" content="telephone=no" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={business.name} />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={lang === 'es' ? 'es_US' : 'en_US'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -53,15 +57,18 @@ const jsonLd = JSON.stringify(graph).replace(/</g, '\\u003c');
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    {alternates?.en && <link rel="alternate" hreflang="en" href={absolute(alternates.en, site)} />}
+    {alternates?.es && <link rel="alternate" hreflang="es" href={absolute(alternates.es, site)} />}
+    {alternates?.en && alternates?.es && <link rel="alternate" hreflang="x-default" href={absolute(alternates.en, site)} />}
     <script type="application/ld+json" set:html={jsonLd} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <Header />
+    <Header lang={lang} alternates={alternates} />
     <main id="main"><slot /></main>
-    <Footer />
+    <Footer lang={lang} />
     <nav class="callbar" aria-label="Quick contact">
-      <a class="btn btn--signal" href={telHref}><Icon name="phone" size={18} /> Call {business.phoneDisplay}</a>
+      <a class="btn btn--signal" href={telHref}><Icon name="phone" size={18} /> {lang === 'es' ? 'Llame al' : 'Call'} {business.phoneDisplay}</a>
       <a class="btn btn--ghost-dark" href={mailHref} aria-label={`Email ${business.name}`}><Icon name="mail" size={18} /></a>
     </nav>
   </body>

@@ -1,0 +1,79 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Faq from '../../../components/Faq.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import { business, telHref, mailHref } from '../../../data/business';
+import { esServices } from '../../../data/es';
+import type { EsService } from '../../../data/types';
+import { href, absolute } from '../../../lib/url';
+import { breadcrumbSchema, faqSchema, businessId } from '../../../lib/schema';
+
+export function getStaticPaths() {
+  return esServices.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+interface Props { service: EsService }
+const { service: s } = Astro.props;
+const path = `/es/servicios/${s.slug}/`;
+const crumbs = [
+  { name: 'Inicio', path: '/es/' },
+  { name: 'Servicios', path: '/es/#servicios' },
+  { name: s.name, path },
+];
+const serviceNode = {
+  '@type': 'Service',
+  '@id': absolute(`${path}#service`, Astro.site),
+  name: s.name,
+  description: s.description,
+  url: absolute(path, Astro.site),
+  provider: { '@id': businessId(Astro.site) },
+  areaServed: ['Miami-Dade', 'Broward', 'Palm Beach'].map((c) => ({ '@type': 'AdministrativeArea', name: `${c} County, Florida` })),
+};
+const others = esServices.filter((o) => o.slug !== s.slug);
+---
+<Base
+  title={s.title}
+  description={s.description}
+  schema={[serviceNode, breadcrumbSchema(Astro.site, crumbs), faqSchema(s.faqs)]}
+  lang="es"
+  alternates={{ en: `/services/${s.en}/`, es: path }}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <p class="eyebrow">{s.name}</p>
+      <h1>{s.h1}</h1>
+      <p class="lede">{s.lede}</p>
+      <div class="hero-actions">
+        <a class="btn btn--signal btn--lg" href={telHref}><Icon name="phone" size={20} /> Llame al {business.phoneDisplay}</a>
+        <a class="btn btn--ghost btn--lg" href={mailHref}><Icon name="mail" size={20} /> Escríbanos</a>
+      </div>
+    </div>
+  </section>
+  {s.sections.map((sec, i) => (
+    <section class:list={['section', 'section--tight', i % 2 === 1 && 'section--mist']}>
+      <div class="wrap article">
+        <h2>{sec.heading}</h2>
+        {sec.paragraphs?.map((p) => <p>{p}</p>)}
+        {sec.bullets && (
+          <ul class="checklist">
+            {sec.bullets.map((b) => <li><Icon name="check" size={18} /> <span>{b}</span></li>)}
+          </ul>
+        )}
+      </div>
+    </section>
+  ))}
+  <Faq faqs={s.faqs} heading="Preguntas frecuentes" eyebrow="Preguntas" />
+  <section class="section section--mist section--tight" aria-labelledby="otros-title">
+    <div class="wrap">
+      <h2 id="otros-title" class="card-title">Otros servicios</h2>
+      <ul class="chips">
+        {others.map((o) => <li><a href={href(`/es/servicios/${o.slug}/`)}>{o.name}</a></li>)}
+        <li><a href={href(`/services/${s.en}/`)} hreflang="en" lang="en">English version</a></li>
+      </ul>
+    </div>
+  </section>
+  <CtaBand lang="es" />
+</Base>

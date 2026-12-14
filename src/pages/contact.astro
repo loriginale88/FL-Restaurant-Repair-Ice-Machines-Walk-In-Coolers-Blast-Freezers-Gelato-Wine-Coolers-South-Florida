@@ -17,7 +17,7 @@ const contactPage = {
   about: { '@id': businessId(Astro.site) },
 };
 const ready = [
-  'The type of equipment: ice machine, walk-in, blast chiller, gelato machine or wine cooler',
+  'The type of equipment: ice machine, walk-in, reach-in, oven, fryer, dish machine, espresso machine or something else',
   'The brand, model and serial number from the data plate, if you can get to it',
   'What it’s doing: warm, icing up, leaking, noisy, an error code on the display',
   'When it started, and whether anything changed: a power outage, a move, a cleaning',
@@ -25,16 +25,16 @@ const ready = [
 ];
 ---
 <Base
-  title={`Contact ${business.name} | South Florida Refrigeration Repair`}
-  description={`Request commercial refrigeration repair in Miami-Dade, Broward or Palm Beach. Call ${business.phoneDisplay} or email ${business.email}.`}
+  title={`Contact ${business.name} | 24/7 Equipment Repair`}
+  description={`Request restaurant equipment or refrigeration repair in Miami-Dade, Broward or Palm Beach, 24/7. Call ${business.phoneDisplay} or email ${business.email}.`}
   schema={[contactPage, breadcrumbSchema(Astro.site, crumbs)]}
 >
   <section class="page-hero">
     <div class="wrap">
       <Breadcrumbs items={crumbs} />
       <p class="eyebrow">Contact</p>
-      <h1>Request refrigeration repair</h1>
-      <p class="lede">Call for anything urgent. Email works well for scheduling, quotes and maintenance.</p>
+      <h1>Request equipment repair</h1>
+      <p class="lede">Call for anything urgent: we answer 24 hours a day, 365 days a year, and most emergency calls see a technician the same day. Email works well for scheduling, quotes and maintenance plans.</p>
     </div>
   </section>
   <section class="section">
