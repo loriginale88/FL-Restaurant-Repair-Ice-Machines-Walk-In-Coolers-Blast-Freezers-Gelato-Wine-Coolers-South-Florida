@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { services } from '../../data/services';
+import { breadcrumbSchema } from '../../lib/schema';
+import { absolute } from '../../lib/url';
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Services', path: '/services/' },
+];
+const itemList = {
+  '@type': 'ItemList',
+  itemListElement: services.map((s, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: s.name,
+    url: absolute(`/services/${s.slug}/`, Astro.site),
+  })),
+};
+---
+<Base
+  title="Commercial Refrigeration Repair Services | Restaurant Repair USA"
+  description="Ice machine, walk-in cooler and freezer, blast chiller, gelato machine and wine cooler repair for restaurants in Miami-Dade, Broward and Palm Beach counties."
+  schema={[breadcrumbSchema(Astro.site, crumbs), itemList]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <p class="eyebrow">Services</p>
+      <h1>Commercial refrigeration repair services</h1>
+      <p class="lede">Five kinds of equipment that keep a restaurant running, and the ones that hurt most when they stop. Choose yours to see common problems, what a technician checks and how to keep it running.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="grid services-grid">
+        {services.map((s) => <ServiceCard service={s} headingLevel="h2" />)}
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

@@ -1,0 +1,56 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { business, telHref } from '../data/business';
+import { services } from '../data/services';
+import { href } from '../lib/url';
+
+const path = Astro.url.pathname;
+const nav = [
+  { label: 'Services', path: '/services/' },
+  { label: 'Service areas', path: '/service-areas/' },
+  { label: 'Contact', path: '/contact/' },
+];
+const isCurrent = (p: string) => path.startsWith(href(p));
+---
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href={href('/')}>
+      <Logo />
+      <span class="brand-text">
+        <span class="brand-name">{business.name}</span>
+        <span class="brand-sub">South Florida</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      {nav.map((item) => (
+        <a href={href(item.path)} aria-current={isCurrent(item.path) ? 'page' : undefined}>{item.label}</a>
+      ))}
+    </nav>
+
+    <a class="btn btn--signal header-call" href={telHref}>
+      <Icon name="phone" size={18} />
+      <span class="header-call-text">{business.phoneDisplay}</span>
+      <span class="sr-only">Call {business.name}</span>
+    </a>
+
+    <details class="mnav">
+      <summary aria-label="Open menu">
+        <Icon name="menu" class="mnav-open" />
+        <Icon name="close" class="mnav-close" />
+      </summary>
+      <div class="mnav-panel">
+        <p class="mnav-label">Services</p>
+        <ul>
+          {services.map((s) => <li><a href={href(`/services/${s.slug}/`)}>{s.short}</a></li>)}
+        </ul>
+        <p class="mnav-label">More</p>
+        <ul>
+          <li><a href={href('/service-areas/')}>Service areas</a></li>
+          <li><a href={href('/contact/')}>Contact</a></li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</header>

@@ -1,0 +1,185 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { business, telHref, mailHref } from '../data/business';
+import { services } from '../data/services';
+import { cities, counties, citiesInCounty } from '../data/cities';
+import { href } from '../lib/url';
+import { faqSchema } from '../lib/schema';
+
+const ranges = [
+  { icon: 'walkin', name: 'Walk-in cooler', note: 'Food code cold holding', val: '≤ 41°F' },
+  { icon: 'walkin', name: 'Walk-in freezer', note: 'Typical setpoint', val: '≤ 0°F' },
+  { icon: 'blast', name: 'Blast chiller', note: 'Then to 41°F within 4 more hours', val: '135→70°F · 2 h' },
+  { icon: 'gelato', name: 'Gelato display case', note: 'Typical serving range', val: '7–12°F' },
+  { icon: 'wine', name: 'Wine storage', note: 'Steady, with humidity', val: '55°F' },
+] as const;
+
+const symptoms = [
+  { text: 'Ice machine making less ice', sub: 'Scale, dirty condenser, water filter', slug: 'ice-machine-repair' },
+  { text: 'Cloudy, soft or small ice cubes', sub: 'Water pressure, inlet valve, scale', slug: 'ice-machine-repair' },
+  { text: 'Walk-in won’t hold temperature', sub: 'Condenser, gaskets, defrost, refrigerant', slug: 'walk-in-cooler-repair' },
+  { text: 'Ice on the evaporator coil', sub: 'Defrost heater, timer, door seals', slug: 'walk-in-cooler-repair' },
+  { text: 'Blast chiller cycles running long', sub: 'Fans, probe, condenser, load', slug: 'blast-freezer-repair' },
+  { text: 'Gelato coming out soft or icy', sub: 'Blades, condenser, refrigerant', slug: 'gelato-machine-repair' },
+  { text: 'Fogged gelato or bakery case glass', sub: 'Glass heaters, seals, humidity', slug: 'gelato-machine-repair' },
+  { text: 'Wine cooler temperature swings', sub: 'Sensor, fans, ventilation', slug: 'wine-cooler-repair' },
+];
+
+const countyList = counties.join(', ').replace(/, ([^,]*)$/, ' and $1');
+
+const faqs = [
+  {
+    q: 'What refrigeration equipment do you repair?',
+    a: `Commercial ice machines, walk-in coolers and freezers, blast chillers and blast freezers, gelato batch freezers and display cases, and commercial wine coolers and wine room cooling units.`,
+  },
+  {
+    q: 'Which areas do you serve?',
+    a: `Restaurants and food businesses across ${countyList} counties, including ${cities.map((c) => c.name).join(', ')}.`,
+  },
+  {
+    q: 'How do I request service?',
+    a: `Call ${business.phoneDisplay} or email ${business.email}. Tell us the type of equipment, the brand and model if you have it, what it’s doing and where it’s located.`,
+  },
+  {
+    q: 'My walk-in or freezer stopped cooling. What should I do first?',
+    a: 'Keep the door closed, check that the unit’s breaker hasn’t tripped and that the condensing unit is running, and move the most sensitive product to another unit or onto ice if you can. Note the temperature and time for your food safety records, then call.',
+  },
+];
+---
+<Base
+  title="Restaurant Refrigeration Repair in South Florida | Restaurant Repair USA"
+  description="Commercial refrigeration repair for South Florida restaurants: ice machines, walk-in coolers and freezers, blast chillers, gelato machines and wine coolers. Miami-Dade, Broward and Palm Beach. Call (866) 627-7889."
+  schema={[faqSchema(faqs)]}
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Miami-Dade · Broward · Palm Beach</p>
+        <h1>Restaurant refrigeration repair in <em>South&nbsp;Florida</em></h1>
+        <p class="lede">
+          Ice machines, walk-in coolers and freezers, blast chillers, gelato machines and wine coolers.
+          One call for the equipment that keeps your food safe and your bar running.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--signal btn--lg" href={telHref}><Icon name="phone" size={20} /> Call {business.phoneDisplay}</a>
+          <a class="btn btn--ghost btn--lg" href={mailHref}><Icon name="mail" size={20} /> Email us</a>
+        </div>
+        <ul class="hero-points">
+          <li><Icon name="check" size={18} /> Restaurants, bars, hotels and clubs</li>
+          <li><Icon name="check" size={18} /> All major commercial brands</li>
+          <li><Icon name="check" size={18} /> {cities.length} cities across 3 counties</li>
+        </ul>
+      </div>
+
+      <aside class="panel" aria-labelledby="ranges-title">
+        <div class="panel-head">
+          <p class="panel-title" id="ranges-title">Where your equipment should be</p>
+          <span class="panel-dot" aria-hidden="true"></span>
+        </div>
+        <ul class="panel-rows">
+          {ranges.map((r) => (
+            <li class="panel-row">
+              <Icon name={r.icon} size={22} />
+              <span class="panel-name">{r.name}<small>{r.note}</small></span>
+              <span class="panel-val">{r.val}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="panel-foot">Food code figures are from the FDA Food Code, which Florida enforces. Other ranges are typical and vary by manufacturer and recipe.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">What we repair</p>
+          <h2 id="services-title">Commercial refrigeration, from the ice bin to the wine wall</h2>
+        </div>
+        <a class="btn btn--outline" href={href('/services/')}>All services <Icon name="arrow" size={18} /></a>
+      </div>
+      <div class="grid services-grid">
+        {services.map((s) => <ServiceCard service={s} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist" aria-labelledby="symptoms-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Troubleshooting</p>
+        <h2 id="symptoms-title">What’s your equipment doing?</h2>
+        <p class="lede">Pick the symptom closest to yours to see the usual causes and what a repair involves.</p>
+      </div>
+      <ul class="symptoms">
+        {symptoms.map((s) => (
+          <li>
+            <a href={href(`/services/${s.slug}/#problems`)}>
+              <span>{s.text}<small>{s.sub}</small></span>
+              <Icon name="arrow" size={20} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="climate-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Local conditions</p>
+        <h2 id="climate-title">Why South Florida is hard on refrigeration</h2>
+        <p class="lede">Equipment rated for average conditions runs in some of the toughest ones in the country here. Three things do most of the damage.</p>
+      </div>
+      <div class="climate">
+        <div>
+          <Icon name="sun" size={32} />
+          <h3>Heat</h3>
+          <p>Condensers reject heat into the air around them. In a hot kitchen, a summer back room or a sunny rooftop, they work harder, cool less and wear out sooner. Ice machines lose production as room and water temperatures rise.</p>
+        </div>
+        <div>
+          <Icon name="drop" size={32} />
+          <h3>Humidity</h3>
+          <p>Every door opening lets in wet air that turns into frost on evaporator coils and water on the floor. Humidity strains defrost systems, door gaskets and heaters, and fogs display glass.</p>
+        </div>
+        <div>
+          <Icon name="wave" size={32} />
+          <h3>Salt air and hard water</h3>
+          <p>Near the coast, salt air corrodes condenser coils and outdoor units. Mineral-heavy water scales up ice machine evaporators and water-cooled condensers, cutting capacity a little more every month.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist" aria-labelledby="areas-title">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">Service areas</p>
+          <h2 id="areas-title">Serving restaurants across three counties</h2>
+        </div>
+        <a class="btn btn--outline" href={href('/service-areas/')}>All service areas <Icon name="arrow" size={18} /></a>
+      </div>
+      <div class="areas">
+        {counties.map((county) => (
+          <div class="area-col">
+            <h3><Icon name="pin" size={20} /> {county} County</h3>
+            <ul>
+              {citiesInCounty(county).map((c) => (
+                <li><a href={href(`/service-areas/${c.slug}/`)}>{c.name} <Icon name="arrow" size={18} /></a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Faq faqs={faqs} />
+  <CtaBand />
+</Base>

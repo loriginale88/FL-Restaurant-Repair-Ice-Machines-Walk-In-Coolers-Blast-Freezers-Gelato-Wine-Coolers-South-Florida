@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+import { business, telHref, mailHref } from '../data/business';
+interface Props { heading?: string; text?: string }
+const {
+  heading = 'Equipment down? Call now.',
+  text = 'Tell us the equipment, the brand and what it’s doing. Have the model and serial number from the data plate handy if you can.',
+} = Astro.props;
+---
+<section class="cta-band" aria-label="Contact">
+  <div class="wrap cta-inner">
+    <div>
+      <h2>{heading}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn--signal btn--lg" href={telHref}><Icon name="phone" size={20} /> {business.phoneDisplay}</a>
+      <a class="btn btn--ghost btn--lg" href={mailHref}><Icon name="mail" size={20} /> Email us</a>
+    </div>
+  </div>
+</section>

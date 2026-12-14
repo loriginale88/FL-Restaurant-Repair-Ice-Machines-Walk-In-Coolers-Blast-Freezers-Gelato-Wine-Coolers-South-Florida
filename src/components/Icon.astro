@@ -1,0 +1,44 @@
+---
+/** Hand-drawn 24px line icons. Decorative unless a label is passed. */
+const paths = {
+  ice: '<path d="M8 7 13 9.5V15.5L8 18 3 15.5V9.5Z"/><path d="M3 9.5 8 12l5-2.5M8 12v6"/><path d="M13 4.75 16.5 3 20 4.75v4.75L16.5 11.25 13 9.5Z"/><path d="M13 4.75 16.5 6.5 20 4.75M16.5 6.5v4.75"/>',
+  walkin: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 21V8h8v13"/><path d="M13.5 13.5v3"/><path d="M6 5.5h12"/>',
+  blast: '<path d="M14 6v12M8.8 9l10.4 6M8.8 15l10.4-6"/><path d="M12.3 6.6 14 8l1.7-1.4M12.3 17.4 14 16l1.7 1.4"/><path d="M2 9h4M1.5 12h4.5M2 15h4"/>',
+  gelato: '<path d="M6.5 11h11L12 21.5Z"/><path d="M6.5 11a5.5 5.5 0 0 1 11 0"/><path d="M9 11.2a3 3 0 0 1 3-3"/><path d="m9.2 14 4.6 4M14.8 14l-3.6 3.5"/>',
+  wine: '<path d="M8 2h3v4.5c1.5 1 2 2.2 2 3.8V21a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V10.3c0-1.6.5-2.8 2-3.8Z"/><path d="M6 14h7"/><path d="M15.5 9h5l-.3 3.3a2.2 2.2 0 0 1-4.4 0Z"/><path d="M18 14.6V21M16 21h4"/>',
+  phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/>',
+  mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  drop: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/><path d="M9 14.5a3 3 0 0 0 3 3"/>',
+  wave: '<path d="M2 8c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 13c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 18c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  close: '<path d="M6 6l12 12M18 6 6 18"/>',
+} as const;
+
+interface Props {
+  name: keyof typeof paths;
+  size?: number;
+  label?: string;
+  class?: string;
+}
+const { name, size = 24, label, class: cls } = Astro.props;
+---
+<svg
+  class:list={['icon', cls]}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+  set:html={paths[name]}
+/>

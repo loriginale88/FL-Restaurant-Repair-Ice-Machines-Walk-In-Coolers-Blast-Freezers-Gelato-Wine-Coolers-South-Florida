@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { business, telHref } from '../data/business';
+import { href } from '../lib/url';
+---
+<Base title={`Page not found | ${business.name}`} description="The page you were looking for doesn’t exist." noindex>
+  <section class="section notfound">
+    <div class="wrap">
+      <p class="eyebrow">404</p>
+      <h1>This page is out of service.</h1>
+      <p class="lede">The page you were looking for doesn’t exist or has moved.</p>
+      <div class="hero-actions">
+        <a class="btn btn--signal btn--lg" href={href('/')}>Go to the home page</a>
+        <a class="btn btn--outline btn--lg" href={telHref}><Icon name="phone" size={20} /> {business.phoneDisplay}</a>
+      </div>
+    </div>
+  </section>
+</Base>

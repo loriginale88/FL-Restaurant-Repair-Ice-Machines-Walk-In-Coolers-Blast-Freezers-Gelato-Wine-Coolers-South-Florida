@@ -1,0 +1,121 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { business, telHref, mailHref } from '../../data/business';
+import { services, type Service } from '../../data/services';
+import { cities, counties } from '../../data/cities';
+import { href } from '../../lib/url';
+import { serviceSchema, breadcrumbSchema, faqSchema } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+interface Props { service: Service }
+const { service: s } = Astro.props;
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Services', path: '/services/' },
+  { name: s.name, path: `/services/${s.slug}/` },
+];
+const related = services.filter((o) => o.slug !== s.slug);
+const equipment = s.short.toLowerCase();
+---
+<Base
+  title={s.title}
+  description={s.description}
+  schema={[serviceSchema(Astro.site, s), breadcrumbSchema(Astro.site, crumbs), faqSchema(s.faqs)]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <span class="page-hero-icon"><Icon name={s.icon} size={30} /></span>
+      <p class="eyebrow">{s.name}</p>
+      <h1>{s.h1}</h1>
+      <p class="lede">{s.intro[0]}</p>
+      <div class="hero-actions">
+        <a class="btn btn--signal btn--lg" href={telHref}><Icon name="phone" size={20} /> Call {business.phoneDisplay}</a>
+        <a class="btn btn--ghost btn--lg" href={mailHref}><Icon name="mail" size={20} /> Email us</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <p class="lede prose">{s.intro[1]}</p>
+    </div>
+  </section>
+
+  <section class="section section--mist" id="problems" aria-labelledby="problems-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Common problems</p>
+        <h2 id="problems-title">Problems we fix on {equipment}</h2>
+      </div>
+      <div class="problems">
+        {s.problems.map((p) => (
+          <div class="problem">
+            <h3>{p.title}</h3>
+            <p>{p.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="visit-title">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">The service call</p>
+        <h2 id="visit-title">What a technician checks</h2>
+        <ul class="checklist">
+          {s.checks.map((c) => <li><Icon name="check" size={18} /> <span>{c}</span></li>)}
+        </ul>
+      </div>
+      <div class="panel-light">
+        <h2 class="card-title" style="font-size:1.5rem">Keep it running between visits</h2>
+        <ul class="checklist">
+          {s.care.map((c) => <li><Icon name="check" size={18} /> <span>{c}</span></li>)}
+        </ul>
+        <h3 style="margin-top:28px">Brands we work on</h3>
+        <ul class="brands">
+          {s.brands.map((b) => <li>{b}</li>)}
+        </ul>
+        <p class="note">Don’t see your brand? Call anyway. Brand names belong to their owners.</p>
+      </div>
+    </div>
+  </section>
+
+  <Faq faqs={s.faqs} heading={`${s.short} questions`} />
+
+  <section class="section section--mist" aria-labelledby="areas-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Service areas</p>
+        <h2 id="areas-title">{s.name} near you</h2>
+        <p class="lede">We cover restaurants across {counties.join(', ').replace(/, ([^,]*)$/, ' and $1')} counties.</p>
+      </div>
+      <ul class="chips">
+        {cities.map((c) => <li><a href={href(`/service-areas/${c.slug}/`)}>{c.name}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="related-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Other services</p>
+        <h2 id="related-title">More equipment we repair</h2>
+      </div>
+      <div class="grid grid--4">
+        {related.map((r) => <ServiceCard service={r} />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand heading={`${s.short} down? Call now.`} />
+</Base>

@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+import type { Service } from '../data/services';
+import { href } from '../lib/url';
+interface Props { service: Service; headingLevel?: 'h2' | 'h3' }
+const { service: s, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+---
+<a class="card service-card" href={href(`/services/${s.slug}/`)}>
+  <span class="card-icon"><Icon name={s.icon} size={28} /></span>
+  <H class="card-title">{s.name}</H>
+  <p>{s.card}</p>
+  <span class="card-link">Learn more <Icon name="arrow" size={18} /></span>
+</a>

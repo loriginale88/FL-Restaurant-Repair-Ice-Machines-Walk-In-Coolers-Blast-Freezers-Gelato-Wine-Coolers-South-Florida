@@ -1,0 +1,97 @@
+import { business } from '../data/business';
+import { cities, counties } from '../data/cities';
+import { services } from '../data/services';
+import { absolute } from './url';
+
+type Site = URL | undefined;
+
+export const businessId = (site: Site) => absolute('/#business', site);
+
+const areaServed = () => [
+  ...counties.map((c) => ({ '@type': 'AdministrativeArea', name: `${c} County, Florida` })),
+  ...cities.map((c) => ({ '@type': 'City', name: `${c.name}, Florida` })),
+];
+
+export function websiteSchema(site: Site) {
+  return {
+    '@type': 'WebSite',
+    '@id': absolute('/#website', site),
+    url: absolute('/', site),
+    name: business.name,
+    inLanguage: 'en-US',
+    publisher: { '@id': businessId(site) },
+  };
+}
+
+export function businessSchema(site: Site) {
+  return {
+    '@type': 'HVACBusiness',
+    '@id': businessId(site),
+    name: business.name,
+    description: business.description,
+    url: absolute('/', site),
+    telephone: business.phoneSchema,
+    email: business.email,
+    logo: absolute('/logo.png', site),
+    image: absolute('/og.png', site),
+    address: { '@type': 'PostalAddress', addressRegion: 'FL', addressCountry: 'US' },
+    areaServed: areaServed(),
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      telephone: business.phoneSchema,
+      email: business.email,
+      areaServed: 'US-FL',
+      availableLanguage: ['English'],
+    },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Commercial refrigeration repair',
+      itemListElement: services.map((s) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: s.name,
+          url: absolute(`/services/${s.slug}/`, site),
+        },
+      })),
+    },
+  };
+}
+
+export function serviceSchema(site: Site, s: (typeof services)[number]) {
+  return {
+    '@type': 'Service',
+    '@id': absolute(`/services/${s.slug}/#service`, site),
+    name: s.name,
+    serviceType: s.serviceType,
+    description: s.description,
+    url: absolute(`/services/${s.slug}/`, site),
+    provider: { '@id': businessId(site) },
+    areaServed: areaServed(),
+    brand: s.brands.map((b) => ({ '@type': 'Brand', name: b })),
+  };
+}
+
+export function breadcrumbSchema(site: Site, items: { name: string; path: string }[]) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: item.name,
+      item: absolute(item.path, site),
+    })),
+  };
+}
+
+export function faqSchema(faqs: { q: string; a: string }[]) {
+  return {
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  };
+}

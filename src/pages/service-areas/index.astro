@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { counties, citiesInCounty } from '../../data/cities';
+import { href } from '../../lib/url';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Service areas', path: '/service-areas/' },
+];
+---
+<Base
+  title="Service Areas: Miami-Dade, Broward & Palm Beach | Restaurant Repair USA"
+  description="Commercial refrigeration repair for restaurants in Miami, Miami Beach, Fort Lauderdale, Boca Raton, West Palm Beach and across Miami-Dade, Broward and Palm Beach counties."
+  schema={[breadcrumbSchema(Astro.site, crumbs)]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <p class="eyebrow">Service areas</p>
+      <h1>Serving restaurants across South Florida</h1>
+      <p class="lede">We repair commercial refrigeration in Miami-Dade, Broward and Palm Beach counties. Choose your city for local details.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="areas">
+        {counties.map((county) => (
+          <div class="area-col">
+            <h2 class="card-title" style="display:flex;align-items:center;gap:10px"><Icon name="pin" size={20} /> {county} County</h2>
+            <ul>
+              {citiesInCounty(county).map((c) => (
+                <li><a href={href(`/service-areas/${c.slug}/`)}>{c.name} <Icon name="arrow" size={18} /></a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p class="note">Not on the list? Call us. If you’re in Miami-Dade, Broward or Palm Beach County, we can likely help.</p>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

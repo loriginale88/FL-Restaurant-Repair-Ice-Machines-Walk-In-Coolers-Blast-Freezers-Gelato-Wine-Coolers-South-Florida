@@ -1,0 +1,68 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import fontUrl from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { business, telHref, mailHref } from '../data/business';
+import { href, absolute } from '../lib/url';
+import { businessSchema, websiteSchema } from '../lib/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  schema?: object[];
+  noindex?: boolean;
+}
+const { title, description, schema = [], noindex = false } = Astro.props;
+const site = Astro.site;
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = absolute('/og.png', site);
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [websiteSchema(site), businessSchema(site), ...schema],
+};
+const jsonLd = JSON.stringify(graph).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={href('/apple-touch-icon.png')} />
+    <link rel="sitemap" type="application/xml" href={href('/sitemap-index.xml')} />
+    <meta name="theme-color" content="#08202f" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${business.name}: ${business.tagline}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={jsonLd} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+    <nav class="callbar" aria-label="Quick contact">
+      <a class="btn btn--signal" href={telHref}><Icon name="phone" size={18} /> Call {business.phoneDisplay}</a>
+      <a class="btn btn--ghost-dark" href={mailHref} aria-label={`Email ${business.name}`}><Icon name="mail" size={18} /></a>
+    </nav>
+  </body>
+</html>

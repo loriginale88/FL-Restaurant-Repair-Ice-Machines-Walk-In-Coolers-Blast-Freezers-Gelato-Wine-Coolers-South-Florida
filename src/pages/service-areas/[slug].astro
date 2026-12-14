@@ -1,0 +1,99 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { business, telHref, mailHref } from '../../data/business';
+import { services } from '../../data/services';
+import { cities, cityBySlug, type City } from '../../data/cities';
+import { href, absolute } from '../../lib/url';
+import { breadcrumbSchema, businessId } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return cities.map((city) => ({ params: { slug: city.slug }, props: { city } }));
+}
+
+interface Props { city: City }
+const { city: c } = Astro.props;
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Service areas', path: '/service-areas/' },
+  { name: c.name, path: `/service-areas/${c.slug}/` },
+];
+const nearby = c.nearby.map(cityBySlug).filter((x): x is City => Boolean(x));
+const localService = {
+  '@type': 'Service',
+  '@id': absolute(`/service-areas/${c.slug}/#service`, Astro.site),
+  name: `Commercial refrigeration repair in ${c.name}, FL`,
+  serviceType: 'Commercial refrigeration repair',
+  provider: { '@id': businessId(Astro.site) },
+  areaServed: {
+    '@type': 'City',
+    name: `${c.name}, Florida`,
+    containedInPlace: { '@type': 'AdministrativeArea', name: `${c.county} County, Florida` },
+  },
+  url: absolute(`/service-areas/${c.slug}/`, Astro.site),
+};
+---
+<Base
+  title={`Restaurant Refrigeration Repair in ${c.name}, FL | ${business.name}`}
+  description={`Ice machine, walk-in cooler, blast freezer, gelato machine and wine cooler repair for restaurants in ${c.name}, ${c.county} County. Call ${business.phoneDisplay}.`}
+  schema={[localService, breadcrumbSchema(Astro.site, crumbs)]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <p class="eyebrow">{c.county} County</p>
+      <h1>Restaurant refrigeration repair in {c.name}, FL</h1>
+      <p class="lede">{c.intro}</p>
+      <div class="hero-actions">
+        <a class="btn btn--signal btn--lg" href={telHref}><Icon name="phone" size={20} /> Call {business.phoneDisplay}</a>
+        <a class="btn btn--ghost btn--lg" href={mailHref}><Icon name="mail" size={20} /> Email us</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap split">
+      <div class="callout">
+        <Icon name="pin" size={24} />
+        <div>
+          <h2 class="card-title">{c.note.title}</h2>
+          <p>{c.note.body}</p>
+        </div>
+      </div>
+      <div>
+        <h2 class="card-title">Areas in and around {c.name}</h2>
+        <ul class="chips">
+          {c.neighborhoods.map((n) => <li><span>{n}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Services in {c.name}</p>
+        <h2 id="services-title">Refrigeration repair for {c.name} restaurants</h2>
+        <p class="lede">From the bar’s ice machine to the walk-in out back, these are the units we repair for {c.name} kitchens.</p>
+      </div>
+      <div class="grid services-grid">
+        {services.map((s) => <ServiceCard service={s} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="nearby-title">
+    <div class="wrap">
+      <h2 id="nearby-title" class="card-title">Also serving nearby</h2>
+      <ul class="chips">
+        {nearby.map((n) => <li><a href={href(`/service-areas/${n.slug}/`)}>{n.name}</a></li>)}
+        <li><a href={href('/service-areas/')}>All service areas</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand heading={`Refrigeration down in ${c.name}? Call now.`} />
+</Base>

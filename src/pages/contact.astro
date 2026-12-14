@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { business, telHref, mailHref } from '../data/business';
+import { breadcrumbSchema, businessId } from '../lib/schema';
+import { absolute } from '../lib/url';
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Contact', path: '/contact/' },
+];
+const contactPage = {
+  '@type': 'ContactPage',
+  url: absolute('/contact/', Astro.site),
+  name: `Contact ${business.name}`,
+  about: { '@id': businessId(Astro.site) },
+};
+const ready = [
+  'The type of equipment: ice machine, walk-in, blast chiller, gelato machine or wine cooler',
+  'The brand, model and serial number from the data plate, if you can get to it',
+  'What it’s doing: warm, icing up, leaking, noisy, an error code on the display',
+  'When it started, and whether anything changed: a power outage, a move, a cleaning',
+  'Your address, hours and any access notes, such as roof access or loading dock',
+];
+---
+<Base
+  title={`Contact ${business.name} | South Florida Refrigeration Repair`}
+  description={`Request commercial refrigeration repair in Miami-Dade, Broward or Palm Beach. Call ${business.phoneDisplay} or email ${business.email}.`}
+  schema={[contactPage, breadcrumbSchema(Astro.site, crumbs)]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <p class="eyebrow">Contact</p>
+      <h1>Request refrigeration repair</h1>
+      <p class="lede">Call for anything urgent. Email works well for scheduling, quotes and maintenance.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="contact-cards">
+        <a class="card contact-card" href={telHref}>
+          <span class="card-icon"><Icon name="phone" size={26} /></span>
+          <span class="label">Phone</span>
+          <span class="big">{business.phoneDisplay}</span>
+          <span class="card-link">Call now <Icon name="arrow" size={18} /></span>
+        </a>
+        <a class="card contact-card" href={mailHref}>
+          <span class="card-icon"><Icon name="mail" size={26} /></span>
+          <span class="label">Email</span>
+          <span class="big">{business.email}</span>
+          <span class="card-link">Send an email <Icon name="arrow" size={18} /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="section section--mist" aria-labelledby="ready-title">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Before you call</p>
+        <h2 id="ready-title">Make the first call count</h2>
+        <p class="lede">A few details up front help the technician arrive with the right parts and tools.</p>
+      </div>
+      <ul class="checklist panel-light">
+        {ready.map((r) => <li><Icon name="check" size={18} /> <span>{r}</span></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
