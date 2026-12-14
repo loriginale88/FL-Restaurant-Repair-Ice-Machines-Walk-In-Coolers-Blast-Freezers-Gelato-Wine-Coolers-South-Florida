@@ -6,6 +6,7 @@ import Faq from '../../../components/Faq.astro';
 import CtaBand from '../../../components/CtaBand.astro';
 import { business, telHref, mailHref } from '../../../data/business';
 import { esServices } from '../../../data/es';
+import { counties } from '../../../data/cities';
 import type { EsService } from '../../../data/types';
 import { href, absolute } from '../../../lib/url';
 import { breadcrumbSchema, faqSchema, businessId } from '../../../lib/schema';
@@ -29,7 +30,7 @@ const serviceNode = {
   description: s.description,
   url: absolute(path, Astro.site),
   provider: { '@id': businessId(Astro.site) },
-  areaServed: ['Miami-Dade', 'Broward', 'Palm Beach'].map((c) => ({ '@type': 'AdministrativeArea', name: `${c} County, Florida` })),
+  areaServed: counties.map((c) => ({ '@type': 'AdministrativeArea', name: `${c} County, Florida` })),
 };
 const others = esServices.filter((o) => o.slug !== s.slug);
 ---

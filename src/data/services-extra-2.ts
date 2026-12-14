@@ -10,11 +10,11 @@ export const servicesExtra2: Service[] = [
     serviceType: 'Commercial dishwasher and dish machine repair',
     title: 'Commercial Dishwasher Repair | Restaurant Repair USA',
     description:
-      'Commercial dishwasher repair in Miami-Dade, Broward and Palm Beach. High-temp and chemical machines not sanitizing, filling or draining. Call (866) 627-7889.',
+      'Commercial dishwasher repair in Broward, Palm Beach and Martin. High-temp and chemical machines not sanitizing, filling or draining. Call (866) 627-7889.',
     h1: 'Commercial dishwasher repair for South Florida kitchens',
     card: 'High-temp and chemical dish machines that won’t sanitize, fill, drain or get dishes clean. Undercounter, door-type and conveyor units.',
     intro: [
-      'When the dish machine can’t sanitize, you can’t put clean plates on the line, and a health inspector treats that as a food safety failure, not an inconvenience. We repair dish machines of every common type, from undercounter units to door-type and conveyor machines, high-temp or chemical-sanitizing, for restaurants, hotels and clubs across Miami-Dade, Broward and Palm Beach counties, with emergency service 24/7.',
+      'When the dish machine can’t sanitize, you can’t put clean plates on the line, and a health inspector treats that as a food safety failure, not an inconvenience. We repair dish machines of every common type, from undercounter units to door-type and conveyor machines, high-temp or chemical-sanitizing, for restaurants, hotels and clubs across Broward, Palm Beach and Martin counties, with emergency service 24/7.',
       'Most dish machine calls come down to two questions: is the machine reaching its sanitizing temperature or chemical level, and is water moving the way it should? South Florida’s hard water adds a third. Scale builds up on rinse jets and heating elements, so the spray weakens and the elements run hot and fail early.',
     ],
     problems: [
@@ -92,11 +92,11 @@ export const servicesExtra2: Service[] = [
     serviceType: 'Commercial espresso machine repair',
     title: 'Espresso Machine Repair | Restaurant Repair USA',
     description:
-      'Commercial espresso machine repair for cafés and restaurants in Miami-Dade, Broward and Palm Beach. Pressure loss, weak steam and leaks. Call (866) 627-7889.',
+      'Commercial espresso machine repair for cafés and restaurants in Broward, Palm Beach and Martin. Pressure loss, weak steam and leaks. Call (866) 627-7889.',
     h1: 'Commercial espresso machine repair in South Florida',
     card: 'Low brew pressure, weak or no steam, leaking group heads, tripped breakers and scale damage on commercial espresso machines.',
     intro: [
-      'For a café, brunch spot or club coffee bar, the espresso machine carries a big share of the margin, and when it stops, those drinks stop with it. Plenty of repair companies won’t take espresso work at all. We repair commercial espresso machines for cafés, restaurants, hotels and clubs across Miami-Dade, Broward and Palm Beach counties.',
+      'For a café, brunch spot or club coffee bar, the espresso machine carries a big share of the margin, and when it stops, those drinks stop with it. Plenty of repair companies won’t take espresso work at all. We repair commercial espresso machines for cafés, restaurants, hotels and clubs across Broward, Palm Beach and Martin counties.',
       'An espresso machine packs plumbing, pressure, heat and electronics into one cabinet, and South Florida’s hard water goes after all of it. Any machine running without proper filtration collects minerals in its boilers, heat exchangers, group heads and valves. Many of the failures below begin as scale.',
     ],
     problems: [
@@ -169,11 +169,11 @@ export const servicesExtra2: Service[] = [
     serviceType: 'Commercial mixer, slicer and food prep equipment repair',
     title: 'Mixer & Slicer Repair South Florida | Restaurant Repair USA',
     description:
-      'Commercial mixer and slicer repair in Miami-Dade, Broward and Palm Beach. Gearbox noise, slipping clutches, dull blades and slicer drag. Call (866) 627-7889.',
+      'Commercial mixer and slicer repair in Broward, Palm Beach and Martin. Gearbox noise, slipping clutches, dull blades and slicer drag. Call (866) 627-7889.',
     h1: 'Commercial mixer and slicer repair in South Florida',
     card: 'Planetary mixers that grind, slip or jump out of gear, and slicers that drag, tear product or need blade and sharpener service.',
     intro: [
-      'Bakeries, pizzerias and delis run on planetary mixers and slicers, and few machines in the kitchen repay a repair as well. We repair mixers, slicers and other food prep equipment for kitchens across Miami-Dade, Broward and Palm Beach counties.',
+      'Bakeries, pizzerias and delis run on planetary mixers and slicers, and few machines in the kitchen repay a repair as well. We repair mixers, slicers and other food prep equipment for kitchens across Broward, Palm Beach and Martin counties.',
       'These machines are mostly mechanical: gears, clutches, belts, bearings and blades. They wear in ways you can hear and feel, and the worn parts can be replaced. A heavy-duty mixer is often older than the cook running it, and the right rebuild can keep it working for many more years.',
     ],
     problems: [
@@ -245,11 +245,11 @@ export const servicesExtra2: Service[] = [
     serviceType: 'Commercial steamer, steam kettle and pasta cooker repair',
     title: 'Steamer & Pasta Cooker Repair | Restaurant Repair USA',
     description:
-      'Commercial steamer, steam kettle and pasta cooker repair in Miami-Dade, Broward and Palm Beach. Scale, fading steam, probes and elements. Call (866) 627-7889.',
+      'Commercial steamer, steam kettle and pasta cooker repair in Broward, Palm Beach and Martin. Scale, fading steam, probes and elements. Call (866) 627-7889.',
     h1: 'Steamer, kettle and pasta cooker repair in South Florida',
     card: 'Convection steamers, steam kettles and pasta cookers with fading steam, scaled probes, burned-out elements or sticking valves.',
     intro: [
-      'Steam equipment boils water all day, and hard water leaves its minerals behind with every cycle. We repair convection steamers, steam kettles and pasta cookers for restaurants, hotels and clubs across Miami-Dade, Broward and Palm Beach counties, with emergency service 24/7.',
+      'Steam equipment boils water all day, and hard water leaves its minerals behind with every cycle. We repair convection steamers, steam kettles and pasta cookers for restaurants, hotels and clubs across Broward, Palm Beach and Martin counties, with emergency service 24/7.',
       'For most steamers, the real threat isn’t mechanical wear. It’s scale. South Florida water turns into mineral deposits inside the generator, on the probes and on the elements, a little more each day. A steamer on untreated water with no daily blowdown wears out far faster than it should, so we fix the failure and look at the water that caused it.',
     ],
     problems: [
@@ -326,11 +326,11 @@ export const servicesExtra2: Service[] = [
     serviceType: 'Commercial kitchen equipment installation',
     title: 'Restaurant Equipment Installation | Restaurant Repair USA',
     description:
-      'Commercial kitchen equipment installation in Miami-Dade, Broward and Palm Beach. Setting, gas, water, drains, startup and calibration. Call (866) 627-7889.',
+      'Commercial kitchen equipment installation in Broward, Palm Beach and Martin. Setting, gas, water, drains, startup and calibration. Call (866) 627-7889.',
     h1: 'Commercial kitchen equipment installation in South Florida',
     card: 'Setting, leveling, gas and water hookups, drains, clearances, startup and calibration for new and replacement equipment.',
     intro: [
-      'Freight delivery gets the crate to your door. The installation is everything after that, up to a machine cooking to spec, and it’s where a lot of future service calls are either set up or prevented. We install commercial kitchen equipment for restaurants, hotels and clubs across Miami-Dade, Broward and Palm Beach counties.',
+      'Freight delivery gets the crate to your door. The installation is everything after that, up to a machine cooking to spec, and it’s where a lot of future service calls are either set up or prevented. We install commercial kitchen equipment for restaurants, hotels and clubs across Broward, Palm Beach and Martin counties.',
       'We regularly repair equipment that was put in wrong: a range with its gas connector crushed flat against the wall, a combi oven fed untreated water and scaling from its first day, a walk-in’s condensing unit closed in on all sides with nowhere for its heat to go. Each one turned into a repair call that a careful installation would have avoided, and that’s the standard we install to.',
     ],
     problemsTitle: 'What a proper installation covers',
@@ -405,11 +405,11 @@ export const servicesExtra2: Service[] = [
     serviceType: 'Commercial kitchen equipment preventive maintenance',
     title: 'Preventive Maintenance Plans | Restaurant Repair USA',
     description:
-      'Preventive maintenance plans for commercial kitchens in Miami-Dade, Broward and Palm Beach. Scheduled service for refrigeration, cooking, steam, ice and dish.',
+      'Preventive maintenance plans for commercial kitchens in Broward, Palm Beach and Martin. Scheduled service for refrigeration, cooking, steam, ice and dish.',
     h1: 'Preventive maintenance plans for South Florida kitchens',
     card: 'Scheduled visits built around the equipment you own, so slow-building problems get caught before they turn into emergency calls.',
     intro: [
-      'Most late-night breakdowns gave warning signs weeks earlier. A preventive maintenance plan puts a technician in front of your equipment on a scheduled day, while those signs are still small and the kitchen isn’t losing service. We build plans for restaurants, hotels, clubs and multi-unit operators across Miami-Dade, Broward and Palm Beach counties.',
+      'Most late-night breakdowns gave warning signs weeks earlier. A preventive maintenance plan puts a technician in front of your equipment on a scheduled day, while those signs are still small and the kitchen isn’t losing service. We build plans for restaurants, hotels, clubs and multi-unit operators across Broward, Palm Beach and Martin counties.',
       'The pattern is familiar from the emergency line. A walk-in runs a degree warm for a month before it fails on a Saturday. A fryer recovers more slowly for weeks before it quits during dinner. An ice machine slows down long before it stops. Equipment rarely fails without warning; the warning just goes unnoticed when nobody is scheduled to look, and South Florida heat and hard water bring those warnings on sooner.',
     ],
     problemsTitle: 'What a maintenance plan covers',

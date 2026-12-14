@@ -10,11 +10,11 @@ export const servicesExtra1: Service[] = [
     serviceType: 'Commercial refrigeration repair for reach-in coolers and freezers, prep tables and bar refrigeration',
     title: 'Commercial Refrigeration Repair | Restaurant Repair USA',
     description:
-      'Reach-in cooler and freezer, prep table, undercounter and bar cooler repair for restaurants in Miami-Dade, Broward and Palm Beach, 24/7. Call (866) 627-7889.',
+      'Reach-in cooler and freezer, prep table, undercounter and bar cooler repair for restaurants in Broward, Palm Beach and Martin, 24/7. Call (866) 627-7889.',
     h1: 'Commercial refrigeration repair for reach-ins, prep tables and bar coolers',
     card: 'Reach-in coolers and freezers, prep tables, undercounters and bar refrigeration that run warm, ice up, short-cycle or leak.',
     intro: [
-      'When a reach-in or prep table starts running warm, the food inside is on the clock. We repair reach-in coolers and freezers, sandwich and pizza prep tables, undercounter units, back-bar and beer coolers, and glass-door merchandisers for restaurants, bars and hotels across Miami-Dade, Broward and Palm Beach counties, 24 hours a day.',
+      'When a reach-in or prep table starts running warm, the food inside is on the clock. We repair reach-in coolers and freezers, sandwich and pizza prep tables, undercounter units, back-bar and beer coolers, and glass-door merchandisers for restaurants, bars and hotels across Broward, Palm Beach and Martin counties, 24 hours a day.',
       'A broken fryer costs you sales. A broken cooler costs you sales and the product inside it, so calls with food at risk get triaged first. South Florida heat makes every condenser work harder, and a coil matted with flour, grease or dust gives out far sooner in a Florida kitchen than in a cooler climate. Walk-ins, ice machines, blast chillers, gelato cases and wine coolers each have their own page; this one covers the rest of the cold side.',
     ],
     problems: [
@@ -89,11 +89,11 @@ export const servicesExtra1: Service[] = [
     serviceType: '24-hour emergency restaurant equipment repair',
     title: '24/7 Emergency Equipment Repair | Restaurant Repair USA',
     description:
-      'Restaurant equipment down? 24/7 emergency repair in Miami-Dade, Broward and Palm Beach. A technician answers, day or night, all year. Call (866) 627-7889.',
+      'Restaurant equipment down? 24/7 emergency repair in Broward, Palm Beach and Martin. A technician answers, day or night, all year. Call (866) 627-7889.',
     h1: 'Emergency restaurant equipment repair, 24 hours a day',
     card: 'Nights, weekends and holidays. A technician answers the phone 24/7, and most emergency calls get same-day service.',
     intro: [
-      'The walk-in is at 55°F on a Saturday night, and the usual repair company’s recording says to call back Monday. Our emergency line is staffed around the clock, every day of the year, and a technician picks up, not an answering service or a machine. We cover restaurants, bars, hotels and food businesses across Miami-Dade, Broward and Palm Beach counties.',
+      'The walk-in is at 55°F on a Saturday night, and the usual repair company’s recording says to call back Monday. Our emergency line is staffed around the clock, every day of the year, and a technician picks up, not an answering service or a machine. We cover restaurants, bars, hotels and food businesses across Broward, Palm Beach and Martin counties.',
       'Most emergency calls get same-day service, usually within hours. When you call, we ask what’s down and what’s at risk, give you a realistic arrival window and talk you through safe steps to protect your product until the technician gets there. Refrigeration with food inside goes to the front of the line.',
     ],
     problemsTitle: 'Emergencies we handle around the clock',
@@ -162,11 +162,11 @@ export const servicesExtra1: Service[] = [
     serviceType: 'Commercial oven and range repair',
     title: 'Commercial Oven & Range Repair | Restaurant Repair USA',
     description:
-      'Convection, combi, deck and conveyor oven and range repair in Miami-Dade, Broward and Palm Beach. Ignition, blowers, steam and calibration. Call (866) 627-7889.',
+      'Convection, combi, deck and conveyor oven and range repair in Broward, Palm Beach and Martin. Ignition, blowers, steam and calibration. Call (866) 627-7889.',
     h1: 'Commercial oven and range repair for South Florida kitchens',
     card: 'Convection, combi, deck and conveyor ovens, ranges and the rest of the cooking line. Ignition, blowers, doors, steam generators and calibration.',
     intro: [
-      'A range with a dead oven, a convection oven whining at temperature and a combi locked out on an error code are three different repairs. We work on convection, combi, deck and conveyor ovens, ranges and the rest of the cooking line, gas and electric, for kitchens across Miami-Dade, Broward and Palm Beach counties.',
+      'A range with a dead oven, a convection oven whining at temperature and a combi locked out on an error code are three different repairs. We work on convection, combi, deck and conveyor ovens, ranges and the rest of the cooking line, gas and electric, for kitchens across Broward, Palm Beach and Martin counties.',
       'South Florida’s hard water scales up combi steam generators quickly, and humid kitchens are tough on control electronics. Every oven visit includes a check of the real cavity temperature against the dial, because a thermostat that has drifted is often the whole problem. Pizza ovens have their own page.',
     ],
     problems: [
@@ -240,11 +240,11 @@ export const servicesExtra1: Service[] = [
     serviceType: 'Commercial pizza oven repair',
     title: 'Pizza Oven Repair South Florida | Restaurant Repair USA',
     description:
-      'Deck, conveyor and stone or brick pizza oven repair in Miami-Dade, Broward and Palm Beach. Cold spots, pilots, ignition and stalled belts. Call (866) 627-7889.',
+      'Deck, conveyor and stone or brick pizza oven repair in Broward, Palm Beach and Martin. Cold spots, pilots, ignition and stalled belts. Call (866) 627-7889.',
     h1: 'Pizza oven repair: deck, conveyor and brick ovens',
     card: 'Deck, conveyor and stone or brick ovens, gas and electric. Cold spots, pilots that won’t stay lit, ignition faults and stalled belts.',
     intro: [
-      'When the oven goes down, a pizzeria stops making money but keeps paying its staff. We repair deck, conveyor and stone or brick ovens, gas and electric, for pizzerias and restaurants across Miami-Dade, Broward and Palm Beach counties, and we know how each style tends to fail.',
+      'When the oven goes down, a pizzeria stops making money but keeps paying its staff. We repair deck, conveyor and stone or brick ovens, gas and electric, for pizzerias and restaurants across Broward, Palm Beach and Martin counties, and we know how each style tends to fail.',
       'From slice shops on Atlantic Avenue in Delray Beach to busy Boca Raton dining rooms, most pizza oven calls come down to a handful of failures. The technician checks gas pressure, flame pattern and safety controls, then measures the actual deck temperature against the dial. Plenty of “bad thermostat” calls turn out to be drift the kitchen has been covering for with the timer.',
     ],
     problems: [
@@ -319,12 +319,12 @@ export const servicesExtra1: Service[] = [
     serviceType: 'Commercial gas and electric fryer repair',
     title: 'Commercial Fryer Repair | Restaurant Repair USA',
     description:
-      'Gas and electric commercial fryer repair in Miami-Dade, Broward and Palm Beach. Pilots, high-limit trips, slow recovery and filtration. Call (866) 627-7889.',
+      'Gas and electric commercial fryer repair in Broward, Palm Beach and Martin. Pilots, high-limit trips, slow recovery and filtration. Call (866) 627-7889.',
     h1: 'Commercial fryer repair, gas and electric',
     card: 'Gas and electric fryers that won’t light, trip the high-limit, recover slowly or have stopped filtering.',
     intro: [
-      'In a lot of kitchens the fryer carries a big share of the menu, so when it stops, wings, fries and fish all come off the board together. We fix commercial fryers, gas and electric, from countertop units to floor models and multi-tank banks with built-in filtration, across Miami-Dade, Broward and Palm Beach counties.',
-      'Fryers tend to fail in predictable ways, so a technician who works through the ignition and safety sequence in order can usually find the fault quickly. We keep fryers going everywhere from seafood houses on the Boynton Beach waterfront and Wellington’s event-season caterers to wing shops in Miami-Dade and Broward.',
+      'In a lot of kitchens the fryer carries a big share of the menu, so when it stops, wings, fries and fish all come off the board together. We fix commercial fryers, gas and electric, from countertop units to floor models and multi-tank banks with built-in filtration, across Broward, Palm Beach and Martin counties.',
+      'Fryers tend to fail in predictable ways, so a technician who works through the ignition and safety sequence in order can usually find the fault quickly. We keep fryers going everywhere from seafood houses on the Boynton Beach waterfront and Wellington’s event-season caterers to wing shops across Broward and Martin counties.',
     ],
     problems: [
       {

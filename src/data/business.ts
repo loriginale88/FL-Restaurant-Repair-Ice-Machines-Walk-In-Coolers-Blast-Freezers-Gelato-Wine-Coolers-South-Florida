@@ -9,10 +9,12 @@ export const business = {
   phoneE164: '+18666277889',
   phoneSchema: '+1-866-627-7889',
   email: 'Support@RestaurantRepairUSA.com',
-  counties: ['Miami-Dade', 'Broward', 'Palm Beach'] as const,
+  counties: ['Broward', 'Palm Beach', 'Martin'] as const,
+  /** Languages customers can be served in. */
+  languages: ['English', 'Spanish'] as const,
   tagline: 'Commercial kitchen equipment and refrigeration repair for South Florida restaurants',
   description:
-    'Commercial kitchen equipment and refrigeration repair for restaurants, bars, hotels and food businesses in Miami-Dade, Broward and Palm Beach counties: ice machines, walk-ins, reach-ins, ovens, fryers, dish machines, espresso machines and more, with 24/7 emergency service.',
+    'Commercial kitchen equipment and refrigeration repair for restaurants, bars, hotels and food businesses in Broward, Palm Beach and Martin counties: ice machines, walk-ins, reach-ins, ovens, fryers, dish machines, espresso machines and more, with 24/7 emergency service.',
 };
 
 export const telHref = `tel:${business.phoneE164}`;

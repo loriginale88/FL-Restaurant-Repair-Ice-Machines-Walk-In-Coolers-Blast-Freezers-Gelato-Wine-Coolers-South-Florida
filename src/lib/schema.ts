@@ -33,6 +33,7 @@ export function businessSchema(site: Site) {
     telephone: business.phoneSchema,
     email: business.email,
     logo: absolute('/logo.png', site),
+    knowsLanguage: ['en', 'es'],
     image: absolute('/og.png', site),
     address: { '@type': 'PostalAddress', addressRegion: 'FL', addressCountry: 'US' },
     areaServed: areaServed(),
@@ -42,7 +43,7 @@ export function businessSchema(site: Site) {
       telephone: business.phoneSchema,
       email: business.email,
       areaServed: 'US-FL',
-      availableLanguage: ['English'],
+      availableLanguage: [...business.languages],
     },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',

@@ -44,7 +44,7 @@ export const palmBeachCities: City[] = [
       title: 'Waterfront decks and outdoor coolers',
       body: 'Deck bars and outdoor coolers near the inlet sit in salt spray and full sun. Condensers corrode quickly, and beer boxes and back-bar coolers exposed to the weather need their coils and door gaskets checked more often than indoor units.',
     },
-    nearby: ['palm-beach-gardens', 'west-palm-beach'],
+    nearby: ['palm-beach-gardens', 'hobe-sound', 'stuart'],
     details: [
       {
         title: 'Seafood houses and dockside ice',

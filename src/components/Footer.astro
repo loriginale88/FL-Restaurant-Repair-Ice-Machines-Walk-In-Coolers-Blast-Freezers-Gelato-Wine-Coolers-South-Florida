@@ -27,6 +27,7 @@ const countyList = business.counties.join(', ').replace(/, ([^,]*)$/, es ? ' y $
           ? `Reparación de equipos de cocina comercial y refrigeración, con servicio de emergencia 24/7. Condados de ${countyList}.`
           : `${business.tagline}, with 24/7 emergency service. Serving ${countyList} counties.`}
       </p>
+      <p lang="es">{es ? 'Hablamos español.' : 'Se habla español.'}</p>
       <p class="footer-contact">
         <a href={telHref}>{business.phoneDisplay}</a><br />
         <a href={mailHref}>{business.email}</a>

@@ -49,6 +49,10 @@ const faqs = [
     a: 'Yes. Restaurant Repair USA is licensed and insured.',
   },
   {
+    q: 'Do your technicians speak Spanish?',
+    a: 'Yes. Se habla español: you can call and explain the problem in Spanish, and Spanish-speaking staff can walk your kitchen team through what was found and fixed.',
+  },
+  {
     q: 'Which areas do you serve?',
     a: `Restaurants and food businesses across ${countyList} counties, including ${cities.map((c) => c.name).join(', ')}.`,
   },
@@ -64,14 +68,14 @@ const faqs = [
 ---
 <Base
   title="Restaurant Equipment Repair in South Florida | 24/7 Service"
-  description="Ice machine, walk-in, refrigeration, oven, fryer and dish machine repair for Miami-Dade, Broward and Palm Beach restaurants, 24/7. Call (866) 627-7889."
+  description="Ice machine, walk-in, refrigeration, oven, fryer and dish machine repair for Broward, Palm Beach and Martin restaurants, 24/7. Call (866) 627-7889."
   alternates={{ en: '/', es: '/es/' }}
   schema={[faqSchema(faqs)]}
 >
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">Miami-Dade · Broward · Palm Beach</p>
+        <p class="eyebrow">Broward · Palm Beach · Martin</p>
         <h1>Restaurant equipment repair in <em>South&nbsp;Florida</em></h1>
         <p class="lede">
           Ice machines, walk-ins and reach-ins, ovens, fryers, dish machines, espresso machines and more.
@@ -85,6 +89,7 @@ const faqs = [
           <li><Icon name="check" size={18} /> 24/7 emergency service</li>
           <li><Icon name="check" size={18} /> Licensed and insured</li>
           <li><Icon name="check" size={18} /> Same-day service for most emergencies</li>
+          <li lang="es"><Icon name="check" size={18} /> Se habla español</li>
         </ul>
       </div>
 

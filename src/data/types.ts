@@ -94,7 +94,7 @@ export interface Checklist {
   sections: ChecklistSection[];
 }
 
-export type County = 'Miami-Dade' | 'Broward' | 'Palm Beach';
+export type County = 'Broward' | 'Palm Beach' | 'Martin';
 
 export interface CityDetail { title: string; body: string }
 

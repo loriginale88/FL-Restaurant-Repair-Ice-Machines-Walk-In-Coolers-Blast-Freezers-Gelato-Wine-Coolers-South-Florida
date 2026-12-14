@@ -3,9 +3,9 @@ import type { EsHome, EsService } from './types';
 export const esHome: EsHome = {
   title: 'Reparación de equipos de restaurante | Restaurant Repair USA',
   description:
-    'Reparación de equipos de cocina comercial las 24 horas en Miami-Dade, Broward y Palm Beach: refrigeración, hielo, hornos y freidoras. Llame al (866) 627-7889.',
+    'Reparación de equipos de cocina comercial las 24 horas en Broward, Palm Beach y Martin: refrigeración, hielo, hornos y freidoras. Llame al (866) 627-7889.',
   h1: 'Reparación de equipos de cocina comercial, las 24 horas',
-  lede: 'Cuando un equipo se daña en pleno servicio, cada hora cuenta. Restaurant Repair USA repara refrigeración, máquinas de hielo, hornos, freidoras y mucho más en los condados de Miami-Dade, Broward y Palm Beach. Llame a cualquier hora y le contesta un técnico.',
+  lede: 'Cuando un equipo se daña en pleno servicio, cada hora cuenta. Restaurant Repair USA repara refrigeración, máquinas de hielo, hornos, freidoras y mucho más en los condados de Broward, Palm Beach y Martin. Llame a cualquier hora y le contesta un técnico.',
   sections: [
     {
       heading: 'Equipos que reparamos',
@@ -42,7 +42,7 @@ export const esHome: EsHome = {
     {
       heading: 'Dónde trabajamos',
       paragraphs: [
-        'Atendemos restaurantes y negocios de comida en los condados de Miami-Dade, Broward y Palm Beach. En Miami-Dade y Broward eso incluye Miami, Miami Beach, Hialeah, Doral, Fort Lauderdale, Hollywood y Pompano Beach.',
+        'Atendemos restaurantes y negocios de comida en los condados de Broward, Palm Beach y Martin. En Broward eso incluye Fort Lauderdale, Hollywood y Pompano Beach; en Martin, Stuart, Jensen Beach, Palm City y Hobe Sound.',
         'En el condado de Palm Beach vamos desde Tequesta, en el norte, hasta Boca Raton, en el sur:',
       ],
       bullets: [
@@ -66,6 +66,10 @@ export const esHome: EsHome = {
   ],
   faqs: [
     {
+      q: '¿Hablan español?',
+      a: 'Sí. Puede llamarnos y explicar el problema en español, y le contamos en español qué encontramos y qué reparamos.',
+    },
+    {
       q: '¿Qué tan rápido puede llegar un técnico?',
       a: 'Apenas recibimos su llamada, asignamos al técnico libre que esté más cerca. Casi todas las emergencias reciben visita el mismo día, por lo general en unas pocas horas. Una cámara fría llena de producto que está perdiendo temperatura pasa al frente de la fila.',
     },
@@ -87,7 +91,7 @@ export const esHome: EsHome = {
     },
     {
       q: '¿Qué zonas cubren?',
-      a: 'Los condados de Miami-Dade, Broward y Palm Beach. En Palm Beach llegamos a Boca Raton, Delray Beach, Boynton Beach, West Palm Beach, Wellington, Palm Beach Gardens y Jupiter, entre otras ciudades.',
+      a: 'Los condados de Broward, Palm Beach y Martin. En Palm Beach llegamos a Boca Raton, Delray Beach, Boynton Beach, West Palm Beach, Wellington, Palm Beach Gardens y Jupiter, entre otras ciudades.',
     },
   ],
 };
@@ -99,9 +103,9 @@ const esServicesRaw: EsService[] = [
     name: 'Reparación de emergencia 24/7',
     title: 'Reparación de emergencia 24/7 | Restaurant Repair USA',
     description:
-      'Servicio de emergencia para equipos de cocina comercial, 24 horas y 365 días, en Miami-Dade, Broward y Palm Beach. Contesta un técnico. Llame al (866) 627-7889.',
+      'Servicio de emergencia para equipos de cocina comercial, 24 horas y 365 días, en Broward, Palm Beach y Martin. Contesta un técnico. Llame al (866) 627-7889.',
     h1: 'Reparación de emergencia 24/7 para cocinas comerciales',
-    lede: 'Un sábado a las nueve de la noche, el termómetro de la cámara fría pasa de 50°F y sigue subiendo, y las demás compañías no abren hasta el lunes. Nuestra línea de emergencia la contesta un técnico a cualquier hora, los 365 días del año, en los condados de Miami-Dade, Broward y Palm Beach.',
+    lede: 'Un sábado a las nueve de la noche, el termómetro de la cámara fría pasa de 50°F y sigue subiendo, y las demás compañías no abren hasta el lunes. Nuestra línea de emergencia la contesta un técnico a cualquier hora, los 365 días del año, en los condados de Broward, Palm Beach y Martin.',
     sections: [
       {
         heading: 'Qué significa 24/7 para nosotros',
@@ -166,7 +170,7 @@ const esServicesRaw: EsService[] = [
     name: 'Reparación de refrigeración comercial',
     title: 'Reparación de refrigeración comercial en el sur de Florida',
     description:
-      'Reparación de refrigeración comercial 24/7 en Miami-Dade, Broward y Palm Beach: cámaras frías, congeladores y refrigeradores. Llame al (866) 627-7889.',
+      'Reparación de refrigeración comercial 24/7 en Broward, Palm Beach y Martin: cámaras frías, congeladores y refrigeradores. Llame al (866) 627-7889.',
     h1: 'Reparación de cámaras frías, congeladores y refrigeradores comerciales',
     lede: 'Cuando una cámara fría falla, todo el inventario empieza a correr contra el reloj. Atendemos a cualquier hora cámaras frías, congeladores y refrigeradores de todo tipo, verticales o bajo mostrador, porque la refrigeración no espera al horario de oficina.',
     sections: [
@@ -239,7 +243,7 @@ const esServicesRaw: EsService[] = [
     name: 'Reparación de máquinas de hielo',
     title: 'Reparación de máquinas de hielo | Restaurant Repair USA',
     description:
-      'Reparamos máquinas de hielo comerciales en Miami-Dade, Broward y Palm Beach: baja producción, sarro, cubos turbios y fugas. 24/7. Llame al (866) 627-7889.',
+      'Reparamos máquinas de hielo comerciales en Broward, Palm Beach y Martin: baja producción, sarro, cubos turbios y fugas. 24/7. Llame al (866) 627-7889.',
     h1: 'Reparación de máquinas de hielo comerciales',
     lede: 'En pleno verano, la máquina de hielo sostiene las ventas del bar, cumple con el código de salud y llena cada vaso de té helado. Reparamos máquinas modulares, bajo mostrador y de hielo en escamas, a cualquier hora.',
     sections: [
@@ -308,7 +312,7 @@ const esServicesRaw: EsService[] = [
     name: 'Reparación de hornos comerciales',
     title: 'Reparación de hornos comerciales | Restaurant Repair USA',
     description:
-      'Reparación de estufas, hornos de convección y hornos combi en Miami-Dade, Broward y Palm Beach: encendido, ventiladores y sarro. 24/7. Llame al (866) 627-7889.',
+      'Reparación de estufas, hornos de convección y hornos combi en Broward, Palm Beach y Martin: encendido, ventiladores y sarro. 24/7. Llame al (866) 627-7889.',
     h1: 'Reparación de hornos y estufas comerciales',
     lede: 'Una estufa, un horno de convección y un horno combi fallan por razones muy distintas. Reparamos los tres, a gas y eléctricos, a cualquier hora.',
     sections: [
@@ -377,7 +381,7 @@ const esServicesRaw: EsService[] = [
     name: 'Reparación de hornos de pizza',
     title: 'Reparación de hornos de pizza | Restaurant Repair USA',
     description:
-      'Reparación de hornos de pizza de ladrillo, de piso y de banda en Miami-Dade, Broward y Palm Beach: zonas frías, pilotos y bandas. 24/7. Llame al (866) 627-7889.',
+      'Reparación de hornos de pizza de ladrillo, de piso y de banda en Broward, Palm Beach y Martin: zonas frías, pilotos y bandas. 24/7. Llame al (866) 627-7889.',
     h1: 'Reparación de hornos de pizza',
     lede: 'Reparamos hornos de pizza de ladrillo, de piso y de banda: zonas frías, pilotos que no encienden y bandas que se detienen. A cualquier hora, porque sin horno no hay pizzería.',
     sections: [
@@ -447,7 +451,7 @@ const esServicesRaw: EsService[] = [
     name: 'Reparación de freidoras comerciales',
     title: 'Reparación de freidoras comerciales | Restaurant Repair USA',
     description:
-      'Reparación de freidoras comerciales 24/7 en Miami-Dade, Broward y Palm Beach: pilotos, límites de seguridad y recuperación lenta. Llame al (866) 627-7889.',
+      'Reparación de freidoras comerciales 24/7 en Broward, Palm Beach y Martin: pilotos, límites de seguridad y recuperación lenta. Llame al (866) 627-7889.',
     h1: 'Reparación de freidoras comerciales',
     lede: 'En muchas cocinas, la freidora sostiene medio menú: papas, alitas, pescado. Reparamos freidoras a gas y eléctricas, con sus sistemas de filtración, a cualquier hora.',
     sections: [

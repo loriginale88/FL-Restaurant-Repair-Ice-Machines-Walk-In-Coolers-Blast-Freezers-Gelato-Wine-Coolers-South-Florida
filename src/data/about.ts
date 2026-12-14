@@ -3,10 +3,10 @@ import type { AboutPage } from './types';
 export const about: AboutPage = {
   title: 'About Restaurant Repair USA | Commercial Kitchen Service',
   description:
-    'Restaurant Repair USA sells, services and repairs commercial food and beverage equipment in Miami-Dade, Broward and Palm Beach counties. Call (866) 627-7889.',
+    'Restaurant Repair USA sells, services and repairs commercial food and beverage equipment in Broward, Palm Beach and Martin counties. Call (866) 627-7889.',
   h1: 'About Restaurant Repair USA',
   lede:
-    'Restaurant Repair USA sells, services and repairs commercial food and beverage equipment for restaurants, bars, hotels and other food businesses in Miami-Dade, Broward and Palm Beach counties. We work for the operators who lose money every hour a key machine is down.',
+    'Restaurant Repair USA sells, services and repairs commercial food and beverage equipment for restaurants, bars, hotels and other food businesses in Broward, Palm Beach and Martin counties. We work for the operators who lose money every hour a key machine is down.',
   sections: [
     {
       heading: 'What we do',
@@ -36,7 +36,7 @@ export const about: AboutPage = {
       heading: 'Who we serve',
       paragraphs: [
         'Restaurants come first, along with the bars, hotels, country clubs, bakeries, cafés, caterers and pizzerias that keep South Florida fed. We also work in institutional kitchens such as schools, hospitals and corporate dining rooms.',
-        'If you cook or pour for paying customers anywhere in Miami-Dade, Broward or Palm Beach counties, we can help, from Miami and Miami Beach to Fort Lauderdale, Boca Raton, West Palm Beach and Jupiter.',
+        'If you cook or pour for paying customers anywhere in Broward, Palm Beach or Martin counties, we can help, from Hollywood and Fort Lauderdale to Boca Raton, West Palm Beach, Jupiter and Stuart.',
       ],
     },
     {

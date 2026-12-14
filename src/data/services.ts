@@ -15,11 +15,11 @@ const core: Service[] = [
     serviceType: 'Commercial ice machine repair',
     title: 'Ice Machine Repair South Florida | Restaurant Repair USA',
     description:
-      'Ice machine repair for restaurants, bars and hotels in Miami-Dade, Broward and Palm Beach: low output, cloudy ice, harvest faults, leaks. Call (866) 627-7889.',
+      'Ice machine repair for restaurants, bars and hotels in Broward, Palm Beach and Martin: low output, cloudy ice, harvest faults, leaks. Call (866) 627-7889.',
     h1: 'Commercial ice machine repair for South Florida restaurants',
     card: 'Low production, cloudy or soft cubes, harvest failures, leaks and slime. Modular, undercounter, nugget and flake units.',
     intro: [
-      'When the ice machine stops, the bar slows down, drinks get watered down and the line backs up. We repair modular, undercounter and countertop ice machines, plus nugget and flake ice units, for restaurants, bars, hotels and cafeterias across Miami-Dade, Broward and Palm Beach counties.',
+      'When the ice machine stops, the bar slows down, drinks get watered down and the line backs up. We repair modular, undercounter and countertop ice machines, plus nugget and flake ice units, for restaurants, bars, hotels and cafeterias across Broward, Palm Beach and Martin counties.',
       'South Florida is hard on ice machines. Kitchen heat makes the condenser work harder, and the region’s mineral-heavy water leaves scale on the evaporator. A large share of ice machine failures here trace back to one of those two things.',
     ],
     problems: [
@@ -87,7 +87,7 @@ const core: Service[] = [
     serviceType: 'Walk-in cooler and freezer repair',
     title: 'Walk-In Cooler & Freezer Repair | Restaurant Repair USA',
     description:
-      'Walk-in cooler and freezer repair in Miami-Dade, Broward and Palm Beach: not holding temperature, iced coils, door and drain problems. Call (866) 627-7889.',
+      'Walk-in cooler and freezer repair in Broward, Palm Beach and Martin: not holding temperature, iced coils, door and drain problems. Call (866) 627-7889.',
     h1: 'Walk-in cooler and freezer repair across South Florida',
     card: 'Not holding temperature, iced evaporator coils, short-cycling, door seals, drain lines and condensing units.',
     intro: [
@@ -159,7 +159,7 @@ const core: Service[] = [
     serviceType: 'Blast freezer and blast chiller repair',
     title: 'Blast Freezer & Blast Chiller Repair | Restaurant Repair USA',
     description:
-      'Blast chiller and freezer repair in Miami-Dade, Broward and Palm Beach: long cycles, probe errors, iced cabinets, fan or controller faults. Call (866) 627-7889.',
+      'Blast chiller and freezer repair in Broward, Palm Beach and Martin: long cycles, probe errors, iced cabinets, fan or controller faults. Call (866) 627-7889.',
     h1: 'Blast freezer and blast chiller repair in South Florida',
     card: 'Cycles running long, core probe errors, iced cabinets, fan failures and controller faults on reach-in and roll-in units.',
     intro: [
@@ -231,7 +231,7 @@ const core: Service[] = [
     serviceType: 'Gelato batch freezer and gelato display case repair',
     title: 'Gelato Machine Repair South Florida | Restaurant Repair USA',
     description:
-      'Gelato batch freezer and display case repair in Miami-Dade, Broward and Palm Beach: soft or icy batches, slow batches, seals, condensers. Call (866) 627-7889.',
+      'Gelato batch freezer and display case repair in Broward, Palm Beach and Martin: soft or icy batches, slow batches, seals, condensers. Call (866) 627-7889.',
     h1: 'Gelato machine and display case repair in South Florida',
     card: 'Batch freezers that run long or turn out soft, icy product, plus gelato display cases that drift or fog up.',
     intro: [
@@ -303,7 +303,7 @@ const core: Service[] = [
     serviceType: 'Commercial wine cooler and wine cellar cooling repair',
     title: 'Commercial Wine Cooler Repair | Restaurant Repair USA',
     description:
-      'Wine cooler, wine wall and wine room cooling repair in Miami-Dade, Broward and Palm Beach: temperature swings, zone faults, condensation. Call (866) 627-7889.',
+      'Wine cooler, wine wall and wine room cooling repair in Broward, Palm Beach and Martin: temperature swings, zone faults, condensation. Call (866) 627-7889.',
     h1: 'Commercial wine cooler and wine room cooling repair',
     card: 'Temperature swings, dual-zone failures, condensation and humidity problems in wine coolers, wine walls and wine rooms.',
     intro: [

@@ -1,87 +1,10 @@
 import type { City, County } from './types';
 import { palmBeachCities, cityDetails } from './cities-palm-beach';
+import { martinCities } from './cities-martin';
 
 export type { City, County, CityDetail } from './types';
 
 const baseCities: City[] = [
-  {
-    slug: 'miami',
-    name: 'Miami',
-    county: 'Miami-Dade',
-    neighborhoods: ['Brickell', 'Downtown', 'Wynwood', 'Midtown', 'Design District', 'Little Havana', 'Coconut Grove', 'Little River'],
-    intro:
-      'Miami’s restaurant scene runs from high-volume Brickell towers to chef-driven kitchens in Wynwood and the Design District, plus the cafeterias and coffee windows of Little Havana. Many kitchens run late and many are tight, which puts ice machines and reach-ins in hot, cramped spots.',
-    note: {
-      title: 'High-rise and mixed-use buildings',
-      body: 'In towers and mixed-use buildings, condensing units often sit on the roof or in a shared mechanical room. Arranging building access before a service visit saves time.',
-    },
-    nearby: ['miami-beach', 'coral-gables', 'doral', 'hialeah'],
-  },
-  {
-    slug: 'miami-beach',
-    name: 'Miami Beach',
-    county: 'Miami-Dade',
-    neighborhoods: ['South Beach', 'Ocean Drive', 'Collins Avenue', 'Sunset Harbour', 'Mid-Beach', 'North Beach'],
-    intro:
-      'From Ocean Drive and Collins Avenue to Sunset Harbour, Miami Beach kitchens and hotel bars run hard, especially in peak season. Pool bars and beach service go through a lot of ice, and hotel walk-ins rarely get a break.',
-    note: {
-      title: 'Salt air and condenser coils',
-      body: 'Salt air corrodes condenser coils and outdoor condensing units quickly on the beach. Regular coil cleaning and inspection matter more here than they do inland.',
-    },
-    nearby: ['miami', 'aventura', 'coral-gables'],
-  },
-  {
-    slug: 'coral-gables',
-    name: 'Coral Gables',
-    county: 'Miami-Dade',
-    neighborhoods: ['Miracle Mile', 'Giralda Plaza', 'Downtown Gables', 'Merrick Park', 'University of Miami area'],
-    intro:
-      'Coral Gables packs fine dining along Miracle Mile and Giralda Plaza, hotel kitchens, and university dining near the University of Miami into a compact downtown.',
-    note: {
-      title: 'Older buildings, tight equipment spaces',
-      body: 'Many Gables restaurants sit in older buildings with little room for equipment. Airflow around ice machines and condensing units is often the first thing to check when equipment runs hot.',
-    },
-    nearby: ['miami', 'doral', 'miami-beach'],
-  },
-  {
-    slug: 'doral',
-    name: 'Doral',
-    county: 'Miami-Dade',
-    neighborhoods: ['Downtown Doral', 'CityPlace Doral', 'NW 25th Street corridor', 'Airport west'],
-    intro:
-      'Doral sits next to Miami International Airport and is home to warehouses, food distributors and commissary kitchens, alongside a busy restaurant scene in Downtown Doral and CityPlace.',
-    note: {
-      title: 'Commissary and distribution walk-ins',
-      body: 'Large walk-ins and blast freezers in distribution and commissary operations hold a lot of product at once. Temperature logging and alarms are worth the investment here.',
-    },
-    nearby: ['miami', 'hialeah', 'coral-gables'],
-  },
-  {
-    slug: 'hialeah',
-    name: 'Hialeah',
-    county: 'Miami-Dade',
-    neighborhoods: ['Palm Avenue', 'West 49th Street', 'Okeechobee Road corridor', 'Hialeah Gardens'],
-    intro:
-      'Hialeah is full of bakeries, cafeterias and family restaurants, many of them opening early and running display cases, ice machines and walk-ins all day.',
-    note: {
-      title: 'Display cases in humid weather',
-      body: 'Bakery and café display cases fight constant condensation in humid weather. Door gaskets and glass heaters wear faster, and a fogged case costs sales.',
-    },
-    nearby: ['miami', 'doral', 'aventura'],
-  },
-  {
-    slug: 'aventura',
-    name: 'Aventura',
-    county: 'Miami-Dade',
-    neighborhoods: ['Aventura Mall area', 'Biscayne Boulevard', 'Sunny Isles Beach', 'North Miami Beach'],
-    intro:
-      'Aventura’s restaurants cluster around Aventura Mall and the Biscayne Boulevard corridor, with high-volume mall dining and condo-tower kitchens close by.',
-    note: {
-      title: 'Shopping-center tenants',
-      body: 'Mall and shopping-center tenants often have rooftop condensing units managed by a property team. Coordinating roof access ahead of time speeds up repairs.',
-    },
-    nearby: ['miami-beach', 'hollywood', 'miami'],
-  },
   {
     slug: 'fort-lauderdale',
     name: 'Fort Lauderdale',
@@ -91,7 +14,7 @@ const baseCities: City[] = [
       'Fort Lauderdale’s dining runs along Las Olas Boulevard, through Flagler Village and out to the beach, with hotel kitchens, waterfront bars and a busy marina scene.',
     note: {
       title: 'Waterfront equipment',
-      body: 'Beachfront and waterfront locations see the same salt-air corrosion as Miami Beach. Condensing units near the water need regular coil checks.',
+      body: 'Salt air off the beach and the Intracoastal corrodes condenser coils fast. Condensing units near the water need regular coil checks.',
     },
     nearby: ['hollywood', 'pompano-beach', 'boca-raton'],
   },
@@ -106,7 +29,7 @@ const baseCities: City[] = [
       title: 'Open-air bars and ice production',
       body: 'Outdoor and open-air bars push ice machines hard in summer heat. Where the machine sits and how its condenser breathes make a big difference in production.',
     },
-    nearby: ['fort-lauderdale', 'aventura', 'pompano-beach'],
+    nearby: ['fort-lauderdale', 'pompano-beach'],
   },
   {
     slug: 'pompano-beach',
@@ -169,13 +92,15 @@ const PALM_BEACH_ORDER = [
 ];
 
 export const cities: City[] = [
-  ...baseCities.filter((c) => c.county !== 'Palm Beach'),
+  ...baseCities.filter((c) => c.county === 'Broward'),
   ...[...baseCities.filter((c) => c.county === 'Palm Beach'), ...palmBeachCities].sort(
     (a, b) => PALM_BEACH_ORDER.indexOf(a.slug) - PALM_BEACH_ORDER.indexOf(b.slug),
   ),
+  ...martinCities,
 ].map((c) => ({ ...c, details: c.details ?? cityDetails[c.slug] }));
 
-export const counties: readonly County[] = ['Miami-Dade', 'Broward', 'Palm Beach'] as const;
+/** Service area, south to north. */
+export const counties: readonly County[] = ['Broward', 'Palm Beach', 'Martin'] as const;
 
 export const cityBySlug = (slug: string) => cities.find((c) => c.slug === slug);
 export const citiesInCounty = (county: string) => cities.filter((c) => c.county === county);
