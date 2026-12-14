@@ -19,9 +19,9 @@ const nav = es
     ]
   : [
       { label: 'Services', path: '/services/' },
+      { label: 'Maintenance plans', path: '/services/preventive-maintenance/#plans' },
+      { label: 'Monitoring', path: '/equipment-monitoring/' },
       { label: 'Service areas', path: '/service-areas/' },
-      { label: 'Guides', path: '/guides/' },
-      { label: 'About', path: '/about/' },
       { label: 'Contact', path: '/contact/' },
     ];
 const isCurrent = (p: string) => !p.includes('#') && path.startsWith(href(p));
@@ -79,6 +79,9 @@ const switchTo = es ? (alternates?.en ?? '/') : (alternates?.es ?? '/es/');
             ))}
             <p class="mnav-label">More</p>
             <ul>
+              <li><a href={href('/services/preventive-maintenance/#plans')}>Maintenance plans</a></li>
+              <li><a href={href('/equipment-monitoring/')}>Real-time monitoring</a></li>
+              <li><a href={href('/contact/#request-service')}>Request service</a></li>
               <li><a href={href('/service-areas/')}>Service areas</a></li>
               <li><a href={href('/guides/')}>Troubleshooting guides</a></li>
               <li><a href={href('/maintenance-checklist/')}>Maintenance checklist</a></li>

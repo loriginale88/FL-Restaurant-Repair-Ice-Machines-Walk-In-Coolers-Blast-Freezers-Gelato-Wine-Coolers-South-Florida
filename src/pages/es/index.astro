@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import RequestForm from '../../components/RequestForm.astro';
 import { business, telHref, mailHref } from '../../data/business';
 import { esHome as h, esServices } from '../../data/es';
 import { counties, citiesInCounty } from '../../data/cities';
@@ -89,6 +90,12 @@ const iconFor: Record<string, 'clock' | 'fridge' | 'ice' | 'oven' | 'pizza' | 'f
           </div>
         ))}
       </div>
+    </div>
+  </section>
+
+  <section class="section section--mist section--tight" id="solicitud" aria-label="Solicitud de servicio">
+    <div class="wrap form-wrap">
+      <RequestForm variant="service" lang="es" id="solicitud-servicio" />
     </div>
   </section>
 

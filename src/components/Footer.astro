@@ -51,6 +51,7 @@ const countyList = business.counties.join(', ').replace(/, ([^,]*)$/, es ? ' y $
         </>
       ) : (
         <>
+          <a href={href('/equipment-monitoring/')}>Monitoring</a> · <a href={href('/services/preventive-maintenance/#plans')}>Maintenance plans</a> ·
           <a href={href('/about/')}>About</a> · <a href={href('/guides/')}>Guides</a> ·
           <a href={href('/maintenance-checklist/')}>Maintenance checklist</a> · <a href={href('/contact/')}>Contact</a> ·
           <a href={href('/es/')} hreflang="es" lang="es">Español</a> · <a href={href('/sitemap-index.xml')}>Sitemap</a>

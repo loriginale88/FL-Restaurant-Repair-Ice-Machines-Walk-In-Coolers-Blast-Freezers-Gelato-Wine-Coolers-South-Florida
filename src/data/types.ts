@@ -40,6 +40,8 @@ export interface Service {
   faqs: Faq[];
   /** Slug of a related troubleshooting guide, if there is one. */
   guide?: string;
+  /** Show the maintenance plans (Quarterly/Monthly) and the plan quote form on this page. */
+  showPlans?: boolean;
   /** Optional brand figure for the page, e.g. the PM service tag. Image paths are relative to the site root. */
   figure?: {
     src: string;

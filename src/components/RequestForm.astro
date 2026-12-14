@@ -1,0 +1,254 @@
+---
+/**
+ * Request form used across the site.
+ *   variant 'service'    – repair / service request (contact page, every service page)
+ *   variant 'plan'       – preventive maintenance plan quote
+ *   variant 'monitoring' – real-time monitoring request
+ * Submissions go to business.formEndpoint (a form backend that emails the office). While that is
+ * empty, the form opens the visitor's email app with every answer filled in.
+ */
+import Icon from './Icon.astro';
+import { business, telHref } from '../data/business';
+import { services } from '../data/services';
+
+interface Props {
+  variant?: 'service' | 'plan' | 'monitoring';
+  lang?: 'en' | 'es';
+  /** Preselected equipment (a service's `short` name, or a Spanish equipment name). */
+  equipment?: string;
+  id?: string;
+  heading?: string;
+  intro?: string;
+}
+const { variant = 'service', lang = 'en', equipment, id = `request-${variant}` } = Astro.props;
+const es = lang === 'es';
+const endpoint = business.formEndpoint;
+const action = endpoint || `mailto:${business.email}`;
+
+const t = es
+  ? {
+      heading: 'Solicite servicio',
+      intro: 'Cuéntenos qué equipo falla y lo llamamos. Para una emergencia, llame directamente.',
+      name: 'Su nombre', business: 'Nombre del negocio', phone: 'Teléfono', email: 'Correo electrónico',
+      city: 'Ciudad o código postal', equipment: 'Equipo', urgency: '¿Qué tan urgente es?',
+      model: 'Marca y modelo', details: '¿Qué está pasando?', language: 'Idioma preferido', optional: 'Opcional',
+      choose: 'Elija uno', submit: 'Enviar solicitud',
+      urgencies: ['Dañado ahora (emergencia)', 'Necesita atención esta semana', 'Programar mantenimiento o cotización'],
+      note: 'Usamos estos datos solo para responder a su solicitud.',
+      sending: 'Enviando…', ok: 'Recibimos su solicitud. Lo llamaremos pronto.',
+      err: `No se pudo enviar. Llame al ${business.phoneDisplay} o escriba a ${business.email}.`,
+      mail: `Se abrirá su aplicación de correo con los datos. Si no se abre, escriba a ${business.email} o llame al ${business.phoneDisplay}.`,
+      emergency: 'Emergencia: llame al',
+      subject: 'Solicitud de servicio (sitio web)',
+    }
+  : {
+      heading: variant === 'plan' ? 'Request a maintenance plan quote' : variant === 'monitoring' ? 'Ask about real-time monitoring' : 'Request service',
+      intro:
+        variant === 'plan'
+          ? 'Tell us about your kitchen and which plan you’re leaning toward. We’ll follow up with a quote; no prices are set until we know your equipment.'
+          : variant === 'monitoring'
+            ? 'Tell us what you run and we’ll follow up about setting up monitoring for your kitchen.'
+            : 'Tell us what’s wrong and we’ll call you back. If equipment is down right now, call instead.',
+      name: 'Your name', business: 'Business name', phone: 'Phone', email: 'Email',
+      city: 'City or ZIP code', equipment: 'Equipment', urgency: 'How urgent is it?',
+      model: 'Make and model', details: variant === 'service' ? 'What’s happening?' : 'Anything else we should know?',
+      language: 'Preferred language', optional: 'Optional', choose: 'Choose one',
+      submit: variant === 'plan' ? 'Request a quote' : variant === 'monitoring' ? 'Send request' : 'Send service request',
+      urgencies: ['Down now (emergency)', 'Needs attention this week', 'Schedule maintenance or a quote'],
+      note: 'We use these details only to respond to your request.',
+      sending: 'Sending…', ok: 'Thanks, we have your request and will call you shortly.',
+      err: `That didn’t go through. Please call ${business.phoneDisplay} or email ${business.email}.`,
+      mail: `Your email app should open with your details filled in. If it doesn’t, email ${business.email} or call ${business.phoneDisplay}.`,
+      emergency: 'Emergency? Call',
+      subject: variant === 'plan' ? 'Maintenance plan quote request (website)' : variant === 'monitoring' ? 'Real-time monitoring request (website)' : 'Service request (website)',
+    };
+const heading = Astro.props.heading ?? t.heading;
+const intro = Astro.props.intro ?? t.intro;
+
+const equipmentOptions = es
+  ? ['Máquina de hielo', 'Cámara frigorífica (walk-in)', 'Refrigerador o mesa de preparación', 'Abatidor o ultracongelador', 'Máquina de gelato o vitrina', 'Vinoteca', 'Horno o estufa', 'Horno de pizza', 'Freidora', 'Lavavajillas', 'Máquina de espresso', 'Vaporera o cocedor de pasta', 'Batidora o rebanadora', 'Otro']
+  : [...services.filter((s) => s.category !== 'programs').map((s) => s.short), 'Something else'];
+const unitTypes = ['Walk-in coolers and freezers', 'Reach-ins and prep tables', 'Ice machines', 'Cooking line', 'Dish machines', 'Espresso and beverage', 'Something else'];
+const f = (name: string) => `${id}-${name}`;
+---
+<form
+  class="rr-form"
+  id={id}
+  method="post"
+  action={action}
+  enctype={endpoint ? undefined : 'text/plain'}
+  accept-charset="utf-8"
+  data-rr-form
+  data-endpoint={endpoint}
+  data-email={business.email}
+  data-msg-sending={t.sending}
+  data-msg-ok={t.ok}
+  data-msg-err={t.err}
+  data-msg-mail={t.mail}
+  lang={lang}
+>
+  <div class="rr-form-head">
+    <h2 class="rr-form-title">{heading}</h2>
+    <p>{intro}</p>
+    <p class="rr-form-emergency"><Icon name="phone" size={16} /> {t.emergency} <a href={telHref}>{business.phoneDisplay}</a></p>
+  </div>
+
+  <input type="hidden" name="_subject" value={t.subject} />
+  <input type="hidden" name="form" value={variant} data-label="Form" />
+  <input type="hidden" name="page" value={Astro.url.pathname} data-label="Page" />
+  <div class="rr-trap" aria-hidden="true">
+    <label for={f('gotcha')}>Leave this field empty</label>
+    <input id={f('gotcha')} type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="rr-grid">
+    <div class="rr-field">
+      <label for={f('name')}>{t.name}</label>
+      <input id={f('name')} name="name" type="text" autocomplete="name" required maxlength="100" data-label={t.name} />
+    </div>
+    <div class="rr-field">
+      <label for={f('business')}>{t.business}</label>
+      <input id={f('business')} name="business" type="text" autocomplete="organization" required maxlength="120" data-label={t.business} />
+    </div>
+    <div class="rr-field">
+      <label for={f('phone')}>{t.phone}</label>
+      <input id={f('phone')} name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30" data-label={t.phone} />
+    </div>
+    <div class="rr-field">
+      <label for={f('email')}>{t.email} <span class="rr-opt">{t.optional}</span></label>
+      <input id={f('email')} name="email" type="email" autocomplete="email" maxlength="254" data-label={t.email} />
+    </div>
+    <div class="rr-field">
+      <label for={f('city')}>{t.city}</label>
+      <input id={f('city')} name="city" type="text" autocomplete="address-level2" required maxlength="80" data-label={t.city} />
+    </div>
+
+    {variant === 'service' && (
+      <>
+        <div class="rr-field">
+          <label for={f('equipment')}>{t.equipment}</label>
+          <select id={f('equipment')} name="equipment" required data-label={t.equipment}>
+            <option value="">{t.choose}</option>
+            {equipmentOptions.map((o) => <option value={o} selected={o === equipment}>{o}</option>)}
+          </select>
+        </div>
+        <fieldset class="rr-field rr-wide">
+          <legend>{t.urgency}</legend>
+          <div class="rr-choices">
+            {t.urgencies.map((u, i) => (
+              <label class="rr-choice"><input type="radio" name="urgency" value={u} required checked={i === 0} data-label={t.urgency} /> <span>{u}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="rr-field rr-wide">
+          <label for={f('model')}>{t.model} <span class="rr-opt">{t.optional}</span></label>
+          <input id={f('model')} name="model" type="text" maxlength="120" data-label={t.model} />
+        </div>
+      </>
+    )}
+
+    {variant === 'plan' && (
+      <>
+        <div class="rr-field">
+          <label for={f('plan')}>Plan</label>
+          <select id={f('plan')} name="plan" required data-label="Plan">
+            <option value="Quarterly">Quarterly plan</option>
+            <option value="Monthly">Monthly plan</option>
+            <option value="Help me choose">Help me choose</option>
+          </select>
+        </div>
+        <div class="rr-field">
+          <label for={f('locations')}>Number of locations</label>
+          <input id={f('locations')} name="locations" type="number" min="1" max="500" value="1" required data-label="Locations" />
+        </div>
+        <fieldset class="rr-field rr-wide">
+          <legend>Equipment to cover</legend>
+          <div class="rr-choices rr-choices--grid">
+            {unitTypes.map((u) => (
+              <label class="rr-choice"><input type="checkbox" name="equipment" value={u} data-label="Equipment to cover" /> <span>{u}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <label class="rr-choice rr-wide rr-extra"><input type="checkbox" name="monitoring" value="Yes" data-label="Interested in real-time monitoring" /> <span>Tell me about adding real-time monitoring</span></label>
+      </>
+    )}
+
+    {variant === 'monitoring' && (
+      <>
+        <div class="rr-field">
+          <label for={f('units')}>Walk-ins, reach-ins and freezers</label>
+          <input id={f('units')} name="units" type="number" min="1" max="999" required data-label="Refrigeration units" />
+        </div>
+        <div class="rr-field">
+          <label for={f('interest')}>I’m interested in</label>
+          <select id={f('interest')} name="interest" required data-label="Interested in">
+            <option value="Monitoring with a maintenance plan">Monitoring with a maintenance plan</option>
+            <option value="Monitoring on its own">Monitoring on its own</option>
+            <option value="Questions first">I have questions first</option>
+          </select>
+        </div>
+      </>
+    )}
+
+    <div class="rr-field rr-wide">
+      <label for={f('details')}>{t.details} <span class="rr-opt">{t.optional}</span></label>
+      <textarea id={f('details')} name="details" rows="4" maxlength="2000" data-label={t.details}></textarea>
+    </div>
+    <div class="rr-field">
+      <label for={f('language')}>{t.language}</label>
+      <select id={f('language')} name="language" data-label={t.language}>
+        <option value="English" selected={!es}>English</option>
+        <option value="Español" selected={es}>Español</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="rr-foot">
+    <button class="btn btn--signal btn--lg" type="submit">{t.submit} <Icon name="arrow" size={18} /></button>
+    <p>{t.note}</p>
+  </div>
+  <p class="rr-status" data-status role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  const enc = encodeURIComponent;
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-rr-form]')) {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const status = form.querySelector<HTMLElement>('[data-status]')!;
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      const data = new FormData(form);
+      if (String(data.get('_gotcha') ?? '')) return;
+      const endpoint = form.dataset.endpoint;
+
+      if (!endpoint) {
+        // No form backend yet: open the visitor's email app with every answer filled in.
+        const grouped = new Map<string, string[]>();
+        for (const [name, value] of data) {
+          if (name.startsWith('_') || !String(value).trim()) continue;
+          const field = form.querySelector<HTMLElement>(`[name="${name}"]`);
+          const label = field?.dataset.label ?? name;
+          grouped.set(label, [...(grouped.get(label) ?? []), String(value)]);
+        }
+        const body = [...grouped].map(([label, values]) => `${label}: ${values.join(', ')}`).join('\r\n');
+        window.location.href = `mailto:${form.dataset.email}?subject=${enc(String(data.get('_subject') ?? ''))}&body=${enc(body)}`;
+        status.textContent = form.dataset.msgMail ?? '';
+        return;
+      }
+
+      button.disabled = true;
+      status.textContent = form.dataset.msgSending ?? '';
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        form.classList.add('is-sent');
+        status.textContent = form.dataset.msgOk ?? '';
+      } catch {
+        status.textContent = form.dataset.msgErr ?? '';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>

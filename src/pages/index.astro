@@ -6,6 +6,8 @@ import CtaBand from '../components/CtaBand.astro';
 import { business, telHref, mailHref } from '../data/business';
 import { categories, servicesIn } from '../data/services';
 import { guides } from '../data/guides';
+import { memberPerk } from '../data/plans';
+import { monitoring } from '../data/monitoring';
 import { cities, counties, citiesInCounty } from '../data/cities';
 import { href } from '../lib/url';
 import { faqSchema } from '../lib/schema';
@@ -129,6 +131,9 @@ const faqs = [
               {servicesIn(c.id).map((s) => (
                 <li><a href={href(`/services/${s.slug}/`)}><span class="svc-link"><Icon name={s.icon} size={20} /> {s.short}</span> <Icon name="arrow" size={18} /></a></li>
               ))}
+              {c.id === 'programs' && (
+                <li><a href={href('/equipment-monitoring/')}><span class="svc-link"><Icon name="clock" size={20} /> Real-time monitoring</span> <Icon name="arrow" size={18} /></a></li>
+              )}
             </ul>
           </div>
         ))}
@@ -179,6 +184,29 @@ const faqs = [
           <h3>Salt air and hard water</h3>
           <p>Near the coast, salt air corrodes condenser coils and outdoor units. Mineral-heavy water scales up ice machine evaporators and water-cooled condensers, cutting capacity a little more every month.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--navy-band" aria-labelledby="programs-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Stay ahead of breakdowns</p>
+        <h2 id="programs-title">Maintenance plans and real-time monitoring</h2>
+      </div>
+      <div class="grid grid--2">
+        <a class="card card--dark" href={href('/services/preventive-maintenance/#plans')}>
+          <span class="card-icon"><Icon name="clipboard" size={28} /></span>
+          <h3 class="card-title">Quarterly and Monthly maintenance plans</h3>
+          <p>Scheduled visits, the full checklist on every unit, a PM tag and a documented history. {memberPerk.title}.</p>
+          <span class="card-link">See the plans <Icon name="arrow" size={18} /></span>
+        </a>
+        <a class="card card--dark" href={href('/equipment-monitoring/')}>
+          <span class="card-icon"><Icon name="clock" size={28} /></span>
+          <h3 class="card-title">Real-time equipment monitoring</h3>
+          <p>Live cooler and freezer temperatures for your chefs; compressor, condenser and evaporator readings for our technicians, with an alert when a unit shows signs of failing.</p>
+          <span class="card-link">How monitoring works <Icon name="arrow" size={18} /></span>
+        </a>
       </div>
     </div>
   </section>

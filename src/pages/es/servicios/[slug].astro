@@ -4,6 +4,7 @@ import Icon from '../../../components/Icon.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import Faq from '../../../components/Faq.astro';
 import CtaBand from '../../../components/CtaBand.astro';
+import RequestForm from '../../../components/RequestForm.astro';
 import { business, telHref, mailHref } from '../../../data/business';
 import { esServices } from '../../../data/es';
 import { counties } from '../../../data/cities';
@@ -33,6 +34,13 @@ const serviceNode = {
   areaServed: counties.map((c) => ({ '@type': 'AdministrativeArea', name: `${c} County, Florida` })),
 };
 const others = esServices.filter((o) => o.slug !== s.slug);
+const equipoPorServicio: Record<string, string> = {
+  'reparacion-maquinas-de-hielo': 'Máquina de hielo',
+  'reparacion-refrigeracion-comercial': 'Refrigerador o mesa de preparación',
+  'reparacion-hornos-comerciales': 'Horno o estufa',
+  'reparacion-hornos-de-pizza': 'Horno de pizza',
+  'reparacion-freidoras-comerciales': 'Freidora',
+};
 ---
 <Base
   title={s.title}
@@ -66,6 +74,12 @@ const others = esServices.filter((o) => o.slug !== s.slug);
       </div>
     </section>
   ))}
+  <section class="section section--mist section--tight" aria-label="Solicitud de servicio">
+    <div class="wrap form-wrap">
+      <RequestForm variant="service" lang="es" id="solicitud-servicio" equipment={equipoPorServicio[s.slug]} />
+    </div>
+  </section>
+
   <Faq faqs={s.faqs} heading="Preguntas frecuentes" eyebrow="Preguntas" />
   <section class="section section--mist section--tight" aria-labelledby="otros-title">
     <div class="wrap">

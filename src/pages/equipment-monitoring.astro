@@ -1,0 +1,146 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import RequestForm from '../components/RequestForm.astro';
+import { business, telHref } from '../data/business';
+import { monitoring as m } from '../data/monitoring';
+import { memberPerk } from '../data/plans';
+import { counties } from '../data/cities';
+import { href, absolute } from '../lib/url';
+import { breadcrumbSchema, faqSchema, businessId } from '../lib/schema';
+
+const path = '/equipment-monitoring/';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Equipment monitoring', path },
+];
+const serviceNode = {
+  '@type': 'Service',
+  '@id': absolute(`${path}#service`, Astro.site),
+  name: 'Real-time commercial refrigeration monitoring',
+  serviceType: 'Real-time equipment temperature monitoring with pre-failure alerts',
+  description: m.description,
+  url: absolute(path, Astro.site),
+  provider: { '@id': businessId(Astro.site) },
+  areaServed: counties.map((c) => ({ '@type': 'AdministrativeArea', name: `${c} County, Florida` })),
+};
+
+// Illustrative readings for the example dashboard. Labelled as an example on the page.
+const boxes = [
+  { name: 'Walk-in cooler', val: '36°F', state: 'ok' },
+  { name: 'Walk-in freezer', val: '-4°F', state: 'ok' },
+  { name: 'Prep table', val: '38°F', state: 'ok' },
+  { name: 'Bar reach-in', val: '40°F', state: 'watch' },
+];
+const system = [
+  { name: 'Compressor', val: 'Normal', state: 'ok' },
+  { name: 'Condenser', val: 'Running hot', state: 'watch' },
+  { name: 'Evaporator', val: 'Normal', state: 'ok' },
+];
+---
+<Base title={m.title} description={m.description} schema={[serviceNode, breadcrumbSchema(Astro.site, crumbs), faqSchema(m.faqs)]}>
+  <section class="page-hero">
+    <div class="wrap mon-hero">
+      <div>
+        <Breadcrumbs items={crumbs} />
+        <span class="page-hero-icon"><Icon name="clock" size={30} /></span>
+        <p class="eyebrow">Available now</p>
+        <h1>{m.h1}</h1>
+        <p class="lede">{m.lede}</p>
+        <div class="hero-actions">
+          <a class="btn btn--signal btn--lg" href="#request-monitoring">Ask about monitoring <Icon name="arrow" size={20} /></a>
+          <a class="btn btn--ghost btn--lg" href={telHref}><Icon name="phone" size={20} /> {business.phoneDisplay}</a>
+        </div>
+      </div>
+
+      <figure class="dash" aria-label="Example monitoring dashboard">
+        <div class="dash-head">
+          <span>Live readings</span>
+          <span class="dash-live">Example</span>
+        </div>
+        <p class="dash-label">What the kitchen sees</p>
+        <ul class="dash-grid">
+          {boxes.map((b) => (
+            <li class:list={['dash-tile', `is-${b.state}`]}>
+              <span class="dash-name">{b.name}</span>
+              <span class="dash-val">{b.val}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="dash-label">What the technician also sees · Bar reach-in</p>
+        <ul class="dash-rows">
+          {system.map((r) => (
+            <li class:list={['dash-row', `is-${r.state}`]}>
+              <span>{r.name}</span><span>{r.val}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="dash-alert">
+          <Icon name="alert" size={18} />
+          <span><strong>Pre-failure alert:</strong> bar reach-in condenser running hot and the box is recovering slowly. Coil service scheduled before Friday.</span>
+        </div>
+        <figcaption>Illustration with example readings, not live data.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title">One system, two views, and a warning before the failure</h2>
+      </div>
+      <div class="grid grid--3">
+        {m.audiences.map((a) => (
+          <article class="card">
+            <span class="card-icon"><Icon name={a.icon} size={26} /></span>
+            <p class="eyebrow">{a.eyebrow}</p>
+            <h3 class="card-title">{a.title}</h3>
+            <p>{a.body}</p>
+            <ul class="checklist">
+              {a.points.map((p) => <li><Icon name="check" size={18} /> <span>{p}</span></li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist" aria-labelledby="track-title">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Equipment tracking</p>
+        <h2 id="track-title">{m.tracking.title}</h2>
+        <p class="lede">{m.tracking.body}</p>
+      </div>
+      <ul class="checklist panel-light">
+        {m.tracking.points.map((p) => <li><Icon name="check" size={18} /> <span>{p}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="pair-title">
+    <div class="wrap">
+      <div class="perk">
+        <Icon name="clipboard" size={28} />
+        <div>
+          <h2 class="card-title" id="pair-title">Pair it with a maintenance plan</h2>
+          <p>Monitoring spots the change; a <a href={href('/services/preventive-maintenance/#plans')}>Quarterly or Monthly maintenance plan</a> keeps coils, drains, gaskets and controls in shape so fewer things change. {memberPerk.title}.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Faq faqs={m.faqs} heading="Monitoring questions" />
+
+  <section class="section section--mist section--tight" id="monitoring-form" aria-label="Request monitoring">
+    <div class="wrap form-wrap">
+      <RequestForm variant="monitoring" id="request-monitoring" />
+    </div>
+  </section>
+
+  <CtaBand heading="Equipment down right now?" text="Monitoring catches problems early, but if something has already failed, call us: we answer 24 hours a day, 365 days a year." />
+</Base>

@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { business, telHref, mailHref } from '../data/business';
+import RequestForm from '../components/RequestForm.astro';
 import { breadcrumbSchema, businessId } from '../lib/schema';
 import { absolute } from '../lib/url';
 
@@ -53,6 +54,11 @@ const ready = [
           <span class="card-link">Send an email <Icon name="arrow" size={18} /></span>
         </a>
       </div>
+    </div>
+  </section>
+  <section class="section section--tight" aria-label="Service request form">
+    <div class="wrap form-wrap">
+      <RequestForm variant="service" id="request-service" />
     </div>
   </section>
   <section class="section section--mist" aria-labelledby="ready-title">

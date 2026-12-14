@@ -9,6 +9,8 @@ import { business, telHref, mailHref } from '../../data/business';
 import { services, type Service } from '../../data/services';
 import { guides } from '../../data/guides';
 import { esServices } from '../../data/es';
+import { plans, memberPerk } from '../../data/plans';
+import RequestForm from '../../components/RequestForm.astro';
 import { cities, counties } from '../../data/cities';
 import { href } from '../../lib/url';
 import { serviceSchema, breadcrumbSchema, faqSchema } from '../../lib/schema';
@@ -58,6 +60,40 @@ const alternates = esPage ? { en: `/services/${s.slug}/`, es: `/es/servicios/${e
       <p class="lede prose">{s.intro[1]}</p>
     </div>
   </section>
+
+  {s.showPlans && (
+    <section class="section section--mist" id="plans" aria-labelledby="plans-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Maintenance plans</p>
+          <h2 id="plans-title">Two plans. Pick the rhythm your kitchen needs.</h2>
+          <p class="lede">Every plan is quoted for your equipment once we know what you run.</p>
+        </div>
+        <div class="perk">
+          <Icon name="clock" size={28} />
+          <div>
+            <h3>{memberPerk.title}</h3>
+            <p>{memberPerk.body}</p>
+          </div>
+        </div>
+        <div class="plans">
+          {plans.map((p) => (
+            <article class:list={['plan', p.featured && 'plan--featured']}>
+              {p.featured && <span class="plan-badge">Most kitchens</span>}
+              <h3>{p.name}</h3>
+              <p class="plan-cadence">{p.cadence}</p>
+              <p class="plan-best">Best for: {p.bestFor}</p>
+              <ul class="checklist">
+                {p.includes.map((i) => <li><Icon name="check" size={18} /> <span>{i}</span></li>)}
+              </ul>
+              <a class="btn btn--signal" href="#request-plan">Request a {p.id} quote <Icon name="arrow" size={18} /></a>
+            </article>
+          ))}
+        </div>
+        <p class="note">Want live temperatures and early warnings between visits? <a href={href('/equipment-monitoring/')}>Add real-time equipment monitoring</a>.</p>
+      </div>
+    </section>
+  )}
 
   <section class="section section--mist" id="problems" aria-labelledby="problems-title">
     <div class="wrap">
@@ -166,6 +202,19 @@ const alternates = esPage ? { en: `/services/${s.slug}/`, es: `/es/servicios/${e
         {related.map((r) => <ServiceCard service={r} />)}
       </div>
       <p style="margin-top:24px"><a class="btn btn--outline" href={href('/services/')}>All services <Icon name="arrow" size={18} /></a></p>
+    </div>
+  </section>
+
+  <section class:list={['section', 'section--tight', !s.showPlans && 'section--mist']} id="request" aria-label="Request form">
+    <div class="wrap form-wrap">
+      {s.showPlans
+        ? <RequestForm variant="plan" id="request-plan" />
+        : <RequestForm
+            variant="service"
+            id="request-service"
+            equipment={s.category === 'programs' ? undefined : s.short}
+            heading={s.category === 'programs' ? 'Request service' : `Request ${s.short.toLowerCase()} service`}
+          />}
     </div>
   </section>
 

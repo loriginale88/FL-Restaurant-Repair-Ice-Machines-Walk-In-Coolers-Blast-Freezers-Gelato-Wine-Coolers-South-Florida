@@ -402,6 +402,7 @@ export const servicesExtra2: Service[] = [
     short: 'Preventive maintenance',
     icon: 'clipboard',
     category: 'programs',
+    showPlans: true,
     figure: {
       src: '/img/pm-service-tag-300.webp',
       src2x: '/img/pm-service-tag-600.webp',

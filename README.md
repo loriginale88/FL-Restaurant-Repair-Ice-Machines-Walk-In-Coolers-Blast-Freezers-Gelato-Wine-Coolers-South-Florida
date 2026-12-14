@@ -18,9 +18,19 @@ Built with [Astro](https://astro.build) as a fully static site. Pushing to `main
 | Maintenance checklist (`/maintenance-checklist/`) | `src/data/checklist.ts` |
 | About page | `src/data/about.ts` |
 | Spanish pages (`/es/`) | `src/data/es.ts` |
+| Maintenance plans (Quarterly, Monthly) and the member perk | `src/data/plans.ts` |
+| Real-time monitoring page (`/equipment-monitoring/`) | `src/data/monitoring.ts`, `src/pages/equipment-monitoring.astro` |
+| Request forms (service, plan quote, monitoring; English and Spanish) | `src/components/RequestForm.astro` |
 | Styles | `src/styles/global.css` |
 | Logo, favicon, PM tag artwork | `public/img/` (cut from the owner's brand kit; source files live in the Restaurant-Repair-USA repo's `brand/`) |
 | Share image | `public/og.jpg` |
+
+## Forms
+
+Every service page, the contact page, the maintenance plans, the monitoring page and the Spanish pages have a request form (`src/components/RequestForm.astro`).
+
+- **Where submissions go:** `formEndpoint` in `src/data/business.ts`. Set it to a form-backend URL that emails the office, e.g. a free Formspree form (`https://formspree.io/f/xxxxxxxx`) with Support@RestaurantRepairUSA.com as its recipient. Forms post with `Accept: application/json` and show the result inline; `_subject` sets the email subject, `email` is the reply-to, `_gotcha` is the spam trap.
+- **Until it's set,** submitting opens the visitor's email app with every answer filled in, addressed to Support@RestaurantRepairUSA.com. Nothing is lost, but it depends on the visitor having an email app.
 
 ## Brand
 
@@ -32,6 +42,8 @@ Restaurant Repair USA brand kit: logo on white (or on a white plate over navy), 
 - **No manufacturer names, logos or emblems** anywhere: copy, images or structured data. Use generic equipment names.
 - Confirmed claims: 24/7 emergency service with a technician answering, licensed and insured (no license number shown yet), same-day service for most emergency calls, Spanish spoken (se habla español).
 - Service area: Broward, Palm Beach and Martin counties only.
+- Maintenance plans: Quarterly and Monthly, no prices on the site (quote on request). The only member incentive confirmed is **priority dispatch**.
+- Real-time monitoring (proprietary system) is available now: chefs see cooler temperatures live; technicians also see compressor, condenser and evaporator temperatures and are alerted to signs of pre-failure. Don't add hardware, alert-channel, price or compatibility details unless confirmed.
 - Don't add warranty, "authorized", "certified", pricing, offers, reviews or years in business unless the owner confirms them.
 - Content merged from palmbeachrestaurantrepair.com was rewritten rather than copied, because that site is still live and identical text would compete in search.
 
