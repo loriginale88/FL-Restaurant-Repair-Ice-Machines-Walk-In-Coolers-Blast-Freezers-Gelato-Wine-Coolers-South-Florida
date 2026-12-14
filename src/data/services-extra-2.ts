@@ -402,6 +402,17 @@ export const servicesExtra2: Service[] = [
     short: 'Preventive maintenance',
     icon: 'clipboard',
     category: 'programs',
+    figure: {
+      src: '/img/pm-service-tag-300.webp',
+      src2x: '/img/pm-service-tag-600.webp',
+      width: 300,
+      height: 466,
+      alt: 'Restaurant Repair USA preventive maintenance service tag with spaces for equipment, location, service date, next PM due, technician, work performed and notes',
+      eyebrow: 'PM service tag',
+      title: 'A service tag on every unit on a maintenance plan',
+      text: 'After each preventive maintenance visit, the unit gets a Restaurant Repair USA PM tag, so anyone in the kitchen can see when it was last serviced, what was done, when the next visit is due and who to call.',
+      points: ['Equipment and location', 'Service date and next PM due', 'Technician and work performed', 'Who to call for service'],
+    },
     serviceType: 'Commercial kitchen equipment preventive maintenance',
     title: 'Preventive Maintenance Plans | Restaurant Repair USA',
     description:

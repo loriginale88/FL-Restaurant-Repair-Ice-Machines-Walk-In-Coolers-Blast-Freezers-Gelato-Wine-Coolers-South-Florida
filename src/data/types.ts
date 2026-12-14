@@ -40,6 +40,18 @@ export interface Service {
   faqs: Faq[];
   /** Slug of a related troubleshooting guide, if there is one. */
   guide?: string;
+  /** Optional brand figure for the page, e.g. the PM service tag. Image paths are relative to the site root. */
+  figure?: {
+    src: string;
+    src2x?: string;
+    width: number;
+    height: number;
+    alt: string;
+    eyebrow: string;
+    title: string;
+    text: string;
+    points?: string[];
+  };
 }
 
 export interface GuideSection {

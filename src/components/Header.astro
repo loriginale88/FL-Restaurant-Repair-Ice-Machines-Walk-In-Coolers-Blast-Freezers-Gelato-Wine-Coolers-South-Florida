@@ -31,10 +31,7 @@ const switchTo = es ? (alternates?.en ?? '/') : (alternates?.es ?? '/es/');
   <div class="wrap header-inner">
     <a class="brand" href={href(es ? '/es/' : '/')}>
       <Logo />
-      <span class="brand-text">
-        <span class="brand-name">{business.name}</span>
-        <span class="brand-sub">{es ? 'Sur de la Florida' : 'South Florida'}</span>
-      </span>
+      <span class="brand-region">{es ? 'Sur de la Florida' : 'South Florida'}</span>
     </a>
 
     <nav class="nav" aria-label={es ? 'Principal' : 'Main'}>

@@ -34,7 +34,8 @@ export function businessSchema(site: Site) {
     email: business.email,
     logo: absolute('/logo.png', site),
     knowsLanguage: ['en', 'es'],
-    image: absolute('/og.png', site),
+    slogan: 'Sales, Parts, Service',
+    image: absolute('/og.jpg', site),
     address: { '@type': 'PostalAddress', addressRegion: 'FL', addressCountry: 'US' },
     areaServed: areaServed(),
     contactPoint: {

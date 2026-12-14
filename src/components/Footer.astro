@@ -15,12 +15,8 @@ const countyList = business.counties.join(', ').replace(/, ([^,]*)$/, es ? ' y $
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      <a class="brand brand--light" href={href(es ? '/es/' : '/')}>
-        <Logo />
-        <span class="brand-text">
-          <span class="brand-name">{business.name}</span>
-          <span class="brand-sub">{es ? 'Sur de la Florida' : 'South Florida'}</span>
-        </span>
+      <a class="footer-plate" href={href(es ? '/es/' : '/')}>
+        <Logo width={210} eager={false} />
       </a>
       <p>
         {es
@@ -47,7 +43,7 @@ const countyList = business.counties.join(', ').replace(/, ([^,]*)$/, es ? ' y $
     </nav>
   </div>
   <div class="wrap footer-base">
-    <p>© {year} {business.name}</p>
+    <p>© {year} {business.name} · <span class="footer-tag">Sales • Parts • Service</span></p>
     <p class="footer-links">
       {es ? (
         <>

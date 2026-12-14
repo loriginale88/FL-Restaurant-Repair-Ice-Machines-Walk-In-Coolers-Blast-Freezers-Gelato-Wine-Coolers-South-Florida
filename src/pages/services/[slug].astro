@@ -76,6 +76,33 @@ const alternates = esPage ? { en: `/services/${s.slug}/`, es: `/es/servicios/${e
     </div>
   </section>
 
+  {s.figure && (
+    <section class="section section--tight" aria-labelledby="figure-title">
+      <div class="wrap figure-band">
+        <img
+          src={href(s.figure.src)}
+          srcset={s.figure.src2x ? `${href(s.figure.src)} ${s.figure.width}w, ${href(s.figure.src2x)} ${s.figure.width * 2}w` : undefined}
+          sizes={`${s.figure.width}px`}
+          width={s.figure.width}
+          height={s.figure.height}
+          alt={s.figure.alt}
+          loading="lazy"
+          decoding="async"
+        />
+        <div>
+          <p class="eyebrow">{s.figure.eyebrow}</p>
+          <h2 id="figure-title">{s.figure.title}</h2>
+          <p class="lede">{s.figure.text}</p>
+          {s.figure.points && (
+            <ul class="checklist">
+              {s.figure.points.map((pt) => <li><Icon name="check" size={18} /> <span>{pt}</span></li>)}
+            </ul>
+          )}
+        </div>
+      </div>
+    </section>
+  )}
+
   <section class="section" aria-labelledby="visit-title">
     <div class="wrap split">
       <div>
