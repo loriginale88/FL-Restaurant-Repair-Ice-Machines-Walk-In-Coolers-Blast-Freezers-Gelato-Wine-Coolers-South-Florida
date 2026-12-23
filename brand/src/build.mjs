@@ -111,43 +111,10 @@ function qr(x, y, size, url = QR_URL) {
     + `<rect x="${n(px)}" y="${n(py)}" width="${n(pw)}" height="${n(ph)}" rx="${n(m * 1.5)}" fill="${C.white}"/>`
     + `<image href="${EMBLEM}" x="${n(px + (pw - ew) / 2)}" y="${n(py + (ph - eh) / 2)}" width="${n(ew)}" height="${n(eh)}"/>`;
 }
-function cardFront(p) {
-  let s = `<rect width="${CW}" height="${CH}" fill="${C.white}"/>`;
-  s += `<rect y="${CH - B - 6}" width="${CW}" height="${B + 6}" fill="${C.navy}"/><rect y="${CH - B - 9}" width="${CW}" height="3" fill="${C.red}"/>`;
-  s += logo(19, 18, 150, `card front (${p.name})`);
-  const Q = 60, qx = 252 - Q, qy = 18;
-  s += qr(qx, qy, Q);
-  s += T('SCAN TO VISIT', { f: 'a8i', size: 5.6, x: qx + Q / 2, y: qy + Q + 9, anchor: 'middle', tr: 100, fill: C.red });
-  s += T(p.name.toUpperCase(), { f: 'a9i', size: 17, x: 22, y: 91, fill: C.blue, maxW: qx - 30 });
-  s += T(p.title.toUpperCase(), { f: 'a7i', size: 7.4, x: 22.5, y: 102.5, tr: 110, fill: C.red });
-  [[PHONE, 'a8', 10.5], [EMAIL, 'a6', 8], [WEB, 'a6', 8]].forEach(([v, f, size], i) => {
-    const y = 116.5 + i * 10.5;
-    s += para(22, y - 6, 3.6, 6, 1.5, i ? C.blue : C.red);
-    s += T(v, { f, size, x: 31, y, fill: C.navy });
-  });
-  return s;
-}
-function cardBack() {
-  let s = `<rect width="${CW}" height="${CH}" fill="${C.navy}"/>`;
-  s += `<rect y="${CH - B - 5}" width="${CW}" height="${B + 5}" fill="${C.red}"/>`;
-  s += sps(22, 31, 7.2, C.white);
-  s += T('Keeping Your Kitchen Running.', { f: 'a9i', size: 14, x: 22, y: 50, fill: C.white });
-  s += T('EQUIPMENT WE SELL, SERVICE & REPAIR', { f: 'a7', size: 5.8, x: 22, y: 66, tr: 120, fill: C.silver });
-  const colX = [22, 142];
-  UNITS.forEach((u, i) => {
-    const col = i < 4 ? 0 : 1, y = 80 + (i % 4) * 11.5;
-    s += para(colX[col], y - 5, 3.2, 5, 1.3, C.red);
-    s += T(u, { f: 'a6', size: 7.4, x: colX[col] + 8, y, fill: C.white });
-  });
-  s += `<rect x="22" y="${CH - 37}" width="${CW - 44}" height="0.5" fill="${C.silver}"/>`;
-  s += T(AREA, { f: 'a6', size: 6.6, x: 22, y: CH - 25.5, fill: C.silver });
-  s += T('Se habla español', { f: 'a7i', size: 7, x: CW - 22, y: CH - 25.5, anchor: 'end', fill: C.white });
-  return s;
-}
-// ---------- business cards, option B: brand side + person side ----------
+// ---------- business cards: brand side (shared) + person side ----------
 function brandSide() {
   let s = `<rect width="${CW}" height="${CH}" fill="${C.white}"/>`;
-  s += logo((CW - 196) / 2, 21, 196, 'card option B, brand side');
+  s += logo((CW - 196) / 2, 21, 196, 'card brand side');
   s += T('Keeping Your Kitchen Running.', { f: 'a9i', size: 11.5, x: CW / 2, y: 99, anchor: 'middle', fill: C.navy });
   s += T(`${AREA}  ·  Se habla español`, { f: 'a6', size: 6.6, x: CW / 2, y: 112, anchor: 'middle', fill: C.blue });
   s += `<rect y="120" width="${CW}" height="3" fill="${C.red}"/><rect y="123" width="${CW}" height="${CH - 123}" fill="${C.navy}"/>`;
@@ -167,24 +134,26 @@ function personSide(p) {
   s += qr(qx, qy, Q);
   s += T('SCAN TO VISIT', { f: 'a8i', size: 5.8, x: qx + Q / 2, y: qy + Q + 9.5, anchor: 'middle', tr: 100, fill: C.red });
   s += `<rect y="107" width="${CW}" height="2.5" fill="${C.red}"/><rect y="109.5" width="${CW}" height="${CH - 109.5}" fill="${C.navy}"/>`;
-  s += T('EQUIPMENT WE SELL, SERVICE & REPAIR', { f: 'a7', size: 5.6, x: CW / 2, y: 120.5, anchor: 'middle', tr: 130, fill: C.silver });
+  s += T('EQUIPMENT WE SELL, SERVICE & REPAIR', { f: 'a7', size: 5.6, x: CW / 2, y: 119.5, anchor: 'middle', tr: 130, fill: C.silver });
   const rows = [['Ice Machines', 'Walk-Ins', 'Reach-Ins', 'Blast Freezers'], ['Gelato Machines', 'Wine Coolers', 'Showcases', 'Exhaust Hoods']];
+  // Equipment list: bold, as large as fits the safe area (max 8.2 pt)
+  const gap = 9, maxW = 252 - 2 * B - 4;
+  const rowW = (items, size) => items.reduce((a, t) => a + width(t, 'a7', size), 0) + gap * (items.length - 1);
+  const size = Math.min(8.2, ...rows.map(r => 8.2 * maxW / rowW(r, 8.2)));
   rows.forEach((items, ri) => {
-    const y = 132 + ri * 10.5, size = 7, gap = 11;
-    const total = items.reduce((a, t) => a + width(t, 'a6', size), 0) + gap * (items.length - 1);
-    let x = CW / 2 - total / 2;
+    const y = 131.5 + ri * 11;
+    let x = CW / 2 - rowW(items, size) / 2;
     items.forEach((t, i) => {
-      s += T(t, { f: 'a6', size, x, y, fill: C.white }); x += width(t, 'a6', size);
-      if (i < items.length - 1) { s += `<circle cx="${n(x + gap / 2)}" cy="${n(y - 2.6)}" r="1.25" fill="${C.red}"/>`; x += gap; }
+      s += T(t, { f: 'a7', size, x, y, fill: C.white }); x += width(t, 'a7', size);
+      if (i < items.length - 1) { s += `<circle cx="${n(x + gap / 2)}" cy="${n(y - size * 0.36)}" r="1.35" fill="${C.red}"/>`; x += gap; }
     });
   });
+  dpiLog['equipment list size (pt)'] = +size.toFixed(2);
   return s;
 }
-put('cards-b/card-b-brand-side.svg', doc(CW, CH, brandSide(), guides(B, 252, 144)));
-for (const p of PEOPLE) put(`cards-b/card-b-${p.slug}-person-side.svg`, doc(CW, CH, personSide(p), guides(B, 252, 144)));
+put('cards/card-brand-side.svg', doc(CW, CH, brandSide(), guides(B, 252, 144)));
+for (const p of PEOPLE) put(`cards/card-${p.slug}-person-side.svg`, doc(CW, CH, personSide(p), guides(B, 252, 144)));
 
-for (const p of PEOPLE) put(`cards/card-${p.slug}-front.svg`, doc(CW, CH, cardFront(p), guides(B, 252, 144)));
-put('cards/card-back-shared.svg', doc(CW, CH, cardBack(), guides(B, 252, 144)));
 
 // ---------- maintenance punch sticker, 3 x 4 in ----------
 {

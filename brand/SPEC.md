@@ -18,8 +18,8 @@ All text is converted to outlines, so the printer doesn't need any fonts install
 
 | Item | Finished size | Send to the printer | Logo resolution |
 |---|---|---|---|
-| Business card, Gianluca Apa | 3.5 × 2 in + 0.125 in bleed | `cards/business-card-gianluca-apa-print.pdf` (page 1 front, page 2 back) | 540 dpi |
-| Business card, Jeffer Matthis | same | `cards/business-card-jeffer-matthis-print.pdf` | 540 dpi |
+| Business card, Gianluca Apa | 3.5 × 2 in + 0.125 in bleed | `cards/business-card-gianluca-apa-print.pdf` (page 1 brand side, page 2 person side) | 419 dpi |
+| Business card, Jeffer Matthis | same | `cards/business-card-jeffer-matthis-print.pdf` | 419 dpi |
 | Maintenance punch sticker | 3 × 4 in, 0.125 in rounded corners | `stickers/maintenance-punch-3x4in.pdf` / `.svg` | 547 dpi |
 | Parts & Service sticker | 3.5 × 2 in, 0.125 in rounded corners | `stickers/parts-and-service-3.5x2in.pdf` / `.svg` | 673 dpi |
 | Shirt front, left chest | 3.75 in wide | `shirts/front-left-chest-3.75in-light-shirts.svg` / `.pdf` | 304 dpi |
@@ -29,9 +29,8 @@ All text is converted to outlines, so the printer doesn't need any fonts install
 The PNG files are previews only. Don't send them to a printer.
 
 ## Business cards
-- **Two layouts.** Option A (`cards/`) has the person, logo and QR code on the front, and the equipment list on the back. Option B (`cards-b/`) has a brand side with the logo large and centered, and a person side with the contact details, QR code and equipment list. Send the printer only the option you choose: one 2-page PDF per person.
-- **QR code (front):** opens https://www.restaurantrepairusa.com/. It uses high error correction, so the logo emblem can sit in its center and the code still scans. `node src/verify-qr.mjs` re-checks it. It's printed in navy on white at 0.83 in square; don't print it smaller or in a lighter color. To point it at another page, rebuild with `--qr <url>`.
-- Each person has their own front, and both share one back. The back lists:
+- **QR code (person side):** opens https://www.restaurantrepairusa.com/. It uses high error correction, so the logo emblem can sit in its center and the code still scans. `node src/verify-qr.mjs` re-checks it. It's printed in navy on white at 0.86 in square; don't print it smaller or in a lighter color. To point it at another page, rebuild with `--qr <url>`.
+- Both cards share the brand side: the logo large and centered, "Keeping Your Kitchen Running.", the counties served, "Se habla español" and a "Sales • Parts • Service" band. Each person side has the name, title, phone, email, website, the logo QR code and the equipment list in bold. The equipment list covers:
   - the equipment sold, serviced and repaired (generic names only, per the owner's rule against manufacturer names)
   - Broward, Palm Beach and Martin counties
   - "Se habla español"
