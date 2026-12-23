@@ -34,6 +34,12 @@ export function businessSchema(site: Site) {
     email: business.email,
     logo: absolute('/logo.png', site),
     knowsLanguage: ['en', 'es'],
+    hasCredential: {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'certification',
+      name: 'EPA Section 608 Certification, Types I, II and III',
+      recognizedBy: { '@type': 'GovernmentOrganization', name: 'U.S. Environmental Protection Agency' },
+    },
     slogan: 'Sales, Parts, Service',
     image: absolute('/og.jpg', site),
     address: { '@type': 'PostalAddress', addressRegion: 'FL', addressCountry: 'US' },

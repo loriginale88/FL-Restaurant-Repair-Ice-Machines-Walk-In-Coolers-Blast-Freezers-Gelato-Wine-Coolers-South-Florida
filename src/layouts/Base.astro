@@ -74,5 +74,7 @@ const jsonLd = JSON.stringify(graph).replace(/</g, '\\u003c');
       <a class="btn btn--signal" href={telHref}><Icon name="phone" size={18} /> {lang === 'es' ? 'Llame al' : 'Call'} {business.phoneDisplay}</a>
       <a class="btn btn--ghost-dark" href={mailHref} aria-label={`Email ${business.name}`}><Icon name="mail" size={18} /></a>
     </nav>
+    <!-- Cloudflare Web Analytics (cookieless). Token is registered for www.restaurantrepairusa.com only. -->
+    <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c30202eeb02e4814a7de24c7f6bcd77c"}'></script>
   </body>
 </html>

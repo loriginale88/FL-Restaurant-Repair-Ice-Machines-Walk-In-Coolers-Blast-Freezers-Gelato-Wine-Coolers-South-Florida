@@ -10,7 +10,7 @@ export const checklist: Checklist = {
     'Each section says who owns it. The closing crew can finish the weekly list in about ten minutes without tools. A manager owns the monthly list. Most of the quarterly list is technician work, so put it on the calendar and book it ahead.',
   ],
   proNote:
-    'PRO marks a job for a licensed technician. Work on gas lines, refrigerant or electrical panels is never a do-it-yourself job: it puts your staff at risk, and a mistake can turn a small repair into a large one. Your crew’s part is to notice the problem, log it and call.',
+    'PRO marks a job for a certified technician. Work on gas lines, refrigerant or electrical panels is never a do-it-yourself job: it puts your staff at risk, and a mistake can turn a small repair into a large one. Your crew’s part is to notice the problem, log it and call.',
   sections: [
     {
       heading: 'Weekly',

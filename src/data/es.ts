@@ -27,7 +27,7 @@ export const esHome: EsHome = {
       bullets: [
         'Le contesta un técnico. La línea está abierta día y noche, 365 días al año. No lo atiende una grabadora ni un servicio de contestación, sino alguien que entiende el equipo y puede enviar la reparación.',
         'Servicio el mismo día. La mayoría de las llamadas de emergencia reciben visita ese mismo día, casi siempre en unas pocas horas.',
-        'Con licencia y asegurados. El trabajo de gas, refrigerante y electricidad lo hace personal con licencia.',
+        'Certificados por el fabricante y asegurados. El trabajo de gas, refrigerante y electricidad lo hace personal certificado. Nuestros técnicos tienen la certificación EPA 608, Tipos I, II y III.',
         'Sabe qué falló antes de que empecemos. El técnico le explica la causa y las opciones de reparación, y usted decide. Si reparar no le conviene, lo sabrá antes de pagar por ello.',
       ],
     },
@@ -197,7 +197,7 @@ const esServicesRaw: EsService[] = [
         ],
       },
       {
-        heading: 'El refrigerante es trabajo para técnicos con licencia',
+        heading: 'El refrigerante es trabajo para técnicos con certificación EPA 608',
         paragraphs: [
           'La carga, la recuperación y la reparación de fugas de refrigerante están reguladas por normas federales de la EPA. Agregar gas sin encontrar la fuga solo pospone la falla: el refrigerante vuelve a escaparse y usted paga dos veces. Nuestros técnicos ubican la fuga, le explican la reparación y dejan el trabajo documentado.',
         ],
@@ -363,7 +363,7 @@ const esServicesRaw: EsService[] = [
       },
       {
         q: '¿Por qué el horno de mi estufa no llega a la temperatura?',
-        a: 'Puede ser un termostato descalibrado, un piloto o encendedor sucio, o una válvula de gas que no abre bien. El técnico mide la temperatura real con una sonda y revisa el encendido antes de cambiar piezas. El trabajo de gas siempre lo hace un técnico con licencia.',
+        a: 'Puede ser un termostato descalibrado, un piloto o encendedor sucio, o una válvula de gas que no abre bien. El técnico mide la temperatura real con una sonda y revisa el encendido antes de cambiar piezas. El trabajo de gas siempre lo hace un técnico certificado.',
       },
       {
         q: '¿Cada cuánto hay que descalcificar un horno combi?',
@@ -437,7 +437,7 @@ const esServicesRaw: EsService[] = [
       },
       {
         q: '¿Puedo ajustar yo mismo el piloto o la válvula de gas?',
-        a: 'No. Las válvulas, los pilotos y las conexiones de gas le corresponden a un técnico con licencia. Usted sí puede mantener limpias las piedras, las bandejas de migas y las entradas de aire del quemador.',
+        a: 'No. Las válvulas, los pilotos y las conexiones de gas le corresponden a un técnico certificado. Usted sí puede mantener limpias las piedras, las bandejas de migas y las entradas de aire del quemador.',
       },
       {
         q: '¿Cada cuánto necesita mantenimiento un horno de pizza?',

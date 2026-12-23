@@ -14,7 +14,7 @@ export const guides: Guide[] = [
       'This guide takes those checks in order, starting with how urgent things are right now, and ends with the signs that mean you should stop and call.',
     ],
     safety:
-      'Stick to readings, doors, airflow and cleaning. Switch the unit off at its disconnect or breaker before you touch a coil or a fan. Never cut, loosen or open a refrigerant line: refrigerant work is regulated by the EPA and belongs to a licensed technician. If you smell gas anywhere in the building, get everyone out and call the gas utility or 911 from outside.',
+      'Stick to readings, doors, airflow and cleaning. Switch the unit off at its disconnect or breaker before you touch a coil or a fan. Never cut, loosen or open a refrigerant line: refrigerant work is regulated by the EPA and belongs to an EPA 608 certified technician. If you smell gas anywhere in the building, get everyone out and call the gas utility or 911 from outside.',
     sections: [
       {
         heading: 'First, decide how urgent it is',
@@ -202,7 +202,7 @@ export const guides: Guide[] = [
     icon: 'fryer',
     intro: [
       'From the line, a cold fryer and a sluggish one can seem like the same failure, but they usually have different causes. Working out which one you have comes first, and it keeps you from chasing the wrong fix in the middle of service.',
-      'This guide covers what an owner or manager can safely check on gas and electric fryers, which safety controls to respect, and the points where the job belongs to a licensed technician.',
+      'This guide covers what an owner or manager can safely check on gas and electric fryers, which safety controls to respect, and the points where the job belongs to a certified technician.',
     ],
     safety:
       'Fryers pair gas burners or heavy electrical loads with oil at several hundred degrees. If you smell gas, don’t relight anything or flip any switches: get everyone out and call the gas utility or 911 from outside. Turn the fryer off, shut off its power and let the oil cool before you reach anywhere near the burners or elements. Never open a gas line or fitting, and never bypass a safety control.',
@@ -293,7 +293,7 @@ export const guides: Guide[] = [
     icon: 'pizza',
     intro: [
       'Most deck oven complaints come down to two things: pizzas that bake unevenly across the deck, and pilots that keep going out. You can narrow down both yourself, as long as you stay away from the gas hardware.',
-      'This guide shows how to map cold spots, what to look at while the oven is cold, how to handle a pilot safely, and where the work has to go to a licensed technician.',
+      'This guide shows how to map cold spots, what to look at while the oven is cold, how to handle a pilot safely, and where the work has to go to a certified technician.',
     ],
     safety:
       'Do every hands-on check with the oven off and fully cool. If you smell gas, don’t try to light anything: leave the building and call the gas utility or 911 from outside. Never loosen a gas fitting, adjust a valve or orifice, or reach inside the burner compartment. On ovens with electric controls or blowers, shut off the power before you clean around them.',

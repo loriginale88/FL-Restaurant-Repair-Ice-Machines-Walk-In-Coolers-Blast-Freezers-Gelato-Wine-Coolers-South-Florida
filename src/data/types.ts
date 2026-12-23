@@ -103,7 +103,7 @@ export interface Checklist {
   description: string;
   h1: string;
   intro: string[];
-  /** Explains what PRO means: gas, refrigerant and electrical work is for licensed technicians. */
+  /** Explains what PRO means: gas, refrigerant and electrical work is for certified technicians. */
   proNote: string;
   sections: ChecklistSection[];
 }

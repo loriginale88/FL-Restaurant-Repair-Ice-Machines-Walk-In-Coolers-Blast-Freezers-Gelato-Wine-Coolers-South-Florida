@@ -267,7 +267,7 @@ export const servicesExtra2: Service[] = [
       },
       {
         title: 'Burned-out elements, leaking doors and gas faults',
-        body: 'Elements often fail with help from scale. Worn door gaskets leak steam and slow cooking. Gas steamers and kettles can also have ignition and gas valve faults, which need a licensed technician and a step-by-step diagnosis.',
+        body: 'Elements often fail with help from scale. Worn door gaskets leak steam and slow cooking. Gas steamers and kettles can also have ignition and gas valve faults, which need a certified technician and a step-by-step diagnosis.',
       },
       {
         title: 'Pasta cooker elements burning out',
@@ -341,7 +341,7 @@ export const servicesExtra2: Service[] = [
       },
       {
         title: 'Gas connection and leak testing',
-        body: 'Gas hookups are licensed work. That means the correct connector and quick-disconnect, a regulator that matches what the data plate calls for, and a leak test on every joint. If the manifold pressure is off at startup, it will stay off until someone adjusts it.',
+        body: 'Gas hookups are specialist work. That means the correct connector and quick-disconnect, a regulator that matches what the data plate calls for, and a leak test on every joint. If the manifold pressure is off at startup, it will stay off until someone adjusts it.',
       },
       {
         title: 'Electrical checked before delivery',
@@ -486,7 +486,7 @@ export const servicesExtra2: Service[] = [
       },
       {
         q: 'Can our staff handle some of the maintenance?',
-        a: 'Yes. Daily and weekly cleaning, filter changes, gasket checks and temperature logs are staff work, and our free maintenance checklist lays them out. Gas, refrigerant and electrical work belongs with licensed technicians.',
+        a: 'Yes. Daily and weekly cleaning, filter changes, gasket checks and temperature logs are staff work, and our free maintenance checklist lays them out. Gas, refrigerant and electrical work belongs with certified technicians.',
       },
     ],
   },

@@ -71,7 +71,7 @@ export const servicesExtra1: Service[] = [
       },
       {
         q: 'Can you just add refrigerant to get it cooling again?',
-        a: 'Not without finding out why it’s low. Refrigerant isn’t used up in normal running, so a low charge means a leak. Adding more without repairing the leak just means buying refrigerant to lose again. Refrigerant handling is regulated under the EPA’s Section 608 rules, and many newer units run on R-290, a flammable refrigerant with its own handling requirements. It’s work for a licensed technician.',
+        a: 'Not without finding out why it’s low. Refrigerant isn’t used up in normal running, so a low charge means a leak. Adding more without repairing the leak just means buying refrigerant to lose again. Refrigerant handling is regulated under the EPA’s Section 608 rules, and many newer units run on R-290, a flammable refrigerant with its own handling requirements. It’s work for an EPA 608 certified technician.',
       },
       {
         q: 'My older unit runs on R-22. What does that mean for repairs?',
@@ -288,7 +288,7 @@ export const servicesExtra1: Service[] = [
       'On conveyor ovens, empty the crumb trays and look at belt tracking monthly so the belt edge doesn’t get chewed up.',
       'Watch the door. If it doesn’t close flush, or you feel hot air along the top edge, the door or spring needs attention.',
       'Have gas pressure, safety controls and calibration checked twice a year.',
-      'Leave gas valves and orifices to a licensed technician. If you see soot around the burners or hear hissing, shut the oven down and call. If you smell gas, leave the building and call the gas utility or 911.',
+      'Leave gas valves and orifices to a certified technician. If you see soot around the burners or hear hissing, shut the oven down and call. If you smell gas, leave the building and call the gas utility or 911.',
     ],
     faqs: [
       {
