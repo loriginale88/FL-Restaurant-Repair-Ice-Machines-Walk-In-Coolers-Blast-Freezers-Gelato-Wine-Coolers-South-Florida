@@ -131,6 +131,9 @@ const faqs = [
               {servicesIn(c.id).map((s) => (
                 <li><a href={href(`/services/${s.slug}/`)}><span class="svc-link"><Icon name={s.icon} size={20} /> {s.short}</span> <Icon name="arrow" size={18} /></a></li>
               ))}
+              {c.id === 'refrigeration' && (
+                <li><a href={href('/wine-coolers/')}><span class="svc-link"><Icon name="wine" size={20} /> Wine coolers for sale</span> <Icon name="arrow" size={18} /></a></li>
+              )}
               {c.id === 'programs' && (
                 <li><a href={href('/equipment-monitoring/')}><span class="svc-link"><Icon name="clock" size={20} /> Real-time monitoring</span> <Icon name="arrow" size={18} /></a></li>
               )}

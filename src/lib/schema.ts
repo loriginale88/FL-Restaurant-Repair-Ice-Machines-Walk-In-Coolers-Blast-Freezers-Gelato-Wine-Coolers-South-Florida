@@ -75,6 +75,14 @@ export function businessSchema(site: Site) {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
+            name: 'Commercial wine cooler sales and installation',
+            url: absolute('/wine-coolers/', site),
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
             name: 'Real-time commercial refrigeration monitoring',
             url: absolute('/equipment-monitoring/', site),
           },
@@ -100,6 +108,20 @@ export function serviceSchema(site: Site, s: (typeof services)[number]) {
     serviceType: s.serviceType,
     description: s.description,
     url: absolute(`/services/${s.slug}/`, site),
+    provider: { '@id': businessId(site) },
+    areaServed: areaServed(),
+  };
+}
+
+/** A sales-and-installation service page (no brand names or prices in the markup). */
+export function salesServiceSchema(site: Site, p: { path: string; name: string; serviceType: string; description: string }) {
+  return {
+    '@type': 'Service',
+    '@id': absolute(`${p.path}#service`, site),
+    name: p.name,
+    serviceType: p.serviceType,
+    description: p.description,
+    url: absolute(p.path, site),
     provider: { '@id': businessId(site) },
     areaServed: areaServed(),
   };

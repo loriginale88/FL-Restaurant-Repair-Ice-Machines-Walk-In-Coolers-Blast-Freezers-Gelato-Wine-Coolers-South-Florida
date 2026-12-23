@@ -301,19 +301,35 @@ const core: Service[] = [
     icon: 'wine',
     category: 'refrigeration',
     serviceType: 'Commercial wine cooler and wine cellar cooling repair',
-    title: 'Commercial Wine Cooler Repair | Restaurant Repair USA',
+    title: 'Wine Cooler Repair, All Brands | Restaurant Repair USA',
     description:
-      'Wine cooler, wine wall and wine room cooling repair in Broward, Palm Beach and Martin: temperature swings, zone faults, condensation. Call (866) 627-7889.',
-    h1: 'Commercial wine cooler and wine room cooling repair',
-    card: 'Temperature swings, dual-zone failures, condensation and humidity problems in wine coolers, wine walls and wine rooms.',
+      'Commercial wine cooler repair for any brand in Broward, Palm Beach and Martin: temperature swings, zone faults, condensation. Call (866) 627-7889.',
+    h1: 'Commercial wine cooler repair for any brand',
+    card: 'Any brand: temperature swings, dual-zone failures, condensation and humidity problems in wine coolers, wine walls and wine rooms.',
+    heroPoints: [
+      '24/7 emergency service',
+      'Licensed, Manufacturer Certified & Insured',
+      'Same-day service for most emergencies',
+      'EPA 608 certified technicians',
+      'Se habla español',
+    ],
     intro: [
-      'Wine is some of the most valuable inventory a restaurant holds, and it doesn’t forgive heat. We repair reach-in and undercounter wine refrigerators, dual-zone units, display wine walls and the cooling units behind wine rooms, for restaurants, hotels, clubs and wine bars across South Florida.',
+      'Wine is some of the most valuable inventory a restaurant holds, and it doesn’t forgive heat. We repair commercial wine coolers of any brand: reach-in and undercounter units, dual-zone cabinets, display wine walls and the cooling units behind wine rooms, for restaurants, hotels, clubs and wine bars across South Florida.',
       'Wine stores best around 55°F with steady humidity and little vibration. In a South Florida dining room, the cooler fights warm air, sunlit glass and constant door openings. Repeated temperature swings age wine faster than anyone wants.',
     ],
+    problemsTitle: 'Wine cooler problems we fix',
     problems: [
+      {
+        title: 'Not cooling at all',
+        body: 'A compressor or fan that won’t start, a tripped breaker, a failed start component or control board, a sealed-system leak or an evaporator iced solid. Move the bottles that matter somewhere cool while you call.',
+      },
       {
         title: 'Temperature swings or running warm',
         body: 'A dirty condenser, a failing fan, a bad sensor or thermostat, worn door gaskets or low refrigerant. Built-in units with blocked ventilation are especially prone to it.',
+      },
+      {
+        title: 'Runs nonstop',
+        body: 'A clogged condenser, weak door seals, too little clearance around the cabinet or a failing fan can keep the compressor running without reaching setpoint. It drives up the power bill and wears the compressor out early.',
       },
       {
         title: 'One zone fine, the other not',
@@ -332,12 +348,21 @@ const core: Service[] = [
         body: 'Worn compressor mounts, a fan blade out of balance or a cabinet that isn’t level. Constant vibration is bad for wine and usually a sign of wear.',
       },
       {
+        title: 'Controls, display or lights out',
+        body: 'A failed controller or sensor, a bad power supply, an LED driver or a loose connection. A display that reads wrong is worth checking against a separate thermometer.',
+      },
+      {
+        title: 'Door, lock or glass problems',
+        body: 'Sagging hinges, flattened gaskets, a broken lock or fogged double-pane glass. A door that doesn’t seal lets warm, humid air in, which also drives condensation.',
+      },
+      {
         title: 'Wine room cooling unit failing',
         body: 'Ducted and split cooling systems fail like any refrigeration system: condenser, fans, refrigerant leaks, controls. Many of those faults are repairable without replacing the system.',
       },
     ],
     checks: [
-      'Log temperatures in each zone against their setpoints',
+      'Read the data plate to confirm make, model and refrigerant',
+      'Log temperatures in each zone against their setpoints, using a separate thermometer',
       'Check the condenser, fans and compressor',
       'Check door gaskets, hinges and glass heaters',
       'Check refrigerant pressures on compressor-based units',
@@ -351,7 +376,18 @@ const core: Service[] = [
       'Check door gaskets for gaps and replace them when they flatten.',
       'Verify the display reading with a separate thermometer now and then.',
     ],
+    crossSell: {
+      eyebrow: 'Repair or replace?',
+      title: 'Commercial wine coolers for sale',
+      text: 'When a repair no longer makes sense, we sell Infrico and Enofrigo commercial wine coolers, install them and service them after the sale.',
+      path: '/wine-coolers/',
+      label: 'See wine coolers',
+    },
     faqs: [
+      {
+        q: 'Which brands of wine cooler do you repair?',
+        a: 'Any brand. We work on commercial wine coolers, display cabinets, wine walls and wine room cooling systems from any maker. Have the make, model and serial number from the data plate ready when you call. If a part is needed, we source OEM and aftermarket parts.',
+      },
       {
         q: 'What temperature should a restaurant wine cooler be?',
         a: 'Around 55°F (13°C) is the standard for storage. Serving temperatures differ: many restaurants keep whites colder and reds a little warmer than storage, which is why dual-zone units are popular.',
@@ -361,8 +397,16 @@ const core: Service[] = [
         a: 'No. Wine coolers are built to hold a higher, steady temperature, keep humidity up, limit vibration and block UV light. A standard refrigerator runs too cold and too dry for long-term wine storage.',
       },
       {
+        q: 'Is it worth repairing my wine cooler, or should I replace it?',
+        a: 'Often a repair makes sense: fans, sensors, controls, gaskets and some refrigerant leaks are all repairable. Replacement tends to make sense when the sealed system has failed on an older unit, parts are no longer available or the cooler was too small for your bottle count. A technician can tell you after diagnosing it, and if you do replace it, we sell commercial wine coolers too.',
+      },
+      {
         q: 'Can a wine room cooling system be repaired instead of replaced?',
         a: 'Often, yes. Fans, controls, sensors and many refrigerant leaks are repairable. Replacement makes sense when the compressor has failed on an older system or the unit was undersized for the room.',
+      },
+      {
+        q: 'How fast can you get here if my wine cooler stops cooling?',
+        a: 'We answer 24 hours a day, 365 days a year, and most emergency calls see a technician the same day. While you wait, keep the door closed, move the bottles that matter to a cool spot out of direct sun and note the temperature and time.',
       },
     ],
   },

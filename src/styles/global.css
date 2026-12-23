@@ -721,3 +721,17 @@ a.card--dark:hover { border-color: rgb(211 218 226 / 0.5); border-top-color: var
 }
 .section--navy-band .grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 760px) { .section--navy-band .grid--2 { grid-template-columns: 1fr; } }
+
+/* Trust points inside the dark inner-page hero, and brand cards on the wine cooler sales page */
+.page-hero .hero-points { color: var(--on-deep-2); margin-top: 28px; }
+.page-hero .hero-points .icon { color: var(--ice); }
+.brand-card { display: flex; flex-direction: column; }
+.brand-card .eyebrow { margin-bottom: 8px; }
+.brand-card .card-title { font-size: 1.6rem; }
+.brand-card .checklist { margin: 0 0 22px; }
+.brand-card .card-link { margin-top: auto; }
+.brand-card .btn { align-self: flex-start; margin-top: auto; }
+.brand-note { margin-top: 18px; color: var(--ink-2); font-size: 0.95rem; }
+
+.brand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) { .brand-grid { grid-template-columns: 1fr; } }

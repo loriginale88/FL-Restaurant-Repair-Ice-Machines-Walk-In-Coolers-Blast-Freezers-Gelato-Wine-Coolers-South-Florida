@@ -4,6 +4,7 @@
  *   variant 'service'    – repair / service request (contact page, every service page)
  *   variant 'plan'       – preventive maintenance plan quote
  *   variant 'monitoring' – real-time monitoring request
+ *   variant 'wine'       – wine cooler sales quote (brand, bottle count, zones)
  * Submissions are emailed to business.formsTo by FormSubmit (formsubmit.co). With JavaScript the
  * form posts JSON to FormSubmit's AJAX endpoint (labelled fields, table layout) and shows the
  * result in place; without JavaScript it posts normally and FormSubmit redirects to /request-sent/.
@@ -14,7 +15,7 @@ import { href } from '../lib/url';
 import { services } from '../data/services';
 
 interface Props {
-  variant?: 'service' | 'plan' | 'monitoring';
+  variant?: 'service' | 'plan' | 'monitoring' | 'wine';
   lang?: 'en' | 'es';
   /** Preselected equipment (a service's `short` name, or a Spanish equipment name). */
   equipment?: string;
@@ -44,24 +45,26 @@ const t = es
       subject: 'Solicitud de servicio (sitio web)',
     }
   : {
-      heading: variant === 'plan' ? 'Request a maintenance plan quote' : variant === 'monitoring' ? 'Ask about real-time monitoring' : 'Request service',
+      heading: variant === 'plan' ? 'Request a maintenance plan quote' : variant === 'monitoring' ? 'Ask about real-time monitoring' : variant === 'wine' ? 'Request a wine cooler quote' : 'Request service',
       intro:
         variant === 'plan'
           ? 'Tell us about your kitchen and which plan you’re leaning toward. We’ll follow up with a quote; no prices are set until we know your equipment.'
           : variant === 'monitoring'
             ? 'Tell us what you run and we’ll follow up about setting up monitoring for your kitchen.'
-            : 'Tell us what’s wrong and we’ll call you back. If equipment is down right now, call instead.',
+            : variant === 'wine'
+              ? 'Tell us how you serve wine and where the cooler will go. We’ll follow up with models, availability and a quote. We don’t post prices because they depend on the model and your space.'
+              : 'Tell us what’s wrong and we’ll call you back. If equipment is down right now, call instead.',
       name: 'Your name', business: 'Business name', phone: 'Phone', email: 'Email',
       city: 'City or ZIP code', equipment: 'Equipment', urgency: 'How urgent is it?',
       model: 'Make and model', details: variant === 'service' ? 'What’s happening?' : 'Anything else we should know?',
       language: 'Preferred language', optional: 'Optional', choose: 'Choose one',
-      submit: variant === 'plan' ? 'Request a quote' : variant === 'monitoring' ? 'Send request' : 'Send service request',
+      submit: variant === 'plan' || variant === 'wine' ? 'Request a quote' : variant === 'monitoring' ? 'Send request' : 'Send service request',
       urgencies: ['Down now (emergency)', 'Needs attention this week', 'Schedule maintenance or a quote'],
       note: 'We use these details only to respond to your request.',
       sending: 'Sending…', ok: 'Thanks, we have your request and will call you shortly.',
       err: `That didn’t go through. Please call ${business.phoneDisplay} or email ${business.email}.`,
       emergency: 'Emergency? Call',
-      subject: variant === 'plan' ? 'Maintenance plan quote request (website)' : variant === 'monitoring' ? 'Real-time monitoring request (website)' : 'Service request (website)',
+      subject: variant === 'plan' ? 'Maintenance plan quote request (website)' : variant === 'monitoring' ? 'Real-time monitoring request (website)' : variant === 'wine' ? 'Wine cooler quote request (website)' : 'Service request (website)',
     };
 const heading = Astro.props.heading ?? t.heading;
 const intro = Astro.props.intro ?? t.intro;
@@ -171,6 +174,31 @@ const f = (name: string) => `${id}-${name}`;
           </div>
         </fieldset>
         <label class="rr-choice rr-wide rr-extra"><input type="checkbox" name="monitoring" value="Yes" data-label="Interested in real-time monitoring" /> <span>Tell me about adding real-time monitoring</span></label>
+      </>
+    )}
+
+    {variant === 'wine' && (
+      <>
+        <div class="rr-field">
+          <label for={f('brand')}>Brand you’re considering</label>
+          <select id={f('brand')} name="brand" required data-label="Brand">
+            <option value="Not sure yet">Not sure yet</option>
+            <option value="Infrico">Infrico</option>
+            <option value="Enofrigo">Enofrigo</option>
+          </select>
+        </div>
+        <div class="rr-field">
+          <label for={f('bottles')}>Bottles to hold <span class="rr-opt">{t.optional}</span></label>
+          <input id={f('bottles')} name="bottles" type="number" min="1" max="5000" inputmode="numeric" data-label="Bottles to hold" />
+        </div>
+        <div class="rr-field rr-wide">
+          <label for={f('zones')}>Temperature zones</label>
+          <select id={f('zones')} name="zones" data-label="Temperature zones">
+            <option value="Not sure yet">Not sure yet</option>
+            <option value="Single zone">Single zone</option>
+            <option value="Dual zone (reds and whites)">Dual zone (reds and whites)</option>
+          </select>
+        </div>
       </>
     )}
 

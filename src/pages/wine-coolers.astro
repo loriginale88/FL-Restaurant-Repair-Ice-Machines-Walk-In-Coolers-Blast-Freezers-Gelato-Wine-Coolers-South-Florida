@@ -1,0 +1,138 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import RequestForm from '../components/RequestForm.astro';
+import { business, telHref } from '../data/business';
+import { winePage as p } from '../data/wine-coolers';
+import { cities, counties } from '../data/cities';
+import { href } from '../lib/url';
+import { breadcrumbSchema, faqSchema, salesServiceSchema } from '../lib/schema';
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Wine coolers for sale', path: p.path },
+];
+---
+<Base
+  title={p.title}
+  description={p.description}
+  schema={[
+    salesServiceSchema(Astro.site, {
+      path: p.path,
+      name: 'Commercial wine cooler sales and installation',
+      serviceType: 'Sale and installation of commercial wine coolers',
+      description: 'Commercial wine cooler sales, installation and service for restaurants, hotels and clubs in Broward, Palm Beach and Martin counties, Florida.',
+    }),
+    breadcrumbSchema(Astro.site, crumbs),
+    faqSchema(p.faqs),
+  ]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <span class="page-hero-icon"><Icon name="wine" size={30} /></span>
+      <p class="eyebrow">Wine coolers for sale</p>
+      <h1>{p.h1}</h1>
+      <p class="lede">{p.lede}</p>
+      <div class="hero-actions">
+        <a class="btn btn--signal btn--lg" href={telHref}><Icon name="phone" size={20} /> Call {business.phoneDisplay}</a>
+        <a class="btn btn--ghost btn--lg" href="#quote"><Icon name="mail" size={20} /> Request a quote</a>
+      </div>
+      <ul class="hero-points">
+        {p.heroPoints.map((pt) => <li lang={pt.startsWith('Se habla') ? 'es' : undefined}><Icon name="check" size={18} /> {pt}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="brands" aria-labelledby="brands-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Two brands we sell</p>
+        <h2 id="brands-title">Infrico and Enofrigo commercial wine coolers</h2>
+      </div>
+      <div class="grid brand-grid">
+        {p.brands.map((b) => (
+          <article class="card brand-card">
+            <p class="eyebrow">{b.name}</p>
+            <h3 class="card-title">{b.headline}</h3>
+            <p>{b.text}</p>
+            <ul class="checklist">
+              {b.points.map((pt) => <li><Icon name="check" size={18} /> <span>{pt}</span></li>)}
+            </ul>
+            <a class="btn btn--signal" href="#quote">Request a quote <Icon name="arrow" size={18} /></a>
+          </article>
+        ))}
+      </div>
+      <p class="brand-note">{p.brandNote}</p>
+    </div>
+  </section>
+
+  <section class="section section--mist" id="choose" aria-labelledby="choose-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Buying guide</p>
+        <h2 id="choose-title">Choosing a wine cooler for a restaurant</h2>
+      </div>
+      <div class="problems">
+        {p.choose.map((c) => (
+          <div class="problem">
+            <h3>{c.title}</h3>
+            <p>{c.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="how-title">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title">From quote to a cooler that holds temperature</h2>
+        <ol class="steps">
+          {p.steps.map((st) => (
+            <li><strong>{st.title}</strong><br />{st.body}</li>
+          ))}
+        </ol>
+      </div>
+      <div class="panel-light">
+        <h2 class="card-title" style="font-size:1.5rem">After the sale</h2>
+        <ul class="checklist">
+          <li><Icon name="check" size={18} /> <span><a href={href('/services/wine-cooler-repair/')}>Wine cooler repair</a> for any brand, 24/7</span></li>
+          <li><Icon name="check" size={18} /> <span><a href={href('/services/preventive-maintenance/#plans')}>Quarterly and Monthly maintenance plans</a>, quoted for your equipment</span></li>
+          <li><Icon name="check" size={18} /> <span><a href={href('/services/equipment-installation/')}>Equipment installation</a> by our technicians</span></li>
+        </ul>
+        <p class="note">Already have a wine cooler that’s acting up? <a href={href('/services/wine-cooler-repair/')}>See how we repair them</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <Faq faqs={p.faqs} heading="Wine cooler buying questions" />
+
+  <section class="section section--mist" aria-labelledby="areas-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Service areas</p>
+        <h2 id="areas-title">Wine coolers across South Florida</h2>
+        <p class="lede">We sell, install and service wine coolers for restaurants across {counties.join(', ').replace(/, ([^,]*)$/, ' and $1')} counties.</p>
+      </div>
+      <ul class="chips">
+        {cities.map((c) => <li><a href={href(`/service-areas/${c.slug}/`)}>{c.name}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="quote" aria-label="Request a quote">
+    <div class="wrap form-wrap">
+      <RequestForm variant="wine" id="request-wine" />
+    </div>
+  </section>
+
+  <CtaBand
+    heading="Planning a wine program? Call us."
+    text="Tell us how many bottles you hold and where the cooler will go, and we’ll take it from there."
+  />
+</Base>

@@ -42,6 +42,10 @@ export interface Service {
   guide?: string;
   /** Show the maintenance plans (Quarterly/Monthly) and the plan quote form on this page. */
   showPlans?: boolean;
+  /** Short owner-confirmed trust points shown under the hero buttons. */
+  heroPoints?: string[];
+  /** A link card to a related page, shown after the service-call section (e.g. repair → sales). */
+  crossSell?: { eyebrow: string; title: string; text: string; path: string; label: string };
   /** Optional brand figure for the page, e.g. the PM service tag. Image paths are relative to the site root. */
   figure?: {
     src: string;
