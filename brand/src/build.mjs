@@ -94,15 +94,34 @@ const files = {}; const put = (rel, s) => { files[rel] = s; };
 
 // ---------- business cards ----------
 const CW = 252 + 2 * B, CH = 144 + 2 * B;
+// QR code (error correction H, so the emblem can cover its centre) as vector modules.
+const QRLib = require('qrcode');
+const QR_URL = arg('qr', 'https://www.restaurantrepairusa.com/');
+const EMBLEM = 'data:image/png;base64,' + fs.readFileSync(path.join(root, 'assets/emblem.png')).toString('base64');
+function qr(x, y, size, url = QR_URL) {
+  const q = QRLib.create(url, { errorCorrectionLevel: 'H' }); const k = q.modules.size, m = size / k;
+  let d = '';
+  for (let r = 0; r < k; r++) for (let c = 0; c < k; c++) if (q.modules.get(r, c)) d += `M${n(x + c * m)} ${n(y + r * m)}h${n(m)}v${n(m)}h${n(-m)}z`;
+  const pw = size * 0.31, ph = pw, px = x + (size - pw) / 2, py = y + (size - ph) / 2;
+  const ew = ph * 0.82 * 306 / 350, eh = ph * 0.82;
+  dpiLog['QR emblem'] = Math.round(350 / (eh / 72));
+  return `<rect x="${n(x - 4 * m)}" y="${n(y - 4 * m)}" width="${n(size + 8 * m)}" height="${n(size + 8 * m)}" fill="${C.white}"/>`
+    + `<path fill="${C.navy}" d="${d}"/>`
+    + `<rect x="${n(px)}" y="${n(py)}" width="${n(pw)}" height="${n(ph)}" rx="${n(m * 1.5)}" fill="${C.white}"/>`
+    + `<image href="${EMBLEM}" x="${n(px + (pw - ew) / 2)}" y="${n(py + (ph - eh) / 2)}" width="${n(ew)}" height="${n(eh)}"/>`;
+}
 function cardFront(p) {
   let s = `<rect width="${CW}" height="${CH}" fill="${C.white}"/>`;
-  s += `<path d="M232 0H${CW}V${CH}H212Z" fill="${C.navy}"/><path d="M222 0H229L209 ${CH}H202Z" fill="${C.red}"/>`;
-  s += logo(19, 19, 152, `card front (${p.name})`);
-  s += T(p.name.toUpperCase(), { f: 'a9i', size: 16.5, x: 22, y: 92, fill: C.blue });
-  s += T(p.title.toUpperCase(), { f: 'a7i', size: 7, x: 22.5, y: 103.5, tr: 110, fill: C.red });
-  [[PHONE, 'a8', 9.2], [EMAIL, 'a5', 7.3], [WEB, 'a5', 7.3]].forEach(([v, f, size], i) => {
-    const y = 121 + i * 10.4;
-    s += para(22, y - 5.6, 3.4, 5.6, 1.4, i ? C.blue : C.red);
+  s += `<rect y="${CH - B - 6}" width="${CW}" height="${B + 6}" fill="${C.navy}"/><rect y="${CH - B - 9}" width="${CW}" height="3" fill="${C.red}"/>`;
+  s += logo(19, 18, 150, `card front (${p.name})`);
+  const Q = 60, qx = 252 - Q, qy = 18;
+  s += qr(qx, qy, Q);
+  s += T('SCAN TO VISIT', { f: 'a8i', size: 5.6, x: qx + Q / 2, y: qy + Q + 9, anchor: 'middle', tr: 100, fill: C.red });
+  s += T(p.name.toUpperCase(), { f: 'a9i', size: 17, x: 22, y: 91, fill: C.blue, maxW: qx - 30 });
+  s += T(p.title.toUpperCase(), { f: 'a7i', size: 7.4, x: 22.5, y: 102.5, tr: 110, fill: C.red });
+  [[PHONE, 'a8', 10.5], [EMAIL, 'a6', 8], [WEB, 'a6', 8]].forEach(([v, f, size], i) => {
+    const y = 116.5 + i * 10.5;
+    s += para(22, y - 6, 3.6, 6, 1.5, i ? C.blue : C.red);
     s += T(v, { f, size, x: 31, y, fill: C.navy });
   });
   return s;
