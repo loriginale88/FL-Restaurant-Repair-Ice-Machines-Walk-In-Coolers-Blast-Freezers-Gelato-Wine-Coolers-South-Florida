@@ -42,7 +42,8 @@ The PNG files are previews only. Don't send them to a printer.
 - **Maintenance punch sticker:** a small companion to the existing PM service tag. Technicians punch or mark the year and month, tick the work done, and write in the date, technician, next due date and unit.
   - Print on white matte write-on vinyl with no gloss laminate.
   - Use freezer-grade adhesive for walk-ins.
-- **Parts & Service sticker:** goes on the unit. Use outdoor vinyl with a matte laminate. The Model and Serial lines can be written on with a paint marker.
+- **Parts & Service sticker:** goes on the unit. Its QR code (logo in the center, 0.72 in square) opens the website's equipment repair request page, https://www.restaurantrepairusa.com/contact/. To point it at another page, rebuild with `--qr-sticker <url>`.
+  - Use outdoor vinyl with a matte laminate. The Model and Serial lines can be written on with a paint marker.
 
 ## Shirts
 - **The chest logo is a raster image,** which suits DTF transfer or DTG printing at the size given.

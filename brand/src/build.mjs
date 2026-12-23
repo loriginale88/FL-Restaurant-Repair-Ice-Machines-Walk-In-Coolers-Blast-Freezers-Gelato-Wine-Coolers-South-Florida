@@ -97,6 +97,7 @@ const CW = 252 + 2 * B, CH = 144 + 2 * B;
 // QR code (error correction H, so the emblem can cover its centre) as vector modules.
 const QRLib = require('qrcode');
 const QR_URL = arg('qr', 'https://www.restaurantrepairusa.com/');
+const QR_STICKER = arg('qr-sticker', 'https://www.restaurantrepairusa.com/contact/');
 const EMBLEM = 'data:image/png;base64,' + fs.readFileSync(path.join(root, 'assets/emblem.png')).toString('base64');
 function qr(x, y, size, url = QR_URL) {
   const q = QRLib.create(url, { errorCorrectionLevel: 'H' }); const k = q.modules.size, m = size / k;
@@ -194,19 +195,23 @@ put('cards/card-back-shared.svg', doc(CW, CH, cardBack(), guides(B, 252, 144)));
 {
   const W = 252 + 2 * B, H = 144 + 2 * B, x0 = B + 10, x1 = W - B - 10;
   let s = `<rect width="${W}" height="${H}" fill="${C.white}"/>`;
-  s += logo(16, 17, 122, 'parts & service sticker');
-  s += T('FOR PARTS', { f: 'a9i', size: 12, x: x1, y: 34, anchor: 'end', fill: C.blue });
-  s += T('& SERVICE', { f: 'a9i', size: 12, x: x1, y: 48, anchor: 'end', fill: C.red });
-  s += `<rect y="60" width="${W}" height="38" fill="${C.navy}"/>`;
-  s += para(0, 60, 58, 38, 10, C.red);
-  s += T('CALL', { f: 'a9i', size: 11, x: x0 + 2, y: 83, fill: C.white });
-  s += T(PHONE, { f: 'a9i', size: 23, x: x1, y: 88, anchor: 'end', fill: C.white, maxW: x1 - x0 - 58 });
-  s += T(`${EMAIL}   ·   ${WEB}`, { f: 'a6', size: 7, x: W / 2, y: 112, anchor: 'middle', fill: C.navy, maxW: x1 - x0 });
+  s += logo(16, 16, 118, 'parts & service sticker');
+  const Q = 52, qx = x1 - Q + 2, qy = 16;
+  s += qr(qx, qy, Q, QR_STICKER);
+  s += T('SCAN FOR SERVICE', { f: 'a8i', size: 5.2, x: qx + Q / 2, y: qy + Q + 8, anchor: 'middle', tr: 80, fill: C.red });
+  const fp = 'FOR PARTS '; const ts = 12.5;
+  s += T(fp, { f: 'a9i', size: ts, x: x0, y: 67, fill: C.blue });
+  s += T('& SERVICE', { f: 'a9i', size: ts, x: x0 + width(fp, 'a9i', ts), y: 67, fill: C.red });
+  s += `<rect y="80" width="${W}" height="30" fill="${C.navy}"/>`;
+  s += para(0, 80, 60, 30, 8, C.red);
+  s += T('CALL', { f: 'a9i', size: 10.5, x: x0 + 2, y: 99, fill: C.white });
+  s += T(PHONE, { f: 'a9i', size: 21, x: x1, y: 102.5, anchor: 'end', fill: C.white, maxW: x1 - x0 - 60 });
+  s += T(`${EMAIL}   ·   ${WEB}`, { f: 'a6', size: 6.9, x: W / 2, y: 122, anchor: 'middle', fill: C.navy, maxW: x1 - x0 });
   const mid = W / 2;
   [['Model', x0, mid - 4], ['Serial', mid + 4, x1]].forEach(([lab, a, b]) => {
-    s += T(lab, { f: 'a6', size: 6.8, x: a, y: 133, fill: C.navy });
+    s += T(lab, { f: 'a6', size: 6.8, x: a, y: 139, fill: C.navy });
     const tx = a + width(lab, 'a6', 6.8) + 4;
-    s += `<rect x="${n(tx)}" y="134" width="${n(b - tx)}" height="0.6" fill="${C.line}"/>`;
+    s += `<rect x="${n(tx)}" y="140" width="${n(b - tx)}" height="0.6" fill="${C.line}"/>`;
   });
   put('stickers/parts-and-service-3.5x2in.svg', doc(W, H, s, cutLayer(B, B, 252, 144, 9)));
 }
