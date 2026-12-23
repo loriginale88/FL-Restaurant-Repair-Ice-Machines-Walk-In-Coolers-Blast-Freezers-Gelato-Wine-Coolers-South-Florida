@@ -29,6 +29,7 @@ All text is converted to outlines, so the printer doesn't need any fonts install
 The PNG files are previews only. Don't send them to a printer.
 
 ## Business cards
+- **Two layouts.** Option A (`cards/`) has the person, logo and QR code on the front, and the equipment list on the back. Option B (`cards-b/`) has a brand side with the logo large and centered, and a person side with the contact details, QR code and equipment list. Send the printer only the option you choose: one 2-page PDF per person.
 - **QR code (front):** opens https://www.restaurantrepairusa.com/. It uses high error correction, so the logo emblem can sit in its center and the code still scans. `node src/verify-qr.mjs` re-checks it. It's printed in navy on white at 0.83 in square; don't print it smaller or in a lighter color. To point it at another page, rebuild with `--qr <url>`.
 - Each person has their own front, and both share one back. The back lists:
   - the equipment sold, serviced and repaired (generic names only, per the owner's rule against manufacturer names)

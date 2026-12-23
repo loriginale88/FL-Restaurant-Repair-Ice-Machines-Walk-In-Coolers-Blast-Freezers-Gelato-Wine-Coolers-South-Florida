@@ -144,6 +144,45 @@ function cardBack() {
   s += T('Se habla español', { f: 'a7i', size: 7, x: CW - 22, y: CH - 25.5, anchor: 'end', fill: C.white });
   return s;
 }
+// ---------- business cards, option B: brand side + person side ----------
+function brandSide() {
+  let s = `<rect width="${CW}" height="${CH}" fill="${C.white}"/>`;
+  s += logo((CW - 196) / 2, 21, 196, 'card option B, brand side');
+  s += T('Keeping Your Kitchen Running.', { f: 'a9i', size: 11.5, x: CW / 2, y: 99, anchor: 'middle', fill: C.navy });
+  s += T(`${AREA}  ·  Se habla español`, { f: 'a6', size: 6.6, x: CW / 2, y: 112, anchor: 'middle', fill: C.blue });
+  s += `<rect y="120" width="${CW}" height="3" fill="${C.red}"/><rect y="123" width="${CW}" height="${CH - 123}" fill="${C.navy}"/>`;
+  s += sps(CW / 2, 141, 9, C.white, 'middle');
+  return s;
+}
+function personSide(p) {
+  let s = `<rect width="${CW}" height="${CH}" fill="${C.white}"/>`;
+  s += T(p.name.toUpperCase(), { f: 'a9i', size: 18, x: 22, y: 39, fill: C.blue, maxW: 158 });
+  s += T(p.title.toUpperCase(), { f: 'a7i', size: 7.6, x: 22.5, y: 51, tr: 110, fill: C.red });
+  [[PHONE, 'a8', 11.5], [EMAIL, 'a6', 8.2], [WEB, 'a6', 8.2]].forEach(([v, f, size], i) => {
+    const y = 72 + i * 12.5;
+    s += para(22, y - 6.4, 3.8, 6.4, 1.6, i ? C.blue : C.red);
+    s += T(v, { f, size, x: 31.5, y, fill: C.navy, maxW: 152 });
+  });
+  const Q = 62, qx = 252 - Q, qy = 20;
+  s += qr(qx, qy, Q);
+  s += T('SCAN TO VISIT', { f: 'a8i', size: 5.8, x: qx + Q / 2, y: qy + Q + 9.5, anchor: 'middle', tr: 100, fill: C.red });
+  s += `<rect y="107" width="${CW}" height="2.5" fill="${C.red}"/><rect y="109.5" width="${CW}" height="${CH - 109.5}" fill="${C.navy}"/>`;
+  s += T('EQUIPMENT WE SELL, SERVICE & REPAIR', { f: 'a7', size: 5.6, x: CW / 2, y: 120.5, anchor: 'middle', tr: 130, fill: C.silver });
+  const rows = [['Ice Machines', 'Walk-Ins', 'Reach-Ins', 'Blast Freezers'], ['Gelato Machines', 'Wine Coolers', 'Showcases', 'Exhaust Hoods']];
+  rows.forEach((items, ri) => {
+    const y = 132 + ri * 10.5, size = 7, gap = 11;
+    const total = items.reduce((a, t) => a + width(t, 'a6', size), 0) + gap * (items.length - 1);
+    let x = CW / 2 - total / 2;
+    items.forEach((t, i) => {
+      s += T(t, { f: 'a6', size, x, y, fill: C.white }); x += width(t, 'a6', size);
+      if (i < items.length - 1) { s += `<circle cx="${n(x + gap / 2)}" cy="${n(y - 2.6)}" r="1.25" fill="${C.red}"/>`; x += gap; }
+    });
+  });
+  return s;
+}
+put('cards-b/card-b-brand-side.svg', doc(CW, CH, brandSide(), guides(B, 252, 144)));
+for (const p of PEOPLE) put(`cards-b/card-b-${p.slug}-person-side.svg`, doc(CW, CH, personSide(p), guides(B, 252, 144)));
+
 for (const p of PEOPLE) put(`cards/card-${p.slug}-front.svg`, doc(CW, CH, cardFront(p), guides(B, 252, 144)));
 put('cards/card-back-shared.svg', doc(CW, CH, cardBack(), guides(B, 252, 144)));
 

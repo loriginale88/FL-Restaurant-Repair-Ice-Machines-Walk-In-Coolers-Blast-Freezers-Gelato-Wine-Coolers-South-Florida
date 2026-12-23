@@ -3,8 +3,9 @@
   "email": "Support@RestaurantRepairUSA.com",
   "web": "www.restaurantrepairusa.com",
   "logoDpi": {
-    "card front (Gianluca Apa)": 547,
+    "card option B, brand side": 419,
     "QR emblem": 1906,
+    "card front (Gianluca Apa)": 547,
     "card front (Jeffer Matthis)": 547,
     "maintenance sticker": 547,
     "parts & service sticker": 696,
@@ -12,6 +13,9 @@
     "chest logo, dark shirts (white plate)": 326
   },
   "files": [
+    "cards-b/card-b-brand-side.svg",
+    "cards-b/card-b-gianluca-apa-person-side.svg",
+    "cards-b/card-b-jeffer-matthis-person-side.svg",
     "cards/card-gianluca-apa-front.svg",
     "cards/card-jeffer-matthis-front.svg",
     "cards/card-back-shared.svg",

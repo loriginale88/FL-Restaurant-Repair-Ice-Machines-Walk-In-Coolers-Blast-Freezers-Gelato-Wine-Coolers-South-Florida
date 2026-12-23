@@ -6,7 +6,7 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const b = await chromium.launch();
 for (const scale of [3, 1]) {
   const p = await b.newPage({ viewport: { width: 360, height: 216 }, deviceScaleFactor: scale });
-  const list = ['cards/card-gianluca-apa-front.svg', 'cards/card-jeffer-matthis-front.svg', 'stickers/parts-and-service-3.5x2in.svg'];
+  const list = ['cards/card-gianluca-apa-front.svg', 'cards/card-jeffer-matthis-front.svg', 'stickers/parts-and-service-3.5x2in.svg', 'cards-b/card-b-gianluca-apa-person-side.svg', 'cards-b/card-b-jeffer-matthis-person-side.svg'];
   for (const f of list) {
     const svg = fs.readFileSync(path.join(root, 'out', f), 'utf8').replace(/^<\?xml[^>]*>\s*/, '');
     await p.setContent(`<style>body{margin:0}svg{width:360px;height:216px;display:block}</style>${svg}`);

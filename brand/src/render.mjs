@@ -31,12 +31,17 @@ let count = 0;
 for (const rel of files) {
   const svg = read(rel); const base = path.join(out, rel.replace(/\.svg$/, ''));
   await png(svg, base + '.png', /reverse|white|dark/.test(rel) ? '#0E1B2E' : '#fff'); count++;
-  if (!rel.startsWith('cards/')) { await pdf([svg], base + '.pdf'); count++; }
+  if (!/^cards(-b)?\//.test(rel)) { await pdf([svg], base + '.pdf'); count++; }
 }
 const back = read('cards/card-back-shared.svg');
 for (const rel of files.filter(f => /cards\/card-.*-front\.svg$/.test(f))) {
   const name = rel.replace(/^cards\/card-/, '').replace(/-front\.svg$/, '');
   await pdf([read(rel), back], path.join(out, 'cards', `business-card-${name}-print.pdf`)); count++;
+}
+const brand = read('cards-b/card-b-brand-side.svg');
+for (const rel of files.filter(f => /cards-b\/card-b-.*-person-side\.svg$/.test(f))) {
+  const name = rel.replace(/^cards-b\/card-b-/, '').replace(/-person-side\.svg$/, '');
+  await pdf([brand, read(rel)], path.join(out, 'cards-b', `business-card-B-${name}-print.pdf`)); count++;
 }
 await browser.close();
 console.log(`rendered ${count} files`);
