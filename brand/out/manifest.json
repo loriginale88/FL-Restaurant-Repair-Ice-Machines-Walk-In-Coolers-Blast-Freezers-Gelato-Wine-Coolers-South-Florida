@@ -1,0 +1,26 @@
+{
+  "phone": "(XXX) XXX-XXXX",
+  "email": "Support@restaurantrepairusa.com",
+  "web": "restaurantrepairfl.com",
+  "files": [
+    "logo/logo-color.svg",
+    "logo/logo-reverse.svg",
+    "logo/logo-navy.svg",
+    "logo/logo-white.svg",
+    "logo/mark-color.svg",
+    "logo/mark-navy-1color.svg",
+    "shirts/front-left-chest-3.75in-full-color-light-shirts.svg",
+    "shirts/front-left-chest-3.75in-full-color-dark-shirts.svg",
+    "shirts/front-left-chest-3.75in-1color-navy.svg",
+    "shirts/front-left-chest-3.75in-1color-white.svg",
+    "shirts/front-left-chest-3.75in-EMBROIDERY-light-shirts.svg",
+    "shirts/front-left-chest-3.75in-EMBROIDERY-dark-shirts.svg",
+    "shirts/sleeve-emblem-3in-full-color.svg",
+    "shirts/sleeve-emblem-3in-1color-navy.svg",
+    "cards/card-gianluca-apa-front.svg",
+    "cards/card-jeffer-matthis-front.svg",
+    "cards/card-back-shared.svg",
+    "stickers/maintenance-punch-3x4in.svg",
+    "stickers/parts-and-service-3.5x2in.svg"
+  ]
+}
