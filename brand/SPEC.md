@@ -30,10 +30,7 @@ The PNG files are previews only. Don't send them to a printer.
 
 ## Business cards
 - **QR code (person side):** opens https://www.restaurantrepairusa.com/. It uses high error correction, so the logo emblem can sit in its center and the code still scans. `node src/verify-qr.mjs` re-checks it. It's printed in navy on white at 0.86 in square; don't print it smaller or in a lighter color. To point it at another page, rebuild with `--qr <url>`.
-- Both cards share the brand side: the logo large and centered, "Keeping Your Kitchen Running.", the counties served, "Se habla español" and a "Sales • Parts • Service" band. Each person side has the name, title, phone, email, website, the logo QR code and the equipment list in bold. The equipment list covers:
-  - the equipment sold, serviced and repaired (generic names only, per the owner's rule against manufacturer names)
-  - Broward, Palm Beach and Martin counties
-  - "Se habla español"
+- Both cards share the brand side: the logo large and centered, "Keeping Your Kitchen Running.", the counties served, "Se habla español" and a "Sales • Parts • Service" band. Each person side has the name, title, phone, email, website, the logo QR code, and the equipment list in bold. The list uses generic equipment names only, following the owner's rule against manufacturer names.
 - The artwork extends 0.125 in past the trim on every side (bleed). Keep all text at least 0.125 in inside the trim. The SVG files have a hidden **Guides** layer that shows the trim and safe area if you turn it on.
 - Suggested stock: 16 pt matte or soft-touch.
 
