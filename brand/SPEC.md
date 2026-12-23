@@ -9,9 +9,10 @@ The contact details are the confirmed ones: **(866) 627-7889**, **Support@Restau
 
 All text is converted to outlines, so the printer doesn't need any fonts installed.
 
-**About the logo:** the official logo exists only as a 1140 × 350 px PNG (`assets/logo-full.png`, copied from the `brand/` folder of the Restaurant-Repair-USA repo). It's embedded as an image at 300 dpi or more everywhere it appears. The exact figures are in `out/manifest.json`.
-- If whoever designed the logo has the original vector file (AI, EPS, PDF or SVG), put it in place of the PNG for the sharpest result on large items.
+**About the logo:** the official logo exists only as a 1140 × 350 px PNG (`assets/logo-full.png`, copied from the `brand/` folder of the Restaurant-Repair-USA repo). The owner has confirmed there is no vector original.
+- It's embedded as an image at 300 dpi or more everywhere it appears. The exact figures are in `out/manifest.json`.
 - Everything apart from the logo is vector.
+- **For screen printing, embroidery or anything larger than about 3.75 in wide,** have the print or embroidery shop redraw the logo as vector, or digitize it for embroidery, from this PNG. This is a routine job. Ask them to send you the finished vector file (AI, EPS or SVG) and the stitch file (DST), and keep both: every later order, sign or vehicle wrap can use them.
 
 ## Files (`out/`)
 
