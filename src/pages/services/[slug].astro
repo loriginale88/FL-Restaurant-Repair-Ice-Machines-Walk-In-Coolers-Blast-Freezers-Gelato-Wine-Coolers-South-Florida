@@ -161,6 +161,22 @@ const alternates = esPage ? { en: `/services/${s.slug}/`, es: `/es/servicios/${e
     </div>
   </section>
 
+  {['walk-in-cooler-repair', 'commercial-refrigeration-repair'].includes(s.slug) && (
+    <section class="section section--tight" aria-labelledby="monitor-title">
+      <div class="wrap">
+        <a class="card guide-teaser" href={href('/equipment-monitoring/')}>
+          <span class="card-icon"><Icon name="clock" size={26} /></span>
+          <span>
+            <span class="eyebrow">Real-time monitoring</span>
+            <span class="card-title" id="monitor-title">See every box temperature live, and get warned before it fails</span>
+            <span class="guide-teaser-text">Our monitoring system shows your chefs live cooler and freezer temperatures and alerts our technicians when compressor, condenser or evaporator readings show signs of trouble.</span>
+          </span>
+          <span class="card-link">How it works <Icon name="arrow" size={18} /></span>
+        </a>
+      </div>
+    </section>
+  )}
+
   {guide && (
     <section class="section section--tight" aria-labelledby="guide-title">
       <div class="wrap">

@@ -44,6 +44,13 @@ export function businessSchema(site: Site) {
     image: absolute('/og.jpg', site),
     address: { '@type': 'PostalAddress', addressRegion: 'FL', addressCountry: 'US' },
     areaServed: areaServed(),
+    // 24/7 emergency service (owner-confirmed): a technician answers around the clock.
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '00:00',
+      closes: '23:59',
+    },
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer service',
@@ -55,14 +62,32 @@ export function businessSchema(site: Site) {
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Commercial kitchen equipment and refrigeration repair',
-      itemListElement: services.map((s) => ({
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: s.name,
-          url: absolute(`/services/${s.slug}/`, site),
+      itemListElement: [
+        ...services.map((s) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: s.name,
+            url: absolute(`/services/${s.slug}/`, site),
+          },
+        })),
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Real-time commercial refrigeration monitoring',
+            url: absolute('/equipment-monitoring/', site),
+          },
         },
-      })),
+        ...['Quarterly', 'Monthly'].map((plan) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: `${plan} preventive maintenance plan`,
+            url: absolute('/services/preventive-maintenance/#plans', site),
+          },
+        })),
+      ],
     },
   };
 }

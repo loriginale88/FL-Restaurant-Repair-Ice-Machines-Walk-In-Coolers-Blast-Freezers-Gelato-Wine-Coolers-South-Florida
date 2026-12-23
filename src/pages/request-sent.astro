@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { business, telHref } from '../data/business';
+import { href } from '../lib/url';
+---
+<Base title="Request sent | Restaurant Repair USA" description="Your request reached Restaurant Repair USA. We’ll call you back shortly." noindex>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="page-hero-icon"><Icon name="check" size={30} /></span>
+      <p class="eyebrow">Request sent</p>
+      <h1>Thanks, we have your request</h1>
+      <p class="lede">It’s in our inbox and we’ll call you back shortly. <span lang="es">Recibimos su solicitud; lo llamaremos pronto.</span></p>
+      <div class="hero-actions">
+        <a class="btn btn--signal btn--lg" href={telHref}><Icon name="phone" size={20} /> Equipment down? Call {business.phoneDisplay}</a>
+        <a class="btn btn--ghost btn--lg" href={href('/')}>Back to the home page</a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -93,6 +93,29 @@ const iconFor: Record<string, 'clock' | 'fridge' | 'ice' | 'oven' | 'pizza' | 'f
     </div>
   </section>
 
+  <section class="section section--navy-band" id="planes" aria-labelledby="planes-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Adelántese a las averías</p>
+        <h2 id="planes-title">Planes de mantenimiento y monitoreo en tiempo real</h2>
+      </div>
+      <div class="grid grid--2">
+        <a class="card card--dark" href={href('/services/preventive-maintenance/#plans')} hreflang="en">
+          <span class="card-icon"><Icon name="clipboard" size={28} /></span>
+          <h3 class="card-title">Planes trimestrales y mensuales</h3>
+          <p>Visitas programadas, la lista completa de mantenimiento en cada equipo, una etiqueta de servicio y un historial documentado. Los miembros del plan reciben despacho prioritario en emergencias.</p>
+          <span class="card-link">Ver los planes (en inglés) <Icon name="arrow" size={18} /></span>
+        </a>
+        <a class="card card--dark" href={href('/equipment-monitoring/')} hreflang="en">
+          <span class="card-icon"><Icon name="clock" size={28} /></span>
+          <h3 class="card-title">Monitoreo de equipos en tiempo real</h3>
+          <p>Sus chefs ven la temperatura de cada cámara y refrigerador en vivo; nuestros técnicos también ven el compresor, el condensador y el evaporador, y reciben una alerta cuando un equipo muestra señales de falla.</p>
+          <span class="card-link">Cómo funciona (en inglés) <Icon name="arrow" size={18} /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section class="section section--mist section--tight" id="solicitud" aria-label="Solicitud de servicio">
     <div class="wrap form-wrap">
       <RequestForm variant="service" lang="es" id="solicitud-servicio" />

@@ -11,11 +11,13 @@ export const business = {
   email: 'Support@RestaurantRepairUSA.com',
   counties: ['Broward', 'Palm Beach', 'Martin'] as const,
   /**
-   * Where the site's forms send submissions: a form-backend endpoint that accepts a POST and
-   * emails it to the office, e.g. 'https://formspree.io/f/xxxxxxxx'. While this is empty, the
-   * forms open the visitor's email app with every answer filled in, addressed to `email`.
+   * Where the site's request forms are delivered, by FormSubmit (formsubmit.co, no account).
+   * The very first submission makes FormSubmit email a one-time "Activate Form" link to this
+   * address; click it once and every later submission arrives as an email. After activation,
+   * FormSubmit can give a random alias string that can replace the address here (keeps it out
+   * of the page source).
    */
-  formEndpoint: '',
+  formsTo: 'Support@RestaurantRepairUSA.com',
   /** Languages customers can be served in. */
   languages: ['English', 'Spanish'] as const,
   tagline: 'Commercial kitchen equipment and refrigeration repair for South Florida restaurants',

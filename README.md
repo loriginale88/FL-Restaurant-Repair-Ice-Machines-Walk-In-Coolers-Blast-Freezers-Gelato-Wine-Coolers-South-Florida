@@ -27,10 +27,11 @@ Built with [Astro](https://astro.build) as a fully static site. Pushing to `main
 
 ## Forms
 
-Every service page, the contact page, the maintenance plans, the monitoring page and the Spanish pages have a request form (`src/components/RequestForm.astro`).
+Every service page, the contact page, the maintenance plans, the monitoring page and the Spanish pages have a request form (`src/components/RequestForm.astro`). Submissions are **emailed to `formsTo` in `src/data/business.ts` (Support@RestaurantRepairUSA.com) by FormSubmit** (formsubmit.co, no account):
 
-- **Where submissions go:** `formEndpoint` in `src/data/business.ts`. Set it to a form-backend URL that emails the office, e.g. a free Formspree form (`https://formspree.io/f/xxxxxxxx`) with Support@RestaurantRepairUSA.com as its recipient. Forms post with `Accept: application/json` and show the result inline; `_subject` sets the email subject, `email` is the reply-to, `_gotcha` is the spam trap.
-- **Until it's set,** submitting opens the visitor's email app with every answer filled in, addressed to Support@RestaurantRepairUSA.com. Nothing is lost, but it depends on the visitor having an email app.
+- With JavaScript, the form posts JSON to `https://formsubmit.co/ajax/<formsTo>` with readable field names, so the email arrives as a table (`_template: table`), with the customer's address as reply-to and a `_honey` spam trap. The result shows in place.
+- Without JavaScript, it posts to `https://formsubmit.co/<formsTo>` and FormSubmit redirects to `/request-sent/` (noindex, kept out of the sitemap).
+- **One-time activation:** the first submission makes FormSubmit email an "Activate Form" link to Support@. Until it's clicked, visitors see "That didn't go through, please call or email". After activation, FormSubmit offers a random alias that can replace the address in `formsTo`.
 
 ## Brand
 

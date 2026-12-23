@@ -21,5 +21,10 @@ export default defineConfig({
     inlineStylesheets: 'always',
   },
   compressHTML: true,
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      // Keep thank-you and error pages out of the sitemap (they're noindex).
+      filter: (page) => !/\/(request-sent|404)\/?$/.test(new URL(page).pathname),
+    }),
+  ],
 });

@@ -4,11 +4,13 @@
  *   variant 'service'    – repair / service request (contact page, every service page)
  *   variant 'plan'       – preventive maintenance plan quote
  *   variant 'monitoring' – real-time monitoring request
- * Submissions go to business.formEndpoint (a form backend that emails the office). While that is
- * empty, the form opens the visitor's email app with every answer filled in.
+ * Submissions are emailed to business.formsTo by FormSubmit (formsubmit.co). With JavaScript the
+ * form posts JSON to FormSubmit's AJAX endpoint (labelled fields, table layout) and shows the
+ * result in place; without JavaScript it posts normally and FormSubmit redirects to /request-sent/.
  */
 import Icon from './Icon.astro';
 import { business, telHref } from '../data/business';
+import { href } from '../lib/url';
 import { services } from '../data/services';
 
 interface Props {
@@ -22,8 +24,9 @@ interface Props {
 }
 const { variant = 'service', lang = 'en', equipment, id = `request-${variant}` } = Astro.props;
 const es = lang === 'es';
-const endpoint = business.formEndpoint;
-const action = endpoint || `mailto:${business.email}`;
+const ajaxEndpoint = `https://formsubmit.co/ajax/${business.formsTo}`;
+const action = `https://formsubmit.co/${business.formsTo}`;
+const nextUrl = new URL(href('/request-sent/'), Astro.site).href;
 
 const t = es
   ? {
@@ -37,7 +40,6 @@ const t = es
       note: 'Usamos estos datos solo para responder a su solicitud.',
       sending: 'Enviando…', ok: 'Recibimos su solicitud. Lo llamaremos pronto.',
       err: `No se pudo enviar. Llame al ${business.phoneDisplay} o escriba a ${business.email}.`,
-      mail: `Se abrirá su aplicación de correo con los datos. Si no se abre, escriba a ${business.email} o llame al ${business.phoneDisplay}.`,
       emergency: 'Emergencia: llame al',
       subject: 'Solicitud de servicio (sitio web)',
     }
@@ -58,7 +60,6 @@ const t = es
       note: 'We use these details only to respond to your request.',
       sending: 'Sending…', ok: 'Thanks, we have your request and will call you shortly.',
       err: `That didn’t go through. Please call ${business.phoneDisplay} or email ${business.email}.`,
-      mail: `Your email app should open with your details filled in. If it doesn’t, email ${business.email} or call ${business.phoneDisplay}.`,
       emergency: 'Emergency? Call',
       subject: variant === 'plan' ? 'Maintenance plan quote request (website)' : variant === 'monitoring' ? 'Real-time monitoring request (website)' : 'Service request (website)',
     };
@@ -76,15 +77,12 @@ const f = (name: string) => `${id}-${name}`;
   id={id}
   method="post"
   action={action}
-  enctype={endpoint ? undefined : 'text/plain'}
   accept-charset="utf-8"
   data-rr-form
-  data-endpoint={endpoint}
-  data-email={business.email}
+  data-endpoint={ajaxEndpoint}
   data-msg-sending={t.sending}
   data-msg-ok={t.ok}
   data-msg-err={t.err}
-  data-msg-mail={t.mail}
   lang={lang}
 >
   <div class="rr-form-head">
@@ -94,11 +92,14 @@ const f = (name: string) => `${id}-${name}`;
   </div>
 
   <input type="hidden" name="_subject" value={t.subject} />
+  <input type="hidden" name="_template" value="table" />
+  <input type="hidden" name="_captcha" value="false" />
+  <input type="hidden" name="_next" value={nextUrl} />
   <input type="hidden" name="form" value={variant} data-label="Form" />
   <input type="hidden" name="page" value={Astro.url.pathname} data-label="Page" />
   <div class="rr-trap" aria-hidden="true">
-    <label for={f('gotcha')}>Leave this field empty</label>
-    <input id={f('gotcha')} type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+    <label for={f('honey')}>Leave this field empty</label>
+    <input id={f('honey')} type="text" name="_honey" tabindex="-1" autocomplete="off" />
   </div>
 
   <div class="rr-grid">
@@ -211,36 +212,41 @@ const f = (name: string) => `${id}-${name}`;
 </form>
 
 <script>
-  const enc = encodeURIComponent;
+  // Send each form to FormSubmit as JSON with human-readable keys, so the office email reads as a
+  // tidy table ("Phone: …", "Equipment: …"), and show the result in place.
   for (const form of document.querySelectorAll<HTMLFormElement>('form[data-rr-form]')) {
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       const status = form.querySelector<HTMLElement>('[data-status]')!;
       const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
       const data = new FormData(form);
-      if (String(data.get('_gotcha') ?? '')) return;
-      const endpoint = form.dataset.endpoint;
+      if (String(data.get('_honey') ?? '')) return;
 
-      if (!endpoint) {
-        // No form backend yet: open the visitor's email app with every answer filled in.
-        const grouped = new Map<string, string[]>();
-        for (const [name, value] of data) {
-          if (name.startsWith('_') || !String(value).trim()) continue;
-          const field = form.querySelector<HTMLElement>(`[name="${name}"]`);
-          const label = field?.dataset.label ?? name;
-          grouped.set(label, [...(grouped.get(label) ?? []), String(value)]);
+      const payload: Record<string, string> = {};
+      for (const [name, value] of data) {
+        const text = String(value).trim();
+        if (name.startsWith('_')) {
+          if (name !== '_next' && name !== '_honey') payload[name] = text;
+          continue;
         }
-        const body = [...grouped].map(([label, values]) => `${label}: ${values.join(', ')}`).join('\r\n');
-        window.location.href = `mailto:${form.dataset.email}?subject=${enc(String(data.get('_subject') ?? ''))}&body=${enc(body)}`;
-        status.textContent = form.dataset.msgMail ?? '';
-        return;
+        if (!text) continue;
+        const field = form.querySelector<HTMLElement>(`[name="${name}"]`);
+        const label = field?.dataset.label ?? name;
+        payload[label] = payload[label] ? `${payload[label]}, ${text}` : text;
       }
+      const email = String(data.get('email') ?? '').trim();
+      if (email) payload._replyto = email;
 
       button.disabled = true;
       status.textContent = form.dataset.msgSending ?? '';
       try {
-        const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-        if (!res.ok) throw new Error(String(res.status));
+        const res = await fetch(form.dataset.endpoint!, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || String(json.success) !== 'true') throw new Error(json.message ?? String(res.status));
         form.reset();
         form.classList.add('is-sent');
         status.textContent = form.dataset.msgOk ?? '';
