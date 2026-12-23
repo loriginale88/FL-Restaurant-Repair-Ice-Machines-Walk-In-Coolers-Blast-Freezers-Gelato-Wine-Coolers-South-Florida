@@ -735,3 +735,26 @@ a.card--dark:hover { border-color: rgb(211 218 226 / 0.5); border-top-color: var
 
 .brand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 760px) { .brand-grid { grid-template-columns: 1fr; } }
+
+/* Enofrigo range photos on the wine cooler sales page */
+.wide-photo { margin: 0 0 28px; border-radius: 14px; overflow: hidden; background: #0e1830; }
+.wide-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 7; object-fit: cover; }
+.range-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+@media (min-width: 640px) {
+  .range-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .range-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (min-width: 1000px) {
+  .range-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .range-card { grid-column: span 2; }
+  .range-card:nth-child(n+4) { grid-column: span 3; }
+  .range-card:last-child:nth-child(odd) { grid-column: span 3; }
+  .range-card:nth-child(n+4) .range-media { aspect-ratio: 16 / 9; }
+}
+.range-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line, #d3dae2); border-top: 3px solid var(--navy, #00205b); border-radius: 12px; overflow: hidden; }
+.range-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: linear-gradient(180deg, #f6f8fb, #e6ebf2); }
+.range-media img { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); object-fit: contain; }
+.range-body { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 20px; flex: 1; }
+.range-body h3 { margin: 0; font-size: 1.25rem; }
+.range-body p { margin: 0; color: var(--ink-2); }
+.range-body .card-link { margin-top: auto; padding-top: 6px; }

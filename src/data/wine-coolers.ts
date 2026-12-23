@@ -39,16 +39,76 @@ export const winePage = {
     {
       name: 'Enofrigo',
       headline: 'Italian wine display cabinets',
-      text: 'Enofrigo is an Italian refrigeration maker that has built wine cabinets for decades. They put the bottle on show, with glass front doors, interior LED lighting and a clean, modern look for a dining room, a hotel lobby or a wine bar.',
+      text: 'Enofrigo is an Italian refrigeration maker that has built wine refrigeration since 1978. Its cabinets put the bottle on show, with glass doors, interior LED lighting and a clean, modern look for a dining room, a hotel lobby or a wine bar.',
       points: [
-        'Glass-door wine display cabinets',
-        'Wine cabinets and display showcases',
+        'Five ranges, from single cabinets to wine rooms',
+        'Glass-door display cabinets with LED lighting',
         'Italian manufacturer',
       ],
     },
   ],
   brandNote:
     'Models, sizes, finishes and availability vary. Call or send the form and we’ll match what fits your space and your bottle count.',
+
+  /**
+   * Enofrigo ranges. Images are product and room photos from Enofrigo's own catalog (Wine Line,
+   * collection 22/23), supplied by the owner; descriptions paraphrase that catalog. The catalog is
+   * a price list: prices, model codes and terms stay off the site (quote-only).
+   */
+  enofrigo: {
+    heading: 'Enofrigo wine cabinet ranges',
+    intro:
+      'Five ranges cover everything from one cabinet beside the host stand to a full wine room. Tell us your bottle count and the space, and we’ll match the range and the finish.',
+    banner: {
+      src: '/img/wine/enofrigo-restaurant-bar.webp',
+      w: 1600,
+      h: 1073,
+      alt: 'Two glass-door wine display cabinets set into a dark shelving wall beside the bar in a brick-walled restaurant lounge',
+    },
+    ranges: [
+      {
+        name: 'Wine Library',
+        src: '/img/wine/enofrigo-wine-library.webp',
+        w: 899,
+        h: 760,
+        alt: 'Enofrigo Wine Library multi-door glass wine display cabinets in stainless steel and black',
+        text: 'Modular glass-door cabinets that stand in the middle of a room, along a wall or built in. Two heights, two- or three-door models, and a temperature range from 39°F to 68°F that’s set door by door.',
+      },
+      {
+        name: 'Miami',
+        src: '/img/wine/enofrigo-miami.webp',
+        w: 608,
+        h: 760,
+        alt: 'Enofrigo Miami upright stainless steel wine display cabinet with a glass door',
+        text: 'Compact upright display cabinets that install side by side into one continuous display. Bottles lie on shelves, tubes or pull-out wood drawers, or a mix of them.',
+      },
+      {
+        name: 'Enogalax',
+        src: '/img/wine/enofrigo-enogalax.webp',
+        w: 1000,
+        h: 662,
+        alt: 'Three Enofrigo Enogalax modular wine cabinets in different widths',
+        text: 'A modular system developed with a designer, from a single cabinet to a complete wine room. Displays can be single- or double-sided, with an on-board or remote refrigeration unit and a choice of finishes.',
+      },
+      {
+        name: 'i.Am',
+        src: '/img/wine/enofrigo-iam.webp',
+        w: 376,
+        h: 760,
+        alt: 'Enofrigo i.Am black wine display cabinet with a glass door',
+        text: 'High-capacity display cabinets, made in Italy, in large and narrow formats that hold up to 260 Bordeaux bottles. A Dual Vent version holds two temperatures in one cabinet, so whites and reds share the display.',
+      },
+      {
+        name: 'i.Am Wine Cellar',
+        src: '/img/wine/enofrigo-iam-wine-cellar.webp',
+        w: 1100,
+        h: 738,
+        alt: 'Enofrigo i.Am Wine Cellar cabinet with a dark glass door in a wine cellar room with wooden racks',
+        text: 'Made for ageing wine in the bottle: a dark glass door, a humidification system, diffused LED lighting and optional wood drawers inside.',
+      },
+    ],
+    note: 'Models, finishes and availability vary, and we don’t post prices because they depend on the model and configuration. Photos are from Enofrigo’s catalog.',
+  },
 
   choose: [
     {

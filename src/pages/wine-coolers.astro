@@ -70,7 +70,42 @@ const crumbs = [
     </div>
   </section>
 
-  <section class="section section--mist" id="choose" aria-labelledby="choose-title">
+  <section class="section section--mist" id="enofrigo" aria-labelledby="enofrigo-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Enofrigo</p>
+        <h2 id="enofrigo-title">{p.enofrigo.heading}</h2>
+        <p class="lede">{p.enofrigo.intro}</p>
+      </div>
+      <figure class="wide-photo">
+        <img
+          src={href(p.enofrigo.banner.src)}
+          alt={p.enofrigo.banner.alt}
+          width={p.enofrigo.banner.w}
+          height={p.enofrigo.banner.h}
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+      <div class="range-grid">
+        {p.enofrigo.ranges.map((r) => (
+          <article class="range-card">
+            <div class="range-media">
+              <img src={href(r.src)} alt={r.alt} width={r.w} height={r.h} loading="lazy" decoding="async" />
+            </div>
+            <div class="range-body">
+              <h3>{r.name}</h3>
+              <p>{r.text}</p>
+              <a class="card-link" href="#quote">Ask about {r.name} <Icon name="arrow" size={18} /></a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="brand-note">{p.enofrigo.note}</p>
+    </div>
+  </section>
+
+  <section class="section" id="choose" aria-labelledby="choose-title">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Buying guide</p>
