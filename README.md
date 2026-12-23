@@ -42,11 +42,11 @@ Read these before writing or changing any copy.
 
 - Contact details come only from `src/data/business.ts`: (866) 627-7889 and Support@RestaurantRepairUSA.com.
 - Production domain: **https://www.restaurantrepairusa.com** is canonical. Other domains redirect to it.
-- **Never use the word "licensed"** (or "license", "con licencia") and never claim anything that requires a license. The standing trust line is **"Manufacturer Certified & Insured"** (Spanish: "Certificados por el fabricante y asegurados"). In general safety advice (gas, refrigerant, electrical) say "certified technician".
+- The standing trust line (owner-confirmed, Dec 2026) is **"Licensed, Manufacturer Certified & Insured"** (Spanish: "Con licencia, certificados por el fabricante y asegurados"). No license number is shown on the site yet; add it to the footer when the owner supplies it. In general safety advice (gas, refrigerant, electrical) say "certified technician".
 - Don't overstate scope: electrical work is low-voltage on the appliance only, and gas work is on the equipment itself only.
 - **No manufacturer names, logos or emblems** anywhere: copy, images or structured data. Use generic equipment names.
-- This is an HVAC business: structured data uses the `HVACBusiness` type. Technicians hold EPA 608 certification, Types I, II and III (say "EPA 608 certified"; never call the business or technicians "licensed").
-- Confirmed claims: 24/7 emergency service with a technician answering, Manufacturer Certified & Insured, EPA 608 certified (Types I, II & III), same-day service for most emergency calls, Spanish spoken (se habla español).
+- This is an HVAC business: structured data uses the `HVACBusiness` type. Technicians hold EPA 608 certification, Types I, II and III (say "EPA 608 certified").
+- Confirmed claims: 24/7 emergency service with a technician answering, Licensed, Manufacturer Certified & Insured, EPA 608 certified (Types I, II & III), same-day service for most emergency calls, Spanish spoken (se habla español).
 - Service-area business: no street address anywhere. Service area: Broward, Palm Beach and Martin counties only.
 - Maintenance plans: Quarterly and Monthly, no prices on the site (quote on request). The only member incentive confirmed is **priority dispatch**.
 - Real-time monitoring (proprietary system) is available now: chefs see cooler temperatures live; technicians also see compressor, condenser and evaporator temperatures and are alerted to signs of pre-failure. Don't add hardware, alert-channel, price or compatibility details unless confirmed.

@@ -27,7 +27,7 @@ export const esHome: EsHome = {
       bullets: [
         'Le contesta un técnico. La línea está abierta día y noche, 365 días al año. No lo atiende una grabadora ni un servicio de contestación, sino alguien que entiende el equipo y puede enviar la reparación.',
         'Servicio el mismo día. La mayoría de las llamadas de emergencia reciben visita ese mismo día, casi siempre en unas pocas horas.',
-        'Certificados por el fabricante y asegurados. El trabajo de gas, refrigerante y electricidad lo hace personal certificado. Nuestros técnicos tienen la certificación EPA 608, Tipos I, II y III.',
+        'Con licencia, certificados por el fabricante y asegurados. El trabajo de gas, refrigerante y electricidad lo hace personal certificado. Nuestros técnicos tienen la certificación EPA 608, Tipos I, II y III.',
         'Sabe qué falló antes de que empecemos. El técnico le explica la causa y las opciones de reparación, y usted decide. Si reparar no le conviene, lo sabrá antes de pagar por ello.',
       ],
     },

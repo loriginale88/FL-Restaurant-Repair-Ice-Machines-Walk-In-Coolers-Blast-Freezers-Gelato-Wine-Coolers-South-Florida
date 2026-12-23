@@ -40,9 +40,9 @@ export const about: AboutPage = {
       ],
     },
     {
-      heading: 'Manufacturer Certified & Insured',
+      heading: 'Licensed, Manufacturer Certified & Insured',
       paragraphs: [
-        'Restaurant Repair USA is Manufacturer Certified & Insured. Emergency service is available 24/7, and most emergency calls get same-day service, usually within hours.',
+        'Restaurant Repair USA is Licensed, Manufacturer Certified & Insured. Emergency service is available 24/7, and most emergency calls get same-day service, usually within hours.',
         'Our technicians hold EPA 608 certification for Types I, II and III, covering refrigerant work on small appliances, high-pressure systems and low-pressure systems.',
         'Gas, refrigerant and electrical repairs belong with trained, certified technicians. If you ever smell gas, leave the building and call the gas utility or 911 before you call us.',
       ],
