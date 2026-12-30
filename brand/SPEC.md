@@ -62,9 +62,16 @@ The files are in RGB. Ask for a physical proof before a large run.
 | Brand Red | 186 C | #C8102E |
 | Silver Gray | 429 C | #A2AAAD |
 
-## What's deliberately left off
-- **24/7, licensed, insured, certified and authorized:** none of these appear. The brand repo's rules say not to use them unless the owner confirms them, and the two repos disagree on 24/7. Add them only once the owner confirms.
-- **Manufacturer names and logos.**
+## Claims on the printed pieces
+Only owner-confirmed claims are used, matching the website's content rules (README, Dec 2026):
+- **Licensed, Manufacturer Certified & Insured**, the standing trust line: on the card's brand side and the Parts & Service sticker.
+- **EPA 608 Certified** (Types I, II & III): on the card's brand side and the Parts & Service sticker.
+- **24/7 Emergency Service**: on the card's brand side, as a red "24/7" tag next to the phone on the person side, as "Call 24/7" on the Parts & Service sticker, and as "24/7 Service Call" on the maintenance sticker.
+
+Still left off, because they aren't confirmed:
+- **License number:** not supplied yet.
+- **Warranty or guarantee terms.**
+- **"Authorized" dealer wording, and manufacturer names or logos.** The website's Infrico and Enofrigo exception covers only its wine cooler sales page.
 - **Grease-duct cleaning and fire-suppression work:** only "Exhaust Hood Repair" is listed.
 
 ## Rebuild

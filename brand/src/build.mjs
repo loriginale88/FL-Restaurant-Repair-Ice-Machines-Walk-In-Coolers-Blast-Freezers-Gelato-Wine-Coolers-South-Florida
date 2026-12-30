@@ -19,6 +19,8 @@ const PEOPLE = [
 // Generic equipment names only (owner's rule: no manufacturer names).
 const UNITS = ['Ice Machines', 'Walk-In Coolers & Freezers', 'Reach-In Coolers & Freezers', 'Blast Freezers & Chillers',
   'Gelato Machines', 'Wine Coolers', 'Refrigerated Showcases', 'Exhaust Hood Repair'];
+const TRUST1 = 'Licensed, Manufacturer Certified & Insured';
+const TRUST2 = 'EPA 608 Certified  ·  24/7 Emergency Service';
 const AREA = 'Broward  ·  Palm Beach  ·  Martin Counties';
 
 // Brand kit colours (brand/README.md in the Restaurant-Repair-USA repo)
@@ -114,11 +116,13 @@ function qr(x, y, size, url = QR_URL) {
 // ---------- business cards: brand side (shared) + person side ----------
 function brandSide() {
   let s = `<rect width="${CW}" height="${CH}" fill="${C.white}"/>`;
-  s += logo((CW - 196) / 2, 21, 196, 'card brand side');
-  s += T('Keeping Your Kitchen Running.', { f: 'a9i', size: 11.5, x: CW / 2, y: 99, anchor: 'middle', fill: C.navy });
-  s += T(`${AREA}  ·  Se habla español`, { f: 'a6', size: 6.6, x: CW / 2, y: 112, anchor: 'middle', fill: C.blue });
-  s += `<rect y="120" width="${CW}" height="3" fill="${C.red}"/><rect y="123" width="${CW}" height="${CH - 123}" fill="${C.navy}"/>`;
-  s += sps(CW / 2, 141, 9, C.white, 'middle');
+  s += logo((CW - 186) / 2, 17, 186, 'card brand side');
+  s += T('Keeping Your Kitchen Running.', { f: 'a9i', size: 11, x: CW / 2, y: 89, anchor: 'middle', fill: C.navy });
+  s += T(`${AREA}  ·  Se habla español`, { f: 'a6', size: 6.4, x: CW / 2, y: 100.5, anchor: 'middle', fill: C.blue });
+  s += `<rect y="107" width="${CW}" height="3" fill="${C.red}"/><rect y="110" width="${CW}" height="${CH - 110}" fill="${C.navy}"/>`;
+  s += sps(CW / 2, 123.5, 8.4, C.white, 'middle');
+  s += T(TRUST1, { f: 'a7', size: 6.6, x: CW / 2, y: 134, anchor: 'middle', fill: C.white });
+  s += T(TRUST2, { f: 'a7', size: 6.6, x: CW / 2, y: 143.5, anchor: 'middle', fill: C.white });
   return s;
 }
 function personSide(p) {
@@ -129,6 +133,8 @@ function personSide(p) {
     const y = 72 + i * 12.5;
     s += para(22, y - 6.4, 3.8, 6.4, 1.6, i ? C.blue : C.red);
     s += T(v, { f, size, x: 31.5, y, fill: C.navy, maxW: 152 });
+    if (i === 0) { const tx = 31.5 + width(v, f, size) + 6;
+      s += para(tx, y - 8.4, 24, 10.4, 2.4, C.red) + T('24/7', { f: 'a9i', size: 7.4, x: tx + 13.2, y: y - 0.6, anchor: 'middle', fill: C.white }); }
   });
   const Q = 62, qx = 252 - Q, qy = 20;
   s += qr(qx, qy, Q);
@@ -193,7 +199,7 @@ for (const p of PEOPLE) put(`cards/card-${p.slug}-person-side.svg`, doc(CW, CH, 
   }));
   const fy = 263;
   s += `<rect y="${fy}" width="${W}" height="${H - fy}" fill="${C.red}"/>`;
-  s += T('SERVICE CALL', { f: 'a8i', size: 6, x: x0, y: fy + 11, tr: 100, fill: C.white });
+  s += T('24/7 SERVICE CALL', { f: 'a8i', size: 6, x: x0, y: fy + 11, tr: 100, fill: C.white });
   s += T(EMAIL, { f: 'a6', size: 6, x: x1, y: fy + 11, anchor: 'end', fill: C.white });
   s += T(PHONE, { f: 'a9i', size: 17, x: W / 2, y: fy + 26, anchor: 'middle', fill: C.white });
   put('stickers/maintenance-punch-3x4in.svg', doc(W, H, s, cutLayer(B, B, 216, 288, 9)));
@@ -210,9 +216,11 @@ for (const p of PEOPLE) put(`cards/card-${p.slug}-person-side.svg`, doc(CW, CH, 
   const fp = 'FOR PARTS '; const ts = 12.5;
   s += T(fp, { f: 'a9i', size: ts, x: x0, y: 67, fill: C.blue });
   s += T('& SERVICE', { f: 'a9i', size: ts, x: x0 + width(fp, 'a9i', ts), y: 67, fill: C.red });
+  s += T(`${TRUST1}  ·  EPA 608 Certified`, { f: 'a6', size: 5.6, x: x0, y: 76.5, fill: C.blue, maxW: qx - x0 - 8 });
   s += `<rect y="80" width="${W}" height="30" fill="${C.navy}"/>`;
   s += para(0, 80, 60, 30, 8, C.red);
-  s += T('CALL', { f: 'a9i', size: 10.5, x: x0 + 2, y: 99, fill: C.white });
+  s += T('CALL', { f: 'a9i', size: 9.5, x: x0 + 2, y: 93, fill: C.white });
+  s += T('24/7', { f: 'a9i', size: 9.5, x: x0 + 2, y: 104, fill: C.white });
   s += T(PHONE, { f: 'a9i', size: 21, x: x1, y: 102.5, anchor: 'end', fill: C.white, maxW: x1 - x0 - 60 });
   s += T(`${EMAIL}   ·   ${WEB}`, { f: 'a6', size: 6.9, x: W / 2, y: 122, anchor: 'middle', fill: C.navy, maxW: x1 - x0 });
   const mid = W / 2;
