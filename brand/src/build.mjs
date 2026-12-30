@@ -263,6 +263,42 @@ function sleeve(D, mode) {
 put('shirts/sleeve-emblem-3in-full-color.svg', doc(216, 216, sleeve(216, 'color')));
 put('shirts/sleeve-emblem-3in-1color-navy.svg', doc(216, 216, sleeve(216, 'navy')));
 
+// ---------- round profile pictures (square files, circle-safe) ----------
+// 810 pt = 11.25 in = 1080 px at 96 px/in. Platforms crop to the inscribed circle,
+// so everything that matters stays inside 85% of the radius.
+const EMBLEM2 = 'data:image/png;base64,' + fs.readFileSync(path.join(root, 'assets/emblem@2x.png')).toString('base64');
+function profileLogo(S) {
+  const c = S / 2; let s = '';
+  s += `<defs><radialGradient id="steel" cx="50%" cy="38%" r="60%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.75" stop-color="#EEF1F3"/><stop offset="1" stop-color="#DCE1E5"/></radialGradient></defs>`;
+  s += `<rect width="${S}" height="${S}" fill="${C.navy}"/>`;
+  s += `<circle cx="${c}" cy="${c}" r="${n(S * 0.452)}" fill="${C.red}"/><circle cx="${c}" cy="${c}" r="${n(S * 0.443)}" fill="url(#steel)"/>`;
+  const w = S * 0.835; s += logo(c - w / 2, c - w / LOGO_AR / 2, w, 'profile picture, logo badge');
+  return s;
+}
+function profileEmblem(S) {
+  const c = S / 2; let s = `<rect width="${S}" height="${S}" fill="${C.navy}"/>`;
+  s += `<circle cx="${c}" cy="${c}" r="${n(S * 0.455)}" fill="none" stroke="${C.silver}" stroke-width="${n(S * 0.01)}"/>`;
+  const ts = S * 0.066, rt = S * 0.345;
+  s += ring('RESTAURANT REPAIR USA', { f: 'a9i', size: ts, cx: c, cy: c, r: rt, pos: 'top', tr: 20, fill: C.white });
+  s += ring('SALES • PARTS • SERVICE', { f: 'a8i', size: ts * 0.8, cx: c, cy: c, r: rt + ts * 0.8 * 0.72, pos: 'bottom', tr: 50, fill: C.white });
+  for (const sx of [-1, 1]) s += star(c + sx * S * 0.372, c, S * 0.026, S * 0.0105, C.red);
+  // White disk; the source emblem's damaged lower-right corner is hidden: the swoosh tip is
+  // placed on the disk edge so it runs into the red ring, and a navy band covers the bottom.
+  const ir = S * 0.29;
+  s += `<circle cx="${c}" cy="${c}" r="${n(ir + S * 0.012)}" fill="${C.red}"/><circle cx="${c}" cy="${c}" r="${n(ir)}" fill="${C.white}"/>`;
+  s += `<clipPath id="disk"><circle cx="${c}" cy="${c}" r="${n(ir)}"/></clipPath>`;
+  const k = S * 0.5617 / 350, ew = 306 * k, eh = 350 * k;      // emblem units -> pt
+  const ex = c - 150 * k, tipX = ex + 306 * k, dy = Math.sqrt(ir * ir - (tipX - c) ** 2);
+  const ey = c + dy - 250 * k;                                  // swoosh tip (306, 250) on the circle
+  const bandY = ey + 275 * k;                                   // covers the cut corner (y > 280)
+  dpiLog['profile emblem (px tall at 1080)'] = Math.round(eh / S * 1080) + ' from 700 px source';
+  s += `<g clip-path="url(#disk)"><image href="${EMBLEM2}" x="${n(ex)}" y="${n(ey)}" width="${n(ew)}" height="${n(eh)}"/>`;
+  s += `<rect x="0" y="${n(bandY)}" width="${S}" height="${S}" fill="${C.navy}"/><rect x="0" y="${n(bandY)}" width="${S}" height="${n(S * 0.007)}" fill="${C.red}"/></g>`;
+  return s;
+}
+put('profile/profile-logo-badge.svg', doc(810, 810, profileLogo(810)));
+put('profile/profile-emblem-badge.svg', doc(810, 810, profileEmblem(810)));
+
 // ---------- write ----------
 const out = path.join(root, 'out');
 fs.rmSync(out, { recursive: true, force: true });

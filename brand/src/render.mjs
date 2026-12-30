@@ -30,6 +30,14 @@ async function png(svg, dest, bg = '#fff') {
 let count = 0;
 for (const rel of files) {
   const svg = read(rel); const base = path.join(out, rel.replace(/\.svg$/, ''));
+  if (rel.startsWith('profile/')) {
+    for (const px of [1080, 400]) {
+      await page.setViewportSize({ width: px, height: px });
+      await page.setContent(`<!doctype html><style>html,body{margin:0}svg{display:block;width:${px}px;height:${px}px}</style>${svg}`);
+      await page.screenshot({ path: `${base}-${px}px.png`, clip: { x: 0, y: 0, width: px, height: px } }); count++;
+    }
+    continue;
+  }
   await png(svg, base + '.png', /reverse|white|dark/.test(rel) ? '#0E1B2E' : '#fff'); count++;
   if (!rel.startsWith('cards/')) { await pdf([svg], base + '.pdf'); count++; }
 }

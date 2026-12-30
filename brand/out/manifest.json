@@ -9,7 +9,9 @@
     "maintenance sticker": 547,
     "parts & service sticker": 696,
     "chest logo, light shirts": 304,
-    "chest logo, dark shirts (white plate)": 326
+    "chest logo, dark shirts (white plate)": 326,
+    "profile picture, logo badge": 121,
+    "profile emblem (px tall at 1080)": "607 from 700 px source"
   },
   "files": [
     "cards/card-brand-side.svg",
@@ -20,6 +22,8 @@
     "shirts/front-left-chest-3.75in-light-shirts.svg",
     "shirts/front-left-chest-3.75in-dark-shirts-white-plate.svg",
     "shirts/sleeve-emblem-3in-full-color.svg",
-    "shirts/sleeve-emblem-3in-1color-navy.svg"
+    "shirts/sleeve-emblem-3in-1color-navy.svg",
+    "profile/profile-logo-badge.svg",
+    "profile/profile-emblem-badge.svg"
   ]
 }
