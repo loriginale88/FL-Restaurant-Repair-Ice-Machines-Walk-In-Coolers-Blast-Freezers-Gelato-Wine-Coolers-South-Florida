@@ -1,0 +1,25 @@
+{
+  "phone": "(866) 627-7889",
+  "email": "Support@RestaurantRepairUSA.com",
+  "web": "www.restaurantrepairusa.com",
+  "logoDpi": {
+    "card brand side": 419,
+    "QR emblem": 1906,
+    "equipment list size (pt)": 7.54,
+    "maintenance sticker": 547,
+    "parts & service sticker": 696,
+    "chest logo, light shirts": 304,
+    "chest logo, dark shirts (white plate)": 326
+  },
+  "files": [
+    "cards/card-brand-side.svg",
+    "cards/card-gianluca-apa-person-side.svg",
+    "cards/card-jeffer-matthis-person-side.svg",
+    "stickers/maintenance-punch-3x4in.svg",
+    "stickers/parts-and-service-3.5x2in.svg",
+    "shirts/front-left-chest-3.75in-light-shirts.svg",
+    "shirts/front-left-chest-3.75in-dark-shirts-white-plate.svg",
+    "shirts/sleeve-emblem-3in-full-color.svg",
+    "shirts/sleeve-emblem-3in-1color-navy.svg"
+  ]
+}
