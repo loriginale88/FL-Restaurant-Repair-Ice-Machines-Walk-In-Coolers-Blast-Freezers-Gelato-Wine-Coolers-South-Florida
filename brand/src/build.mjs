@@ -14,7 +14,7 @@ const EMAIL = arg('email', 'Support@RestaurantRepairUSA.com');
 const WEB = arg('web', 'www.restaurantrepairusa.com');
 const PEOPLE = [
   { slug: 'john-luke', name: 'John Luke', title: 'Operations Manager' },
-  { slug: 'jeffer-mathis', name: 'Jeffer Mathis', title: 'Operations Manager' },
+  { slug: 'jeffery-mathis', name: 'Jeffery Mathis', title: 'Operations Manager' },
 ];
 // Generic equipment names only (owner's rule: no manufacturer names).
 const UNITS = ['Ice Machines', 'Walk-In Coolers & Freezers', 'Reach-In Coolers & Freezers', 'Blast Freezers & Chillers',

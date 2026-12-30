@@ -19,7 +19,7 @@ All text is converted to outlines, so the printer doesn't need any fonts install
 | Item | Finished size | Send to the printer | Logo resolution |
 |---|---|---|---|
 | Business card, John Luke | 3.5 × 2 in + 0.125 in bleed | `cards/business-card-john-luke-print.pdf` (page 1 brand side, page 2 person side) | 419 dpi |
-| Business card, Jeffer Mathis | same | `cards/business-card-jeffer-mathis-print.pdf` | 419 dpi |
+| Business card, Jeffery Mathis | same | `cards/business-card-jeffery-mathis-print.pdf` | 419 dpi |
 | Maintenance punch sticker | 3 × 4 in, 0.125 in rounded corners | `stickers/maintenance-punch-3x4in.pdf` / `.svg` | 547 dpi |
 | Parts & Service sticker | 3.5 × 2 in, 0.125 in rounded corners | `stickers/parts-and-service-3.5x2in.pdf` / `.svg` | 673 dpi |
 | Shirt front, left chest | 3.75 in wide | `shirts/front-left-chest-3.75in-light-shirts.svg` / `.pdf` | 304 dpi |
