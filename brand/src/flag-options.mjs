@@ -1,0 +1,121 @@
+// Alternative flag marks for the space beside "USA" in the logo.
+// The original flag is erased from the logo (assets/logo-noflag.png) and each option is drawn
+// as vector in the brand colours, in the logo's own pixel coordinates (1140 x 350).
+import { createRequire } from 'node:module';
+import fs from 'node:fs';
+import path from 'node:path';
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const out = path.join(root, 'out/flag-options');
+const b64 = f => 'data:image/png;base64,' + fs.readFileSync(path.join(root, 'assets', f)).toString('base64');
+const LOGO = b64('logo-full.png'), NOFLAG = b64('logo-noflag.png');
+const C = { blue: '#003087', navy: '#0B2A6B', red: '#C8102E', white: '#FFFFFF', silver: '#A2AAAD' };
+const n = v => +v.toFixed(2);
+
+const starD = (cx, cy, R, r = R * 0.4, rot = 0) => {
+  let d = ''; for (let k = 0; k < 10; k++) { const a = (k * 36 - 90 + rot) * Math.PI / 180, rr = k % 2 ? r : R; d += (k ? 'L' : 'M') + n(cx + Math.cos(a) * rr) + ' ' + n(cy + Math.sin(a) * rr); }
+  return d + 'Z';
+};
+const star = (cx, cy, R, fill, extra = '', rot = 0) => `<path d="${starD(cx, cy, R, R * 0.4, rot)}" fill="${fill}"${extra}/>`;
+
+// 1. Waving flag: stripes and canton on a sine wave, tilted with the italic lettering.
+function waving() {
+  const W = 104, H = 70, x0 = 1016, y0 = 146, A = 5, rows = 7, sh = H / rows;
+  const wave = x => A * Math.sin((x / W) * Math.PI * 2 - 0.6);
+  const band = (yTop, yBot, xa = 0, xb = W) => {
+    let d = ''; const N = 24;
+    for (let i = 0; i <= N; i++) { const x = xa + (xb - xa) * i / N; d += (i ? 'L' : 'M') + n(x0 + x) + ' ' + n(y0 + yTop + wave(x)); }
+    for (let i = N; i >= 0; i--) { const x = xa + (xb - xa) * i / N; d += 'L' + n(x0 + x) + ' ' + n(y0 + yBot + wave(x)); }
+    return d + 'Z';
+  };
+  let s = `<g transform="rotate(-10 ${x0 + W / 2} ${y0 + H / 2})">`;
+  s += `<path d="${band(0, H)}" fill="${C.white}" stroke="${C.navy}" stroke-width="5" stroke-linejoin="round"/>`;
+  for (let r = 0; r < rows; r += 2) s += `<path d="${band(r * sh, (r + 1) * sh)}" fill="${C.red}"/>`;
+  s += `<path d="${band(0, sh * 4, 0, W * 0.44)}" fill="${C.navy}"/>`;
+  const cw = W * 0.44;
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) {
+    const x = (c + 0.5) * cw / 3, y = (r + 0.5) * sh * 2;
+    s += star(x0 + x, y0 + y + wave(x), 5, C.white);
+  }
+  return s + '</g>';
+}
+// 2. Speed stripes: three tapered red stripes driving into a bold navy star.
+function speedStar() {
+  let s = '';
+  [[150, 70], [176, 82], [202, 64]].forEach(([y, len], i) => {
+    const xr = 1080, xl = xr - len, h = 13;
+    s += `<path d="M${xl} ${y + h * 0.15}L${xr + 6} ${y - h / 2}L${xr - 2} ${y + h / 2}L${xl} ${y + h * 0.45}Z" fill="${C.red}"/>`;
+  });
+  s += star(1094, 176, 37, C.navy, ` stroke="${C.white}" stroke-width="7" stroke-linejoin="round" paint-order="stroke"`, -8);
+  return s;
+}
+// 3. Star badge: white star on a navy disk inside a red ring, with two speed lines.
+function starBadge() {
+  const cx = 1086, cy = 182, r = 38;
+  let s = '';
+  s += `<path d="M1004 166L1046 160L1044 170L1004 174Z" fill="${C.red}"/><path d="M1010 190L1044 186L1043 195L1010 197Z" fill="${C.red}"/>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="${r + 6}" fill="${C.red}"/><circle cx="${cx}" cy="${cy}" r="${r + 1.5}" fill="${C.white}"/><circle cx="${cx}" cy="${cy}" r="${r - 2}" fill="${C.navy}"/>`;
+  s += star(cx, cy + 2, 28, C.white);
+  return s;
+}
+// 4. Shooting-star ribbon: a red-white-red banner sweeping up into a navy star.
+function ribbon() {
+  const P = 'M1036 278Q1080 256 1098 172';
+  let s = '';
+  s += `<path d="${P}" fill="none" stroke="${C.navy}" stroke-width="32" stroke-linecap="butt"/>`;
+  s += `<path d="${P}" fill="none" stroke="${C.red}" stroke-width="27"/>`;
+  s += `<path d="${P}" fill="none" stroke="${C.white}" stroke-width="17"/>`;
+  s += `<path d="${P}" fill="none" stroke="${C.red}" stroke-width="7"/>`;
+  s += star(1100, 152, 33, C.navy, ` stroke="${C.white}" stroke-width="7" stroke-linejoin="round" paint-order="stroke"`, 10);
+  return s;
+}
+// 5. Minimal star: one navy star with a red outline, leaning with the lettering.
+function minimalStar() {
+  return star(1074, 184, 50, C.navy, ` stroke="${C.red}" stroke-width="9" stroke-linejoin="round" paint-order="stroke"`, -10)
+    + star(1074, 184, 50, 'none', ` stroke="${C.white}" stroke-width="3" stroke-linejoin="round"`, -10);
+}
+// 6. Shield: navy chief with three stars over red and white stripes.
+function shield() {
+  const x = 1032, y = 128, w = 84, h = 104;
+  const outline = `M${x} ${y}H${x + w}V${y + h * 0.55}Q${x + w} ${y + h * 0.88} ${x + w / 2} ${y + h}Q${x} ${y + h * 0.88} ${x} ${y + h * 0.55}Z`;
+  let s = `<g transform="rotate(-8 ${x + w / 2} ${y + h / 2})"><clipPath id="sh"><path d="${outline}"/></clipPath><g clip-path="url(#sh)">`;
+  s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${C.white}"/>`;
+  for (let i = 0; i < 7; i += 2) s += `<rect x="${x + i * w / 7}" y="${y}" width="${w / 7}" height="${h}" fill="${C.red}"/>`;
+  s += `<rect x="${x}" y="${y}" width="${w}" height="${h * 0.32}" fill="${C.navy}"/>`;
+  [0.22, 0.5, 0.78].forEach(f => { s += star(x + w * f, y + h * 0.16, 9.5, C.white); });
+  s += `</g><path d="${outline}" fill="none" stroke="${C.navy}" stroke-width="5" stroke-linejoin="round"/></g>`;
+  return s;
+}
+
+const OPTIONS = [
+  ['0-current', 'Current flag', null],
+  ['1-waving-flag', 'Waving flag', waving],
+  ['2-speed-star', 'Speed stripes and star', speedStar],
+  ['3-star-badge', 'Star badge', starBadge],
+  ['4-shooting-star-ribbon', 'Shooting-star ribbon', ribbon],
+  ['5-minimal-star', 'Minimal star', minimalStar],
+  ['6-shield', 'Shield', shield],
+];
+const svgFor = fn => `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1140" height="350" viewBox="0 0 1140 350">`
+  + (fn ? `<image href="${NOFLAG}" width="1140" height="350"/>${fn()}` : `<image href="${LOGO}" width="1140" height="350"/>`) + '</svg>\n';
+
+fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
+const browser = await chromium.launch(); const page = await browser.newPage({ viewport: { width: 1140, height: 350 } });
+for (const [slug, , fn] of OPTIONS) {
+  const svg = svgFor(fn); fs.writeFileSync(path.join(out, `logo-flag-${slug}.svg`), svg);
+  await page.setContent(`<style>html,body{margin:0;background:transparent}svg{display:block}</style>${svg}`);
+  await page.screenshot({ path: path.join(out, `logo-flag-${slug}.png`), omitBackground: true });
+}
+// comparison sheet
+const cells = OPTIONS.map(([slug, label]) => `<figure><div class="logo"><img src="logo-flag-${slug}.png"></div><div class="zoom"><img src="logo-flag-${slug}.png"></div><figcaption><b>${label}</b></figcaption></figure>`).join('');
+fs.writeFileSync(path.join(out, 'sheet.html'), `<!doctype html><style>body{margin:0;padding:28px;background:#eceff2;font:16px Arial,sans-serif;color:#0b1a33;width:1500px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}figure{margin:0;background:#fff;border-radius:8px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.12);display:grid;grid-template-columns:1fr 190px;gap:14px;align-items:center}
+.logo img{width:100%;display:block}.zoom{width:190px;height:150px;overflow:hidden;border:1px solid #dde2e7;border-radius:6px;position:relative}
+.zoom img{position:absolute;width:1100px;left:-900px;top:-80px}figcaption{grid-column:1/-1;font-size:17px}</style><div class="grid">${cells}</div>`);
+await page.setViewportSize({ width: 1556, height: 1000 });
+await page.goto('file://' + path.join(out, 'sheet.html')); await page.waitForTimeout(400);
+await page.screenshot({ path: path.join(out, 'flag-options-sheet.png'), fullPage: true });
+await browser.close();
+console.log('wrote', OPTIONS.length, 'options');
