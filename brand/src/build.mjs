@@ -13,7 +13,7 @@ const PHONE = arg('phone', '(866) 627-7889');
 const EMAIL = arg('email', 'Support@RestaurantRepairUSA.com');
 const WEB = arg('web', 'www.restaurantrepairusa.com');
 const PEOPLE = [
-  { slug: 'john-luke-apa', name: 'John Luke Apa', title: 'Operations Manager' },
+  { slug: 'john-luke', name: 'John Luke', title: 'Operations Manager' },
   { slug: 'jeffer-mathis', name: 'Jeffer Mathis', title: 'Operations Manager' },
 ];
 // Generic equipment names only (owner's rule: no manufacturer names).
