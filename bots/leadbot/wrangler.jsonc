@@ -1,0 +1,17 @@
+{
+  // Restaurant Repair USA only. Deploy from this folder.
+  "name": "rr-leadbot",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-07-31",
+  "workers_dev": true,
+  "vars": {
+    "ALLOWED_ORIGINS": "https://www.restaurantrepairusa.com,https://restaurantrepairusa.com",
+    "APPROVER_EMAIL": "Support@RestaurantRepairUSA.com",
+    "REPLY_FROM": "Support@RestaurantRepairUSA.com",
+    "NOTIFY_FROM": "leads@restaurantrepairusa.com"
+  },
+  // Put the real id here after: npx wrangler d1 create rr-leads
+  "d1_databases": [{ "binding": "LEDGER", "database_name": "rr-leads", "database_id": "REPLACE_AFTER_CREATE" }],
+  "send_email": [{ "name": "EMAIL" }],
+  "observability": { "enabled": true }
+}

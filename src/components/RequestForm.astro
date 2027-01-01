@@ -25,8 +25,9 @@ interface Props {
 }
 const { variant = 'service', lang = 'en', equipment, id = `request-${variant}` } = Astro.props;
 const es = lang === 'es';
-const ajaxEndpoint = `https://formsubmit.co/ajax/${business.formsTo}`;
-const action = `https://formsubmit.co/${business.formsTo}`;
+const formspree = business.formspreeId ? `https://formspree.io/f/${business.formspreeId}` : '';
+const ajaxEndpoint = formspree || `https://formsubmit.co/ajax/${business.formsTo}`;
+const action = formspree || `https://formsubmit.co/${business.formsTo}`;
 const nextUrl = new URL(href('/request-sent/'), Astro.site).href;
 
 const t = es
@@ -82,6 +83,8 @@ const f = (name: string) => `${id}-${name}`;
   action={action}
   accept-charset="utf-8"
   data-rr-form
+  data-bot={business.leadBotUrl || undefined}
+  data-topic={variant}
   data-endpoint={ajaxEndpoint}
   data-msg-sending={t.sending}
   data-msg-ok={t.ok}
@@ -274,7 +277,21 @@ const f = (name: string) => `${id}-${name}`;
           body: JSON.stringify(payload),
         });
         const json = await res.json().catch(() => ({}));
-        if (!res.ok || String(json.success) !== 'true') throw new Error(json.message ?? String(res.status));
+        // FormSubmit answers { success: "true" }, Formspree { ok: true }.
+        if (!res.ok || !(json.ok === true || String(json.success) === 'true')) throw new Error(json.message ?? String(res.status));
+        // A copy for the lead bot. Email delivery above never depends on it.
+        if (form.dataset.bot) {
+          const fields: Record<string, string> = {};
+          for (const [name, value] of data) {
+            const v = String(value).trim();
+            if (v && !name.startsWith('_')) fields[name] = fields[name] ? `${fields[name]}, ${v}` : v;
+          }
+          fetch(form.dataset.bot, {
+            method: 'POST',
+            keepalive: true,
+            body: JSON.stringify({ topic: form.dataset.topic, lang: fields.language === 'Español' ? 'es' : 'en', page: location.pathname, fields }),
+          }).catch(() => {});
+        }
         form.reset();
         form.classList.add('is-sent');
         status.textContent = form.dataset.msgOk ?? '';

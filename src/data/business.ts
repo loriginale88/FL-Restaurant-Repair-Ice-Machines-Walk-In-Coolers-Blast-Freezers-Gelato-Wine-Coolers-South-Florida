@@ -18,6 +18,10 @@ export const business = {
    * of the page source).
    */
   formsTo: 'Support@RestaurantRepairUSA.com',
+  /** Formspree form ID (the part after /f/). Empty keeps FormSubmit. */
+  formspreeId: '',
+  /** Lead bot address ending in /lead (see bots/leadbot). Empty turns the copy off. */
+  leadBotUrl: '',
   /** Languages customers can be served in. */
   languages: ['English', 'Spanish'] as const,
   tagline: 'Commercial kitchen equipment and refrigeration repair for South Florida restaurants',
