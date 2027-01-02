@@ -55,7 +55,7 @@ function speedStar() {
 // leaning with the italic lettering.
 function flyingStarVertical() {
   const cx = 1075, pivotY = 190;
-  let s = `<g transform="rotate(12 ${cx} ${pivotY})">`;
+  let s = `<g transform="translate(0 16) translate(${cx} ${pivotY}) scale(1.2) translate(${-cx} ${-pivotY}) rotate(12 ${cx} ${pivotY})">`;
   [[-19, 52], [0, 66], [19, 48]].forEach(([dx, len]) => {
     const x = cx + dx, top = 150, w = 16;
     s += `<path d="M${x - w / 2} ${top}L${x + w / 2} ${top}L${x + 1.8} ${top + len + 20}L${x - 1.8} ${top + len + 20}Z" fill="${C.red}"/>`;
