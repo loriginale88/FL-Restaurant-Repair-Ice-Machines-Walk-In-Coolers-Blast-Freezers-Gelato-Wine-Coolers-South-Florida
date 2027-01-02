@@ -22,7 +22,7 @@ Built with [Astro](https://astro.build) as a fully static site. Pushing to `main
 | Real-time monitoring page (`/equipment-monitoring/`) | `src/data/monitoring.ts`, `src/pages/equipment-monitoring.astro` |
 | Request forms (service, plan quote, monitoring; English and Spanish) | `src/components/RequestForm.astro` |
 | Styles | `src/styles/global.css` |
-| Logo, favicon, PM tag artwork | `public/img/` (from the owner's brand kit; the logo with the waving flag is generated in this repo's `brand/`: `node brand/src/web-logo.mjs <dir> 400 800`, then convert to WebP) |
+| Logo, favicon, PM tag artwork | `public/img/` (from the owner's brand kit; the official logo is generated in this repo's `brand/`: `node brand/src/web-logo.mjs <dir> 400 800`, then convert to WebP) |
 | Share image | `public/og.jpg` |
 
 ## Forms
@@ -37,7 +37,7 @@ Every service page, the contact page, the maintenance plans, the monitoring page
 
 ## Brand
 
-Restaurant Repair USA brand kit: logo (with the owner-chosen waving flag beside "USA", Jan 2027) on white (or on a white plate over navy), Brand Blue PMS 287 C `#003087` with deep navy `#00205b` for large areas, Brand Red PMS 186 C `#c8102e`, Silver Gray PMS 429 C `#a2aaad`, brushed-steel light sections, Archivo heavy italic headlines. Colour tokens are at the top of `src/styles/global.css`; the brand layer is the last block in that file.
+Restaurant Repair USA brand kit: logo (with the owner-chosen curved flying star beside "USA", mirroring the left-hand swoosh, Jan 2027) on white (or on a white plate over navy), Brand Blue PMS 287 C `#003087` with deep navy `#00205b` for large areas, Brand Red PMS 186 C `#c8102e`, Silver Gray PMS 429 C `#a2aaad`, brushed-steel light sections, Archivo heavy italic headlines. Colour tokens are at the top of `src/styles/global.css`; the brand layer is the last block in that file.
 
 ## Content rules
 

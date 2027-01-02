@@ -63,6 +63,38 @@ function flyingStarVertical() {
   s += star(cx, 146, 35, C.navy, ` stroke="${C.white}" stroke-width="7" stroke-linejoin="round" paint-order="stroke"`);
   return s + '</g>';
 }
+// 2c. Curved flying star: three tapered red stripes mirror the left-hand swoosh (which curls up
+// under the thermometer, stopwatch and chef hat). They start as fine tips near the right end of the
+// red underline, bow out to the lower right and sweep up to vertical into the star, like the
+// original flag's tail.
+function curvedFlyingStar({ stripe: SC = C.red, top = 'star', ink = C.navy } = {}) {
+  const P0 = [1006, 284], P1 = top === 'florida' ? [1118, 282] : [1106, 280], P2 = top === 'florida' ? [1124, 174] : [1104, 176];
+  const q = t => [0, 1].map(i => (1 - t) ** 2 * P0[i] + 2 * (1 - t) * t * P1[i] + t * t * P2[i]);
+  const dq = t => [0, 1].map(i => 2 * (1 - t) * (P1[i] - P0[i]) + 2 * t * (P2[i] - P1[i]));
+  const stripe = (off, t0, wMax) => {
+    const N = 40, L = [], R = [];
+    for (let i = 0; i <= N; i++) {
+      const t = t0 + (1 - t0) * i / N, [x, y] = q(t), [dx, dy] = dq(t), len = Math.hypot(dx, dy);
+      const nx = -dy / len, ny = dx / len, hw = 0.4 + (wMax / 2 - 0.4) * ((t - t0) / (1 - t0)) ** 0.8;
+      const cx = x + nx * off, cy = y + ny * off;
+      L.push(`${n(cx + nx * hw)} ${n(cy + ny * hw)}`); R.push(`${n(cx - nx * hw)} ${n(cy - ny * hw)}`);
+    }
+    return `<path d="M${L.join('L')}L${R.reverse().join('L')}Z" fill="${SC}"/>`;
+  };
+  let s = '';
+  s += stripe(17, 0.34, 13);   // inner (upper-left) stripe starts later, clear of the registered mark
+  s += stripe(0, 0.0, 15);
+  s += stripe(-17, 0.18, 13);  // outer (lower-right) stripe
+  s += top === 'florida' ? florida(1059, 105, 0.8, ink)
+    : star(1105, 150, 36, ink, ` stroke="${C.white}" stroke-width="7" stroke-linejoin="round" paint-order="stroke"`, 8);
+  return s;
+}
+// Simplified Florida silhouette (panhandle, Big Bend, peninsula), drawn in a 100 x 100 box.
+function florida(x, y, k, fill) {
+  const pts = [[0,0],[47,3],[50,8],[66,8],[68,12],[72,24],[78,38],[85,52],[91,66],[95,80],[94,90],[90,97],[85,98],[80,94],[74,88],[68,80],[62,70],[57,60],[54,50],[52,42],[50,34],[45,28],[38,25],[30,25],[22,22],[14,19],[6,18],[0,18]];
+  const d = 'M' + pts.map(([px, py]) => `${n(x + px * k)} ${n(y + py * k)}`).join('L') + 'Z';
+  return `<path d="${d}" fill="${fill}" stroke="${C.white}" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/>`;
+}
 // 3. Star badge: white star on a navy disk inside a red ring, with two speed lines.
 function starBadge() {
   const cx = 1086, cy = 182, r = 38;
@@ -106,6 +138,7 @@ const OPTIONS = [
   ['1-waving-flag', 'Waving flag', waving],
   ['2-speed-star', 'Speed stripes and star', speedStar],
   ['2b-flying-star-vertical', 'Flying star, vertical', flyingStarVertical],
+  ['2c-curved-flying-star', 'Curved flying star', curvedFlyingStar],
   ['3-star-badge', 'Star badge', starBadge],
   ['4-shooting-star-ribbon', 'Shooting-star ribbon', ribbon],
   ['5-minimal-star', 'Minimal star', minimalStar],
@@ -130,7 +163,29 @@ fs.writeFileSync(path.join(out, 'sheet.html'), `<!doctype html><style>body{margi
 await page.setViewportSize({ width: 1556, height: 1000 });
 await page.goto('file://' + path.join(out, 'sheet.html')); await page.waitForTimeout(400);
 await page.screenshot({ path: path.join(out, 'flag-options-sheet.png'), fullPage: true });
-// The chosen flag, as an SVG fragment in logo pixel coordinates, for build.mjs
-fs.writeFileSync(path.join(root, 'assets', 'flag-waving.frag.svg'), waving() + '\n');
+// ---------- colourway mock-ups ----------
+const cw = path.join(root, 'out/colorways'); fs.rmSync(cw, { recursive: true, force: true }); fs.mkdirSync(cw, { recursive: true });
+const ORANGE = '#F26A1B', BLACK = '#141414';
+const WAYS = [
+  ['black-orange-star', 'Black and orange', 'logo-noflag-blackorange.png', { stripe: ORANGE, ink: BLACK }],
+  ['black-orange-florida', 'Black and orange, Florida', 'logo-noflag-blackorange.png', { stripe: ORANGE, ink: BLACK, top: 'florida' }],
+  ['blue-left-red-right-star', 'Blue left curve, red right curve', 'logo-noflag-blueleft.png', { stripe: C.red, ink: C.navy }],
+  ['blue-left-red-right-florida', 'Blue left, red right, Florida', 'logo-noflag-blueleft.png', { stripe: C.red, ink: C.navy, top: 'florida' }],
+];
+for (const [slug, , base, o] of WAYS) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="350" viewBox="0 0 1140 350"><image href="${b64(base)}" width="1140" height="350"/>${curvedFlyingStar(o)}</svg>\n`;
+  fs.writeFileSync(path.join(cw, `logo-${slug}.svg`), svg);
+  await page.setViewportSize({ width: 1140, height: 350 });
+  await page.setContent(`<style>html,body{margin:0;background:transparent}svg{display:block}</style>${svg}`);
+  await page.screenshot({ path: path.join(cw, `logo-${slug}.png`), omitBackground: true });
+}
+const wcells = WAYS.map(([slug, label]) => `<figure><img src="logo-${slug}.png"><figcaption>${label}</figcaption></figure>`).join('');
+fs.writeFileSync(path.join(cw, 'sheet.html'), `<!doctype html><style>body{margin:0;padding:28px;background:#eceff2;font:600 17px Arial,sans-serif;color:#141414;width:1500px}.g{display:grid;grid-template-columns:1fr 1fr;gap:24px}figure{margin:0;background:#fff;border-radius:8px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.12)}img{width:100%;display:block}figcaption{margin-top:10px}</style><div class="g">${wcells}</div>`);
+await page.setViewportSize({ width: 1556, height: 800 });
+await page.goto('file://' + path.join(cw, 'sheet.html')); await page.waitForTimeout(400);
+await page.screenshot({ path: path.join(cw, 'colorways-sheet.png'), fullPage: true });
+
+// The official flag (curved flying star, original colours), as an SVG fragment in logo pixel coordinates, for build.mjs
+fs.writeFileSync(path.join(root, 'assets', 'flag-official.frag.svg'), curvedFlyingStar() + '\n');  // owner's choice, Jan 2027
 await browser.close();
 console.log('wrote', OPTIONS.length, 'options');
