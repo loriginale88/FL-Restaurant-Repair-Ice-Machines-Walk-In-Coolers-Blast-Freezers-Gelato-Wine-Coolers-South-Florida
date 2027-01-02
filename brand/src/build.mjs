@@ -35,10 +35,13 @@ const n = v => +v.toFixed(2);
 
 // ---------- official logo (raster) ----------
 const LOGO_PX = 1140, LOGO_AR = 1140 / 350;
-const LOGO = 'data:image/png;base64,' + fs.readFileSync(path.join(root, 'assets/logo-full.png')).toString('base64');
+// Official logo with the owner-chosen waving flag beside "USA" (Jan 2027): the raster logo with its
+// original flag erased (logo-noflag.png) plus the flag as vector (flag-waving.frag.svg, from flag-options.mjs).
+const LOGO = 'data:image/png;base64,' + fs.readFileSync(path.join(root, 'assets/logo-noflag.png')).toString('base64');
+const FLAG = fs.readFileSync(path.join(root, 'assets/flag-waving.frag.svg'), 'utf8').trim();
 const dpiLog = {};
 const logo = (x, y, w, where) => { dpiLog[where] = Math.round(LOGO_PX / (w / 72));
-  return `<image href="${LOGO}" x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(w / LOGO_AR)}"/>`; };
+  return `<g transform="translate(${n(x)} ${n(y)}) scale(${+(w / LOGO_PX).toFixed(5)})"><image href="${LOGO}" width="1140" height="350"/>${FLAG}</g>`; };
 
 // ---------- text to outlines ----------
 const o = tr => ({ kerning: true, tracking: tr || 0 });
@@ -298,6 +301,9 @@ function profileEmblem(S) {
 }
 put('profile/profile-logo-badge.svg', doc(810, 810, profileLogo(810)));
 put('profile/profile-emblem-badge.svg', doc(810, 810, profileEmblem(810)));
+
+// ---------- logo files with the waving flag ----------
+put('logo/logo-waving-flag.svg', doc(1140 * 0.75, 350 * 0.75, logo(0, 0, 1140 * 0.75, 'logo file')));
 
 // ---------- write ----------
 const out = path.join(root, 'out');

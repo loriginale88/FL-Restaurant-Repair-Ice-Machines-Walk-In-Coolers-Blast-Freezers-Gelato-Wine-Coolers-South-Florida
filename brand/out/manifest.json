@@ -11,7 +11,8 @@
     "chest logo, light shirts": 304,
     "chest logo, dark shirts (white plate)": 326,
     "profile picture, logo badge": 121,
-    "profile emblem (px tall at 1080)": "607 from 700 px source"
+    "profile emblem (px tall at 1080)": "607 from 700 px source",
+    "logo file": 96
   },
   "files": [
     "cards/card-brand-side.svg",
@@ -24,6 +25,7 @@
     "shirts/sleeve-emblem-3in-full-color.svg",
     "shirts/sleeve-emblem-3in-1color-navy.svg",
     "profile/profile-logo-badge.svg",
-    "profile/profile-emblem-badge.svg"
+    "profile/profile-emblem-badge.svg",
+    "logo/logo-waving-flag.svg"
   ]
 }

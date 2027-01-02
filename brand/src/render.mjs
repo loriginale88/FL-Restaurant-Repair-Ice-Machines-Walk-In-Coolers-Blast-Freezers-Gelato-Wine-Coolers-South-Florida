@@ -38,6 +38,14 @@ for (const rel of files) {
     }
     continue;
   }
+  if (rel.startsWith('logo/')) {  // transparent PNG of the logo
+    const [w, h] = size(svg);
+    await page.setViewportSize({ width: Math.round(w * 96), height: Math.round(h * 96) });
+    await page.setContent(`<!doctype html><style>html,body{margin:0;background:transparent}svg{display:block;width:${w * 96}px;height:${h * 96}px}</style>${svg}`);
+    await page.screenshot({ path: base + '.png', omitBackground: true, clip: { x: 0, y: 0, width: w * 96, height: h * 96 } }); count++;
+    await pdf([svg], base + '.pdf'); count++;
+    continue;
+  }
   await png(svg, base + '.png', /reverse|white|dark/.test(rel) ? '#0E1B2E' : '#fff'); count++;
   if (!rel.startsWith('cards/')) { await pdf([svg], base + '.pdf'); count++; }
 }

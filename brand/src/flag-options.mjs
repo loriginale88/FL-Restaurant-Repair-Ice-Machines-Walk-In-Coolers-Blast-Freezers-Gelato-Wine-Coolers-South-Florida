@@ -117,5 +117,7 @@ fs.writeFileSync(path.join(out, 'sheet.html'), `<!doctype html><style>body{margi
 await page.setViewportSize({ width: 1556, height: 1000 });
 await page.goto('file://' + path.join(out, 'sheet.html')); await page.waitForTimeout(400);
 await page.screenshot({ path: path.join(out, 'flag-options-sheet.png'), fullPage: true });
+// The chosen flag, as an SVG fragment in logo pixel coordinates, for build.mjs
+fs.writeFileSync(path.join(root, 'assets', 'flag-waving.frag.svg'), waving() + '\n');
 await browser.close();
 console.log('wrote', OPTIONS.length, 'options');
