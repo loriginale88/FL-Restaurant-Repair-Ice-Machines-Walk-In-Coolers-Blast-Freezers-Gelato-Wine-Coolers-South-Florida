@@ -35,11 +35,10 @@ const n = v => +v.toFixed(2);
 
 // ---------- official logo (raster) ----------
 const LOGO_PX = 1140, LOGO_AR = 1140 / 350;
-// Official logo, owner's choice (Jan 2027): original colours with the curved flying star beside "USA",
-// whose red stripes mirror the left-hand swoosh. The raster logo with its original flag erased
-// (logo-noflag.png) plus the mark as vector (flag-official.frag.svg, from flag-options.mjs).
-const LOGO = 'data:image/png;base64,' + fs.readFileSync(path.join(root, 'assets/logo-noflag.png')).toString('base64');
-const FLAG = fs.readFileSync(path.join(root, 'assets/flag-official.frag.svg'), 'utf8').trim();
+// Official logo: the owner's original (Jan 2027 decision: keep the original swoosh-and-star flag).
+// The flag alternatives explored in flag-options.mjs stay in out/flag-options/ for reference only.
+const LOGO = 'data:image/png;base64,' + fs.readFileSync(path.join(root, 'assets/logo-full.png')).toString('base64');
+const FLAG = '';
 const dpiLog = {};
 const logo = (x, y, w, where) => { dpiLog[where] = Math.round(LOGO_PX / (w / 72));
   return `<g transform="translate(${n(x)} ${n(y)}) scale(${+(w / LOGO_PX).toFixed(5)})"><image href="${LOGO}" width="1140" height="350"/>${FLAG}</g>`; };
