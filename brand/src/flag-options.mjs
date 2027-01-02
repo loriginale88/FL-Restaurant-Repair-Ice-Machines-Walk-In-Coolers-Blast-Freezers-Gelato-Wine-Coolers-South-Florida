@@ -63,6 +63,31 @@ function flyingStarVertical() {
   s += star(cx, 146, 35, C.navy, ` stroke="${C.white}" stroke-width="7" stroke-linejoin="round" paint-order="stroke"`);
   return s + '</g>';
 }
+// 2c. Curved flying star: three tapered red stripes mirror the left-hand swoosh (which curls up
+// under the thermometer, stopwatch and chef hat). They start as fine tips near the right end of the
+// red underline, bow out to the lower right and sweep up to vertical into the star, like the
+// original flag's tail.
+function curvedFlyingStar() {
+  const P0 = [1006, 284], P1 = [1106, 280], P2 = [1104, 176];
+  const q = t => [0, 1].map(i => (1 - t) ** 2 * P0[i] + 2 * (1 - t) * t * P1[i] + t * t * P2[i]);
+  const dq = t => [0, 1].map(i => 2 * (1 - t) * (P1[i] - P0[i]) + 2 * t * (P2[i] - P1[i]));
+  const stripe = (off, t0, wMax) => {
+    const N = 40, L = [], R = [];
+    for (let i = 0; i <= N; i++) {
+      const t = t0 + (1 - t0) * i / N, [x, y] = q(t), [dx, dy] = dq(t), len = Math.hypot(dx, dy);
+      const nx = -dy / len, ny = dx / len, hw = 0.4 + (wMax / 2 - 0.4) * ((t - t0) / (1 - t0)) ** 0.8;
+      const cx = x + nx * off, cy = y + ny * off;
+      L.push(`${n(cx + nx * hw)} ${n(cy + ny * hw)}`); R.push(`${n(cx - nx * hw)} ${n(cy - ny * hw)}`);
+    }
+    return `<path d="M${L.join('L')}L${R.reverse().join('L')}Z" fill="${C.red}"/>`;
+  };
+  let s = '';
+  s += stripe(17, 0.34, 13);   // inner (upper-left) stripe starts later, clear of the registered mark
+  s += stripe(0, 0.0, 15);
+  s += stripe(-17, 0.18, 13);  // outer (lower-right) stripe
+  s += star(1105, 150, 36, C.navy, ` stroke="${C.white}" stroke-width="7" stroke-linejoin="round" paint-order="stroke"`, 8);
+  return s;
+}
 // 3. Star badge: white star on a navy disk inside a red ring, with two speed lines.
 function starBadge() {
   const cx = 1086, cy = 182, r = 38;
@@ -106,6 +131,7 @@ const OPTIONS = [
   ['1-waving-flag', 'Waving flag', waving],
   ['2-speed-star', 'Speed stripes and star', speedStar],
   ['2b-flying-star-vertical', 'Flying star, vertical', flyingStarVertical],
+  ['2c-curved-flying-star', 'Curved flying star', curvedFlyingStar],
   ['3-star-badge', 'Star badge', starBadge],
   ['4-shooting-star-ribbon', 'Shooting-star ribbon', ribbon],
   ['5-minimal-star', 'Minimal star', minimalStar],
