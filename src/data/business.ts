@@ -11,13 +11,11 @@ export const business = {
   email: 'Support@RestaurantRepairUSA.com',
   counties: ['Broward', 'Palm Beach', 'Martin'] as const,
   /**
-   * Where the site's request forms are delivered, by FormSubmit (formsubmit.co, no account).
-   * The very first submission makes FormSubmit email a one-time "Activate Form" link to this
-   * address; click it once and every later submission arrives as an email. After activation,
-   * FormSubmit can give a random alias string that can replace the address here (keeps it out
-   * of the page source).
+   * The Formspree form every request form on the site posts to (https://formspree.io/f/<id>).
+   * Formspree emails each request to the address set on that form in the Formspree dashboard and
+   * keeps a copy there. To send requests to a different form, change only this ID.
    */
-  formsTo: 'Support@RestaurantRepairUSA.com',
+  formspreeId: 'mzegqbed',
   /** Languages customers can be served in. */
   languages: ['English', 'Spanish'] as const,
   tagline: 'Commercial kitchen equipment and refrigeration repair for South Florida restaurants',

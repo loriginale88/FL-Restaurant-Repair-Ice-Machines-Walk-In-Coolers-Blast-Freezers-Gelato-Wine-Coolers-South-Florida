@@ -27,11 +27,13 @@ Built with [Astro](https://astro.build) as a fully static site. Pushing to `main
 
 ## Forms
 
-Every service page, the contact page, the maintenance plans, the monitoring page and the Spanish pages have a request form (`src/components/RequestForm.astro`). Submissions are **emailed to `formsTo` in `src/data/business.ts` (Support@RestaurantRepairUSA.com) by FormSubmit** (formsubmit.co, no account):
+Every service page, the contact page, the maintenance plans, the monitoring page, the wine cooler page and the Spanish pages have a request form (`src/components/RequestForm.astro`). Every one posts to **one Formspree form, `formspreeId` in `src/data/business.ts`** (`https://formspree.io/f/mzegqbed`). Formspree emails each request to the address set on that form in the Formspree dashboard and keeps a copy there. To send requests to a different form, change only `formspreeId`.
 
-- With JavaScript, the form posts JSON to `https://formsubmit.co/ajax/<formsTo>` with readable field names, so the email arrives as a table (`_template: table`), with the customer's address as reply-to and a `_honey` spam trap. The result shows in place.
-- Without JavaScript, it posts to `https://formsubmit.co/<formsTo>` and FormSubmit redirects to `/request-sent/` (noindex, kept out of the sitemap).
-- **One-time activation:** the first submission makes FormSubmit email an "Activate Form" link to Support@. Until it's clicked, visitors see "That didn't go through, please call or email". After activation, FormSubmit offers a random alias that can replace the address in `formsTo`.
+- With JavaScript, the form is sent in the background (`fetch` with `Accept: application/json`, no Formspree script on the page) and the result shows in place. If Formspree sends a field back (an email address it can't accept, say), that field is marked and focused.
+- Without JavaScript, the form posts straight to Formspree, which takes the visitor on to `/request-sent/` (the `_next` field; noindex, kept out of the sitemap). If the Formspree plan doesn't include custom redirects, the visitor sees Formspree's own thank-you page instead.
+- Fields are named the same in English and Spanish (`name`, `business`, `phone`, `email`, `city`, `equipment`, `urgency`, `model`, `details`, `language`, plus `plan`, `locations`, `monitoring`, `brand`, `bottles`, `zones`, `units` and `interest` on the quote forms), so the Formspree dashboard and its CSV export keep one set of columns. `form` says which form was used (`service`, `plan`, `monitoring`, `wine`) and `page` is the path it was sent from.
+- `email` becomes the reply-to, `_subject` sets the subject line and `_gotcha` is Formspree's hidden spam trap.
+- **If visitors see "That didn't go through":** the browser console shows the reason Formspree gave. Then check the form's settings in the Formspree dashboard: reCAPTCHA (Formspree's own challenge page can't appear on a background submission, so it needs to be off or on a custom key), any domain restriction (it has to include `www.restaurantrepairusa.com`) and the plan's monthly submission limit.
 
 ## Brand
 
