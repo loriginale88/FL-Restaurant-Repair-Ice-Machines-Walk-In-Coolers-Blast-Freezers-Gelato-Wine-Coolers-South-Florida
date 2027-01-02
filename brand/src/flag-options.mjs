@@ -51,6 +51,18 @@ function speedStar() {
   s += star(1094, 176, 37, C.navy, ` stroke="${C.white}" stroke-width="7" stroke-linejoin="round" paint-order="stroke"`, -8);
   return s;
 }
+// 2b. Flying star, vertical: the star rises with three tapered speed stripes trailing below it,
+// leaning with the italic lettering.
+function flyingStarVertical() {
+  const cx = 1075, pivotY = 190;
+  let s = `<g transform="rotate(12 ${cx} ${pivotY})">`;
+  [[-19, 52], [0, 66], [19, 48]].forEach(([dx, len]) => {
+    const x = cx + dx, top = 150, w = 16;
+    s += `<path d="M${x - w / 2} ${top}L${x + w / 2} ${top}L${x + 1.8} ${top + len + 20}L${x - 1.8} ${top + len + 20}Z" fill="${C.red}"/>`;
+  });
+  s += star(cx, 146, 35, C.navy, ` stroke="${C.white}" stroke-width="7" stroke-linejoin="round" paint-order="stroke"`);
+  return s + '</g>';
+}
 // 3. Star badge: white star on a navy disk inside a red ring, with two speed lines.
 function starBadge() {
   const cx = 1086, cy = 182, r = 38;
@@ -93,6 +105,7 @@ const OPTIONS = [
   ['0-current', 'Current flag', null],
   ['1-waving-flag', 'Waving flag', waving],
   ['2-speed-star', 'Speed stripes and star', speedStar],
+  ['2b-flying-star-vertical', 'Flying star, vertical', flyingStarVertical],
   ['3-star-badge', 'Star badge', starBadge],
   ['4-shooting-star-ribbon', 'Shooting-star ribbon', ribbon],
   ['5-minimal-star', 'Minimal star', minimalStar],
