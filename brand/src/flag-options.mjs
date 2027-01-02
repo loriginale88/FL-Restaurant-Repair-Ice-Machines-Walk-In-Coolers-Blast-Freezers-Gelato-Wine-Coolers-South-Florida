@@ -104,6 +104,19 @@ function starBadge() {
   s += star(cx, cy + 2, 28, C.white);
   return s;
 }
+// 3b. Speed stripes into a star badge (final mark for the logo profile badge): the three tapered
+// stripes of option 2 drive into the round star badge of option 3.
+function speedStarBadge() {
+  const cx = 1094, cy = 178, r = 34;
+  let s = '';
+  [[150, 60], [176, 74], [202, 56]].forEach(([y, len]) => {
+    const xr = cx - r - 2, xl = xr - len, h = 12;
+    s += `<path d="M${xl} ${y + h * 0.15}L${xr + 6} ${y - h / 2}L${xr - 2} ${y + h / 2}L${xl} ${y + h * 0.45}Z" fill="${C.red}"/>`;
+  });
+  s += `<circle cx="${cx}" cy="${cy}" r="${r + 6}" fill="${C.red}"/><circle cx="${cx}" cy="${cy}" r="${r + 1.5}" fill="${C.white}"/><circle cx="${cx}" cy="${cy}" r="${r - 2}" fill="${C.navy}"/>`;
+  s += star(cx, cy + 2, 24, C.white);
+  return s;
+}
 // 4. Shooting-star ribbon: a red-white-red banner sweeping up into a navy star.
 function ribbon() {
   const P = 'M1036 278Q1080 256 1098 172';
@@ -140,6 +153,7 @@ const OPTIONS = [
   ['2b-flying-star-vertical', 'Flying star, vertical', flyingStarVertical],
   ['2c-curved-flying-star', 'Curved flying star', curvedFlyingStar],
   ['3-star-badge', 'Star badge', starBadge],
+  ['3b-speed-star-badge', 'Speed stripes and star badge', speedStarBadge],
   ['4-shooting-star-ribbon', 'Shooting-star ribbon', ribbon],
   ['5-minimal-star', 'Minimal star', minimalStar],
   ['6-shield', 'Shield', shield],
@@ -185,6 +199,7 @@ await page.setViewportSize({ width: 1556, height: 800 });
 await page.goto('file://' + path.join(cw, 'sheet.html')); await page.waitForTimeout(400);
 await page.screenshot({ path: path.join(cw, 'colorways-sheet.png'), fullPage: true });
 
+fs.writeFileSync(path.join(root, 'assets', 'flag-speed-badge.frag.svg'), speedStarBadge() + '\n');  // logo profile badge
 // The official flag (curved flying star, original colours), as an SVG fragment in logo pixel coordinates, for build.mjs
 fs.writeFileSync(path.join(root, 'assets', 'flag-official.frag.svg'), curvedFlyingStar() + '\n');  // owner's choice, Jan 2027
 await browser.close();

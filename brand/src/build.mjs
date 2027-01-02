@@ -39,6 +39,9 @@ const LOGO_PX = 1140, LOGO_AR = 1140 / 350;
 // The flag alternatives explored in flag-options.mjs stay in out/flag-options/ for reference only.
 const LOGO = 'data:image/png;base64,' + fs.readFileSync(path.join(root, 'assets/logo-full.png')).toString('base64');
 const FLAG = '';
+// Logo profile badge only (owner's choice): the original flag swapped for speed stripes into a star badge.
+const NOFLAG = 'data:image/png;base64,' + fs.readFileSync(path.join(root, 'assets/logo-noflag.png')).toString('base64');
+const SPEED_BADGE = fs.readFileSync(path.join(root, 'assets/flag-speed-badge.frag.svg'), 'utf8').trim();
 const dpiLog = {};
 const logo = (x, y, w, where) => { dpiLog[where] = Math.round(LOGO_PX / (w / 72));
   return `<g transform="translate(${n(x)} ${n(y)}) scale(${+(w / LOGO_PX).toFixed(5)})"><image href="${LOGO}" width="1140" height="350"/>${FLAG}</g>`; };
@@ -275,7 +278,9 @@ function profileLogo(S) {
   s += `<defs><radialGradient id="steel" cx="50%" cy="38%" r="60%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.75" stop-color="#EEF1F3"/><stop offset="1" stop-color="#DCE1E5"/></radialGradient></defs>`;
   s += `<rect width="${S}" height="${S}" fill="${C.navy}"/>`;
   s += `<circle cx="${c}" cy="${c}" r="${n(S * 0.452)}" fill="${C.red}"/><circle cx="${c}" cy="${c}" r="${n(S * 0.443)}" fill="url(#steel)"/>`;
-  const w = S * 0.835; s += logo(c - w / 2, c - w / LOGO_AR / 2, w, 'profile picture, logo badge');
+  const w = S * 0.835, lx = c - w / 2, ly = c - w / LOGO_AR / 2;
+  dpiLog['profile picture, logo badge'] = Math.round(LOGO_PX / (w / 72));
+  s += `<g transform="translate(${n(lx)} ${n(ly)}) scale(${+(w / LOGO_PX).toFixed(5)})"><image href="${NOFLAG}" width="1140" height="350"/>${SPEED_BADGE}</g>`;
   return s;
 }
 function profileEmblem(S) {
@@ -296,7 +301,14 @@ function profileEmblem(S) {
   const bandY = ey + 275 * k;                                   // covers the cut corner (y > 280)
   dpiLog['profile emblem (px tall at 1080)'] = Math.round(eh / S * 1080) + ' from 700 px source';
   s += `<g clip-path="url(#disk)"><image href="${EMBLEM2}" x="${n(ex)}" y="${n(ey)}" width="${n(ew)}" height="${n(eh)}"/>`;
-  s += `<rect x="0" y="${n(bandY)}" width="${S}" height="${S}" fill="${C.navy}"/><rect x="0" y="${n(bandY)}" width="${S}" height="${n(S * 0.007)}" fill="${C.red}"/></g>`;
+  // Curved blue cradle: edges rise so the cut corner (right side) stays covered, centre dips under the bulb.
+  const dip = S * 0.018, rise = S * 0.02, L = c - ir, R = c + ir;
+  const top = `M${n(L)} ${n(bandY - rise)}Q${c} ${n(bandY + dip * 2)} ${n(R)} ${n(bandY - rise)}`;
+  s += `<path d="${top}L${n(R)} ${S}L${n(L)} ${S}Z" fill="${C.blue}"/>`;
+  s += `<path d="${top}" fill="none" stroke="${C.red}" stroke-width="${n(S * 0.009)}"/>`;
+  const sy = bandY + S * 0.068;
+  [-1, 0, 1].forEach(i => { s += star(c + i * S * 0.07, sy + Math.abs(i) * -S * 0.006, S * 0.022, S * 0.009, C.white); });
+  s += '</g>';
   return s;
 }
 put('profile/profile-logo-badge.svg', doc(810, 810, profileLogo(810)));

@@ -55,9 +55,9 @@ The PNG files are previews only. Don't send them to a printer.
 
 ## Profile pictures (`out/profile/`)
 Square PNGs for round profile crops: upload the **1080 px** file (the 400 px files are for sites that ask for a smaller upload). Everything important sits inside the circle, and the corners are solid navy, so they also work where a platform shows the square.
-- **`profile-logo-badge`:** the full logo on brushed steel inside a navy and red ring. Use it where the picture shows large: Google Business Profile, LinkedIn, the website.
+- **`profile-logo-badge`:** the full logo on brushed steel inside a navy and red ring. On this badge only, the flag beside "USA" is three red speed stripes driving into a round star badge (the owner's choice; `assets/flag-speed-badge.frag.svg`). Every other piece keeps the original flag. Use it where the picture shows large: Google Business Profile, LinkedIn, the website.
 - **`profile-emblem-badge`:** the gear-and-chef-hat emblem on a white disk in a navy ring reading "Restaurant Repair USA" and "Sales • Parts • Service". It reads best small: Instagram, Facebook, YouTube, app icons.
-- The emblem source (`emblem.png` in the brand repo) has its lower-right corner cut off, where it was separated from the logo text. In this badge the swoosh tip runs into the red ring and a navy band covers that corner. The emblem is upscaled from a 306 × 350 px source, so it's slightly soft at 1080 px and sharp at the sizes platforms display.
+- The emblem source (`emblem.png` in the brand repo) has its lower-right corner cut off, where it was separated from the logo text. In this badge the swoosh tip runs into the red ring, and a curved brand-blue base (with a red line and three white stars) covers that corner. The emblem is upscaled from a 306 × 350 px source, so it's slightly soft at 1080 px and sharp at the sizes platforms display.
 
 ## Colours
 
