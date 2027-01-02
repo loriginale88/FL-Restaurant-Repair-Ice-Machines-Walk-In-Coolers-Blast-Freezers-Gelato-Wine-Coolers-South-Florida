@@ -185,7 +185,7 @@ await page.setViewportSize({ width: 1556, height: 800 });
 await page.goto('file://' + path.join(cw, 'sheet.html')); await page.waitForTimeout(400);
 await page.screenshot({ path: path.join(cw, 'colorways-sheet.png'), fullPage: true });
 
-// The chosen flag, as an SVG fragment in logo pixel coordinates, for build.mjs
-fs.writeFileSync(path.join(root, 'assets', 'flag-waving.frag.svg'), waving() + '\n');
+// The official flag (curved flying star, original colours), as an SVG fragment in logo pixel coordinates, for build.mjs
+fs.writeFileSync(path.join(root, 'assets', 'flag-official.frag.svg'), curvedFlyingStar() + '\n');  // owner's choice, Jan 2027
 await browser.close();
 console.log('wrote', OPTIONS.length, 'options');
